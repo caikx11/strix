@@ -26,7 +26,7 @@ function ScanStartInfo({ args }: ToolRendererProps) {
 }
 
 function SubagentStartInfo({ args }: ToolRendererProps) {
-  const name = (args.name as string) ?? "Unknown Agent";
+  const name = (args.name as string) ?? "Agente desconhecido";
   const task = (args.task as string) ?? "";
 
   return (

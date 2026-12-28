@@ -31,7 +31,7 @@ export function ActionApprovalsProvider({ runName, enabled, transcript, children
         const next = await fetchApprovals(runName);
         if (!cancelled) { setState(next); setLoadError(null); }
       } catch {
-        if (!cancelled) setLoadError("Could not load action approvals. Try again.");
+        if (!cancelled) setLoadError("Não foi possível carregar aprovações de ação. Tente de novo.");
       } finally {
         if (!cancelled) timer = setTimeout(poll, 2000);
       }
@@ -67,10 +67,10 @@ export function ActionApprovalsProvider({ runName, enabled, transcript, children
     setError(null);
     try {
       const result = await decideApproval(selected.approval_id, approved, runName);
-      if (!result.ok) setError(result.status === 409 ? "This action is no longer waiting for approval." : "Could not decide this action. Try again.");
+      if (!result.ok) setError(result.status === 409 ? "Esta ação não aguarda mais aprovação." : "Não foi possível decidir esta ação. Tente de novo.");
       setState(await fetchApprovals(runName));
     } catch {
-      setError("Could not send your decision. Try again.");
+      setError("Não foi possível enviar sua decisão. Tente de novo.");
     } finally {
       setBusy(false);
     }
@@ -79,7 +79,7 @@ export function ActionApprovalsProvider({ runName, enabled, transcript, children
   async function retry() {
     setError(null);
     try { setState(await fetchApprovals(runName)); setLoadError(null); }
-    catch { setLoadError("Could not load action approvals. Try again."); }
+    catch { setLoadError("Não foi possível carregar aprovações de ação. Tente de novo."); }
   }
   return <PendingActions.Provider value={pending}>
     <BannerActions.Provider value={{ open: trigger => { trigger.focus(); setError(null); setSelectedId(null); setOpened(true); }, retry, error: error || loadError }}>{children}</BannerActions.Provider>
@@ -97,21 +97,21 @@ export function ActionApprovalsProvider({ runName, enabled, transcript, children
       const bounds = event.currentTarget.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) setOpened(false);
     }} className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100vw-2rem)] max-w-[440px] flex-col overflow-hidden rounded-xl border border-white/20 bg-neutral-950 p-0 text-white shadow-lg open:flex backdrop:bg-black/80">
-      <h1 id="approval-title" className="sr-only">Action approvals</h1>
+      <h1 id="approval-title" className="sr-only">Aprovações de ação</h1>
       <div className="relative flex shrink-0 items-center justify-between border-b border-white/10 py-2 pl-4 pr-12">
-        <span className="text-sm tabular-nums text-white/70" aria-live="polite">{index + 1} of {pending.length}</span>
+        <span className="text-sm tabular-nums text-white/70" aria-live="polite">{index + 1} de {pending.length}</span>
         <div className="flex gap-1">
-          <button type="button" className={iconControl} aria-label="Previous action" disabled={busy || index === 0} onClick={() => setSelectedId(pending[index - 1].approval_id)}><ChevronLeft className="size-4" aria-hidden="true" /></button>
-          <button type="button" className={iconControl} aria-label="Next action" disabled={busy || index >= pending.length - 1} onClick={() => setSelectedId(pending[index + 1].approval_id)}><ChevronRight className="size-4" aria-hidden="true" /></button>
+          <button type="button" className={iconControl} aria-label="Ação anterior" disabled={busy || index === 0} onClick={() => setSelectedId(pending[index - 1].approval_id)}><ChevronLeft className="size-4" aria-hidden="true" /></button>
+          <button type="button" className={iconControl} aria-label="Próxima ação" disabled={busy || index >= pending.length - 1} onClick={() => setSelectedId(pending[index + 1].approval_id)}><ChevronRight className="size-4" aria-hidden="true" /></button>
         </div>
-        <button type="button" className={`${iconControl} absolute right-1 top-2`} aria-label="Close" onClick={() => setOpened(false)}><X className="size-4" aria-hidden="true" /></button>
+          <button type="button" className={`${iconControl} absolute right-1 top-2`} aria-label="Fechar" onClick={() => setOpened(false)}><X className="size-4" aria-hidden="true" /></button>
       </div>
       {selected && <div className="flex min-h-0 flex-col">
         <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain p-4">
-          <div><h2 className="break-words text-base font-semibold">{selected.agent_name || agent?.name || "Agent"}</h2>
-            <p id="approval-detail" className={task ? "mt-1 line-clamp-2 break-words text-sm text-white/70" : "sr-only"}>{task || "Waiting for your decision before this action runs."}</p></div>
+          <div><h2 className="break-words text-base font-semibold">{selected.agent_name || agent?.name || "Agente"}</h2>
+            <p id="approval-detail" className={task ? "mt-1 line-clamp-2 break-words text-sm text-white/70" : "sr-only"}>{task || "Aguardando sua decisão antes desta ação rodar."}</p></div>
           {selected.reason && <p className="break-words text-sm leading-normal">{selected.reason}</p>}
-          <pre tabIndex={0} aria-label="Proposed command" className="max-h-[calc(6lh+1.5rem+2px)] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-white/10 bg-white/5 p-3 font-mono text-xs leading-5 [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"><code translate="no">{selected.summary}</code></pre>
+          <pre tabIndex={0} aria-label="Comando proposto" className="max-h-[calc(6lh+1.5rem+2px)] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-white/10 bg-white/5 p-3 font-mono text-xs leading-5 [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"><code translate="no">{selected.summary}</code></pre>
           {(error || loadError) && <p role="alert" className="text-sm text-white/70">{error || loadError}</p>}
         </div>
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/10 p-4">

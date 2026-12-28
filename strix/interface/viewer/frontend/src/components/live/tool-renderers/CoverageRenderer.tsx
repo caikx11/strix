@@ -41,9 +41,9 @@ function outcomeMeta(outcome: string | undefined) {
 }
 
 const ACTION_LABELS: Record<string, string> = {
-  record_coverage: "Coverage recorded",
-  update_coverage: "Coverage updated",
-  list_coverage: "Coverage",
+  record_coverage: "Cobertura registrada",
+  update_coverage: "Cobertura atualizada",
+  list_coverage: "Cobertura",
 };
 
 function Header({ toolName }: { toolName: string }) {
@@ -51,7 +51,7 @@ function Header({ toolName }: { toolName: string }) {
     <div className="flex items-center gap-2">
       <ClipboardList className="w-3.5 h-3.5 text-cyan-400/60" />
       <span className="text-cyan-400/80 font-semibold text-sm">
-        {ACTION_LABELS[toolName] ?? "Coverage"}
+        {ACTION_LABELS[toolName] ?? "Cobertura"}
       </span>
     </div>
   );
@@ -115,7 +115,7 @@ export default function CoverageRenderer({ toolName, args, result }: ToolRendere
           </div>
         )}
         <div className="mt-1 text-red-400/70 text-[13px]">
-          {(structured.error as string) ?? "Coverage call failed"}
+            {(structured.error as string) ?? "Chamada de cobertura falhou"}
         </div>
       </div>
     );
@@ -147,7 +147,7 @@ export default function CoverageRenderer({ toolName, args, result }: ToolRendere
           </div>
         ) : (
           <div className="mt-1.5 text-[#555] text-xs">
-            {total === 0 ? "No surfaces recorded yet" : "No surfaces match this filter"}
+            {total === 0 ? "Nenhuma surface registrada ainda" : "Nenhuma surface corresponde a este filter"}
           </div>
         )}
       </div>

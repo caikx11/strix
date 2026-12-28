@@ -43,7 +43,7 @@ export default function ViewImageRenderer({ args, result }: ToolRendererProps) {
       {imgSrc && (
         <img
           src={imgSrc}
-          alt={path || "Tool image output"}
+          alt={path || "Saída de imagem da tool"}
           className="mt-1.5 max-w-full max-h-96 rounded-lg border border-white/[0.06] object-contain"
         />
       )}

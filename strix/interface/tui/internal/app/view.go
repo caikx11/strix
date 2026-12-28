@@ -68,20 +68,20 @@ func (m *Model) chatContent() string {
 	if len(m.snapshot.Agents) == 0 {
 		switch m.snapshot.ScanState {
 		case "failed":
-			message := "Scan failed"
+			message := "Falha no scan"
 			if m.snapshot.Error != nil && strings.TrimSpace(*m.snapshot.Error) != "" {
 				detail := strings.ReplaceAll(strings.TrimSpace(*m.snapshot.Error), "\n", " ")
 				message += "\n\n" + ansi.Truncate(detail, max(1, m.viewport.Width-4), "...")
 			}
 			return centeredPlaceholder(message, m.viewport.Width, m.viewport.Height)
 		case "stopped":
-			return centeredPlaceholder("Scan stopped", m.viewport.Width, m.viewport.Height)
+			return centeredPlaceholder("Scan parado", m.viewport.Width, m.viewport.Height)
 		case "completed":
-			return centeredPlaceholder("Scan completed", m.viewport.Width, m.viewport.Height)
+			return centeredPlaceholder("Scan concluído", m.viewport.Width, m.viewport.Height)
 		case "preparing":
-			return centeredPlaceholder("Preparing scan...", m.viewport.Width, m.viewport.Height)
+			return centeredPlaceholder("Preparando scan...", m.viewport.Width, m.viewport.Height)
 		default:
-			return centeredPlaceholder("Loading...", m.viewport.Width, m.viewport.Height)
+			return centeredPlaceholder("Carregando...", m.viewport.Width, m.viewport.Height)
 		}
 	}
 	if m.selectedAgent >= len(m.snapshot.Agents) {
@@ -131,7 +131,7 @@ func (m *Model) chatContent() string {
 	}
 	m.eventSpans = spans
 	if len(blocks) == 0 {
-		return centeredPlaceholder("Starting agent...", m.viewport.Width, m.viewport.Height)
+		return centeredPlaceholder("Iniciando agente...", m.viewport.Width, m.viewport.Height)
 	}
 	return indentLines(strings.Join(blocks, "\n\n"), " ")
 }
@@ -278,7 +278,7 @@ func (m Model) viewInner() string {
 		return m.splashView()
 	}
 	if !m.ready {
-		return lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, lipgloss.NewStyle().Foreground(dim).Render("Connecting to Strix…"), lipgloss.WithWhitespaceBackground(black))
+		return lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, lipgloss.NewStyle().Foreground(dim).Render("Conectando à Strix…"), lipgloss.WithWhitespaceBackground(black))
 	}
 	main := m.mainView()
 	if m.snapshot.SetupMode {
@@ -408,7 +408,7 @@ var baseColorRestorer = strings.NewReplacer(
 )
 
 func (m Model) splashView() string {
-	shine := "Starting Strix Agent"
+	shine := "Iniciando Strix Agent"
 	chars := []rune(shine)
 	pos := m.splashFrame % (len(chars) + 8)
 	var start strings.Builder
@@ -431,7 +431,7 @@ func (m Model) splashView() string {
 		}
 		start.WriteString(lipgloss.NewStyle().Foreground(color).Bold(bold).Render(string(char)))
 	}
-	welcome := lipgloss.NewStyle().Bold(true).Foreground(white).Render("Welcome to ") +
+	welcome := lipgloss.NewStyle().Bold(true).Foreground(white).Render("Bem-vindo à ") +
 		lipgloss.NewStyle().Bold(true).Foreground(green).Render("Strix") +
 		lipgloss.NewStyle().Bold(true).Foreground(white).Render("!")
 	version := lipgloss.NewStyle().Foreground(white).Faint(true).Render("v" + appVersion)

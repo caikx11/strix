@@ -186,9 +186,9 @@ const (
 // Composer placeholders. The launch screen falls back to the short prompt when
 // the column is too narrow to show the full one without clipping it.
 const (
-	setupPlaceholder      = "Describe what to test, or name a target"
-	setupPlaceholderShort = "What should Strix test?"
-	chatPlaceholder       = "Send a message"
+	setupPlaceholder      = "Descreva o que testar, ou nomeie um target"
+	setupPlaceholderShort = "O que a Strix deve testar?"
+	chatPlaceholder       = "Envie uma mensagem"
 )
 
 // The composer opens at minInputLines rows for breathing room and grows with
@@ -353,7 +353,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.ensureVulnerabilityVisible()
 	case wireErrMsg:
 		if !m.quitting {
-			m.errorText = "Backend disconnected: " + msg.err.Error()
+			m.errorText = "Backend desconectado: " + msg.err.Error()
 			m.fatalError = fmt.Errorf("backend disconnected: %w", msg.err)
 		}
 		return m, tea.Quit
@@ -380,9 +380,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 		}
 	case selectionCopiedMsg:
-		text := "Copied to clipboard"
+		text := "Copiado para clipboard"
 		if msg.err != nil {
-			text = "Copy failed: " + msg.err.Error()
+			text = "Falha ao copiar: " + msg.err.Error()
 		}
 		return m, m.showToast(text)
 	case toastExpiredMsg:

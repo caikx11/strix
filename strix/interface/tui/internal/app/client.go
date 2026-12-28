@@ -75,7 +75,7 @@ func ConnectFromEnvironment() (*Client, error) {
 	_ = os.Unsetenv("STRIX_TUI_ADDR")
 	_ = os.Unsetenv("STRIX_TUI_TOKEN")
 	if address == "" || token == "" {
-		return nil, fmt.Errorf("STRIX_TUI_FD or STRIX_TUI_ADDR and STRIX_TUI_TOKEN are required")
+		return nil, fmt.Errorf("STRIX_TUI_FD ou STRIX_TUI_ADDR e STRIX_TUI_TOKEN são obrigatórios")
 	}
 
 	connection, err := net.DialTimeout("tcp", address, 10*time.Second)
@@ -129,7 +129,7 @@ func (c *Client) Read() (protocol.Envelope, error) {
 		return protocol.Envelope{}, err
 	}
 	if envelope.Type != "collection_bootstrap" && envelope.Type != "collection_delta" && size > maxCommandBytes {
-		return protocol.Envelope{}, fmt.Errorf("TUI control message exceeds %d bytes", maxCommandBytes)
+		return protocol.Envelope{}, fmt.Errorf("Mensagem de controle TUI excede %d bytes", maxCommandBytes)
 	}
 	return envelope, nil
 }
@@ -177,7 +177,7 @@ func (c *Client) sendEnvelope(envelope protocol.Envelope, maximum int) error {
 		return err
 	}
 	if len(raw) > maximum {
-		return fmt.Errorf("TUI IPC message exceeds %d bytes", maximum)
+		return fmt.Errorf("Mensagem TUI IPC excede %d bytes", maximum)
 	}
 	framed := make([]byte, 4+len(raw))
 	binary.BigEndian.PutUint32(framed[:4], uint32(len(raw)))

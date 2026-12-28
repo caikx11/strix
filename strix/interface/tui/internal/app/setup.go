@@ -17,7 +17,7 @@ func (m Model) submit(value string) (tea.Model, tea.Cmd) {
 		return m.submitSetupPrompt(value)
 	}
 	if len(m.snapshot.Agents) == 0 {
-		m.errorText = "No agent is available"
+		m.errorText = "Nenhum agente disponível"
 		return m, nil
 	}
 	if m.selectedAgent >= len(m.snapshot.Agents) {
@@ -377,7 +377,7 @@ func (m Model) setupHeaderView(fit setupFit) string {
 		rows = append(rows, center.Render(lipgloss.NewStyle().Bold(true).Foreground(brightGreen).Render("STRIX")))
 	}
 	if fit.tagline {
-		rows = append(rows, center.Render(render.Dim().Render("Open-source AI hackers for your apps")))
+		rows = append(rows, center.Render(render.Dim().Render("Hacks de IA open-source para seus apps")))
 	}
 	return strings.Join(rows, "\n")
 }
@@ -474,7 +474,7 @@ func (m Model) targetsView(width, maxRows int) string {
 	if visible < total {
 		visible = min(visible, maxRows-2)
 	}
-	rows := []string{render.Bold(green).Render("Targets") + render.Dim().Render(fmt.Sprintf(" %d", total))}
+	rows := []string{render.Bold(green).Render("Alvos") + render.Dim().Render(fmt.Sprintf(" %d", total))}
 	for _, target := range m.snapshot.Targets[:visible] {
 		rows = append(rows, render.Col(dim).Render("▸ ")+render.Col(white).Render(truncate(target, max(1, width-2))))
 	}

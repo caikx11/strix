@@ -176,7 +176,7 @@ export default function Sidebar({
         <div
           className="fixed left-0 top-0 z-40 hidden h-full w-4 cursor-pointer transition-colors hover:bg-[rgba(255,255,255,0.08)] lg:block"
           onClick={expandSidebar}
-          title="Expand sidebar"
+          title="Expandir sidebar"
         />
       )}
 
@@ -197,7 +197,7 @@ export default function Sidebar({
                 rel="noopener noreferrer"
                 onClick={() => trackCta("logo", "sidebar")}
                 className="flex flex-1 flex-row items-center gap-2 rounded-md py-2 pl-2.5 pr-1 min-w-0 transition-colors hover:bg-[rgba(255,255,255,0.06)]"
-                title="Open Strix Cloud"
+                title="Abrir Strix Cloud"
               >
                 <span
                   className="flex flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500"
@@ -218,7 +218,7 @@ export default function Sidebar({
                 rel="noopener noreferrer"
                 onClick={() => trackCta("logo", "sidebar")}
                 className="flex flex-none items-center rounded-md px-1.5 py-2 transition-colors hover:bg-[rgba(255,255,255,0.06)]"
-                aria-label="Open Strix Cloud"
+                aria-label="Abrir Strix Cloud"
               >
                 <ChevronsUpDown className="h-4 w-4 text-[#666]" />
               </a>
@@ -231,13 +231,13 @@ export default function Sidebar({
           <div className="relative flex flex-col gap-px px-2">
             <NavItem
               icon={<ProjectsIcon />}
-              label="Pentest Overview"
+              label="Visão geral do pentest"
               active={view === "overview"}
               onClick={() => onSelectView("overview")}
             />
             <NavItem
               icon={<AlertTriangle className="h-4 w-4" />}
-              label="Issues"
+              label="Problemas"
               count={issuesCount > 0 ? issuesCount : undefined}
               active={view === "issues"}
               onClick={() => onSelectView("issues")}
@@ -245,7 +245,7 @@ export default function Sidebar({
             {agentCount > 0 && (
               <NavItem
                 icon={<Bot className="h-4 w-4" />}
-                label="Agents"
+                label="Agentes"
                 count={agentCount}
                 active={view === "agents"}
                 onClick={() => onSelectView("agents")}
@@ -256,7 +256,7 @@ export default function Sidebar({
             )}
             <NavItem
               icon={<History className="h-4 w-4" />}
-              label="Past runs"
+              label="Runs anteriores"
               count={runCount > 0 ? runCount : undefined}
               active={view === "history"}
               onClick={onOpenHistory}
@@ -264,14 +264,14 @@ export default function Sidebar({
             {finished && (
               <NavItem
                 icon={<Mail className="h-4 w-4" />}
-                label="Export report"
+                label="Exportar relatório"
                 active={view === "email"}
                 onClick={onOpenEmail}
               />
             )}
             <NavItem
               icon={<IoChatbubblesOutline className="h-4 w-4" />}
-              label="Feedback & support"
+              label="Feedback e suporte"
               active={view === "feedback"}
               onClick={() => onSelectView("feedback")}
             />
@@ -280,7 +280,7 @@ export default function Sidebar({
 
             <NavItem
               icon={<LuGitPullRequestArrow className="h-4 w-4" />}
-              label="PR Security Reviews"
+              label="Revisões de segurança de PR"
               active={false}
               onClick={() =>
                 openUpgrade(

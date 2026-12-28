@@ -478,11 +478,11 @@ func (m Model) updateModalMouse(msg tea.MouseMsg) (tea.Model, tea.Cmd) {
 	switch m.modal {
 	case modalApproval:
 		left, top, panel := m.mountPromptBounds()
-		if labelHitAt(panel, "Allow", left, top, msg.X, msg.Y) {
+		if labelHitAt(panel, "Permitir", left, top, msg.X, msg.Y) {
 			cmd := m.answerApproval(true)
 			return m, cmd
 		}
-		if labelHitAt(panel, "Block", left, top, msg.X, msg.Y) {
+		if labelHitAt(panel, "Bloquear", left, top, msg.X, msg.Y) {
 			cmd := m.answerApproval(false)
 			return m, cmd
 		}
@@ -517,12 +517,12 @@ func (m Model) updateModalMouse(msg tea.MouseMsg) (tea.Model, tea.Cmd) {
 				return m.pressReportButton(button)
 			}
 		}
-		if m.centeredLabelHit(view, "Copy", msg.X, msg.Y) {
+		if m.centeredLabelHit(view, "Copiar", msg.X, msg.Y) {
 			m.reportFocus = reportCopy
 			cmd := m.startVulnerabilityCopy()
 			return m, cmd
 		}
-		if m.centeredLabelHit(view, "Done", msg.X, msg.Y) {
+		if m.centeredLabelHit(view, "Concluído", msg.X, msg.Y) {
 			m.reportFocus = reportDone
 			m.closeModal()
 		}

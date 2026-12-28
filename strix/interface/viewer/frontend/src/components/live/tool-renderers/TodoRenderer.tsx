@@ -10,12 +10,12 @@ interface TodoItem {
 }
 
 const ACTION_LABELS: Record<string, { label: string; Icon: typeof Circle }> = {
-  create_todo: { label: "Task added", Icon: Plus },
-  list_todos: { label: "Plan", Icon: CheckCheck },
-  update_todo: { label: "Task updated", Icon: Pencil },
-  mark_todo_done: { label: "Task completed", Icon: CircleCheckBig },
-  mark_todo_pending: { label: "Task reopened", Icon: RotateCcw },
-  delete_todo: { label: "Task removed", Icon: Trash2 },
+  create_todo: { label: "Tarefa adicionada", Icon: Plus },
+  list_todos: { label: "Plano", Icon: CheckCheck },
+  update_todo: { label: "Tarefa atualizada", Icon: Pencil },
+  mark_todo_done: { label: "Tarefa concluída", Icon: CircleCheckBig },
+  mark_todo_pending: { label: "Tarefa reaberta", Icon: RotateCcw },
+  delete_todo: { label: "Tarefa removida", Icon: Trash2 },
 };
 
 function StatusIcon({ status }: { status: string }) {
@@ -59,7 +59,7 @@ function TodoList({ todos, highlightId }: { todos: TodoItem[]; highlightId?: str
 }
 
 export default function TodoRenderer({ toolName, args, result }: ToolRendererProps) {
-  const action = ACTION_LABELS[toolName] ?? { label: "Plan", Icon: RefreshCw };
+  const action = ACTION_LABELS[toolName] ?? { label: "Plano", Icon: RefreshCw };
   const ActionIcon = action.Icon;
   const res = result as Record<string, unknown> | string | null;
 

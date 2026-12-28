@@ -99,7 +99,7 @@ func (m *Model) handleEnvelope(envelope protocol.Envelope) tea.Cmd {
 					}
 				}
 			}
-			message := "Command failed"
+			message := "Falha no comando"
 			if result.Error != nil && strings.TrimSpace(result.Error.Message) != "" {
 				message = result.Error.Message
 			}
@@ -206,7 +206,7 @@ func (m *Model) handleCollectionBootstrap(payload json.RawMessage) tea.Cmd {
 		return nil
 	}
 	if !validCollection(chunk.Collection) {
-		m.errorText = "Unknown collection: " + chunk.Collection
+		m.errorText = "Collection desconhecida: " + chunk.Collection
 		return nil
 	}
 	if chunk.Cursor == 0 {
@@ -285,7 +285,7 @@ func (m *Model) handleCollectionDelta(payload json.RawMessage) tea.Cmd {
 		return nil
 	}
 	if !validCollection(chunk.Collection) {
-		m.errorText = "Unknown collection: " + chunk.Collection
+		m.errorText = "Collection desconhecida: " + chunk.Collection
 		return nil
 	}
 	if chunk.Cursor == 0 {
@@ -492,14 +492,14 @@ func (m *Model) notifyBudgetPause() tea.Cmd {
 		m.budgetPauseNotified = true
 		if provider {
 			return m.showToastFor(
-				"LLM provider account is out of quota or credits — agents paused. "+
-					"Restore it, then send a message to continue, or ctrl-q to quit.",
+				"Conta do LLM provider sem quota ou credits — agentes pausados. "+
+					"Restaure, então envie mensagem para continuar, ou ctrl-q para sair.",
 				15*time.Second,
 			)
 		}
 		return m.showToastFor(
-			"Budget limit reached — agents paused. Send a message to continue "+
-				"(this extends the budget), or ctrl-q to quit.",
+			"Limite de budget alcançado — agentes pausados. Envie mensagem para continuar "+
+				"(isto estende o budget), ou ctrl-q para sair.",
 			15*time.Second,
 		)
 	}

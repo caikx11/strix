@@ -35,16 +35,16 @@ interface EmailReportViewProps {
 }
 
 const OTP_START_ERRORS: Record<string, string> = {
-  work_email_required: "Please use your work email, not a personal one.",
-  rate_limited: "Too many requests. Wait a minute and try again.",
-  invalid_email: "That email does not look right. Check it and try again.",
-  unavailable: "The email service is unavailable right now. Try again shortly.",
+  work_email_required: "Use seu email de trabalho, não pessoal.",
+  rate_limited: "Muitas requests. Espere um minuto e tente de novo.",
+  invalid_email: "Esse email não parece válido. Revise e tente de novo.",
+  unavailable: "Serviço de email indisponível agora. Tente daqui a pouco.",
 };
 
 const SEND_ERRORS: Record<string, string> = {
-  forbidden: "This email was unsubscribed from Strix, so we cannot send to it.",
-  too_large: "This report is too large to email. Try a smaller run.",
-  unavailable: "The email service is unavailable right now. Try again shortly.",
+  forbidden: "Este email foi unsubscribe da Strix, então não podemos enviar.",
+  too_large: "Este relatório é grande demais para email. Tente run menor.",
+  unavailable: "Serviço de email indisponível agora. Tente daqui a pouco.",
 };
 
 // A small set of common personal providers for instant client-side feedback.
@@ -95,11 +95,11 @@ export default function EmailReportView({
       return;
     }
     if (result.error === "reverify" || result.error === "unverified") {
-      setNotice("Your verification expired. Enter your email to verify again.");
+      setNotice("Sua verificação expirou. Entre email para verificar de novo.");
       setStep("email");
       return;
     }
-    setError(SEND_ERRORS[result.error] ?? "Could not send the report. Try again.");
+      setError(SEND_ERRORS[result.error] ?? "Não foi possível enviar relatório. Tente de novo.");
     setStep("disclosure");
   };
 

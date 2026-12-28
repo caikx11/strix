@@ -80,8 +80,8 @@ func (m Model) approvalView() string {
 	}
 	body := truncate(ansi.Strip(a.AgentName), width-4) + "\n" + strings.Join(lines, "\n") + "\n" +
 		fmt.Sprintf("%s · %s in %d:%02d", category, timeoutAction, seconds/60, seconds%60) + "\n" +
-		"←/→ choose · enter confirm · esc block"
-	return m.cornerPrompt(render.Bold(amber).Render(title), body, width, "Allow", "Block")
+		"←/→ escolher · enter confirmar · esc bloquear"
+	return m.cornerPrompt(render.Bold(amber).Render(title), body, width, "Permitir", "Bloquear")
 }
 
 // approvalLines wraps the action to the prompt and reports whether all of it fits on screen.

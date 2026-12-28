@@ -29,34 +29,34 @@ export interface StatusMeta {
 
 export const STATUS_META: Record<VulnerabilityStatus, StatusMeta> = {
   open: {
-    label: "Open",
+    label: "Aberto",
     color: "bg-red-500/10 text-red-400 border-red-500/20",
     dotColor: "bg-red-500",
-    description: "Newly discovered, awaiting triage",
+    description: "Recém descoberto, aguardando triage",
   },
   in_progress: {
-    label: "In Progress",
+    label: "Em andamento",
     color: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     dotColor: "bg-blue-500",
-    description: "Someone is working on this",
+    description: "Alguém está trabalhando nisso",
   },
   snoozed: {
-    label: "Snoozed",
+    label: "Adiado",
     color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
     dotColor: "bg-purple-500",
-    description: "Temporarily hidden until a follow-up date",
+    description: "Temporariamente oculto até data de follow-up",
   },
   fixed: {
-    label: "Fixed",
+    label: "Corrigido",
     color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
     dotColor: "bg-emerald-500",
-    description: "This vulnerability has been fixed",
+    description: "Esta vulnerabilidade foi corrigida",
   },
   ignored: {
-    label: "Ignored",
+    label: "Ignorado",
     color: "bg-gray-500/10 text-gray-400 border-gray-500/20",
     dotColor: "bg-gray-500",
-    description: "Acknowledged but accepted",
+    description: "Reconhecido, mas aceito",
   },
 };
 

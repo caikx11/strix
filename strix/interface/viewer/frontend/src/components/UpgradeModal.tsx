@@ -19,12 +19,12 @@ import { SIGNUP_URL, PRICING_URL, DEMO_URL, ctaUrl, trackCta } from "@/lib/cta";
  */
 
 const CLOUD_HIGHLIGHTS: { icon: React.ElementType; label: string }[] = [
-  { icon: GitPullRequest, label: "PR security reviews" },
-  { icon: Shield, label: "Attack surface monitoring" },
-  { icon: Zap, label: "Real-time threat intelligence" },
-  { icon: CalendarClock, label: "Scheduled pentesting" },
-  { icon: WandSparkles, label: "One-click autofix" },
-  { icon: Plug, label: "Jira, Linear & Slack integrations" },
+  { icon: GitPullRequest, label: "Revisões de segurança de PR" },
+  { icon: Shield, label: "Monitoramento de attack surface" },
+  { icon: Zap, label: "Inteligência de ameaças em tempo real" },
+  { icon: CalendarClock, label: "Pentesting agendado" },
+  { icon: WandSparkles, label: "Autofix em um clique" },
+  { icon: Plug, label: "Integrações Jira, Linear e Slack" },
 ];
 
 export function UpgradeModal({
@@ -80,7 +80,7 @@ export function UpgradeModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Upgrade your plan"
+      aria-label="Atualizar seu plano"
     >
       <div
         data-state={state}
@@ -90,7 +90,7 @@ export function UpgradeModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label="Fechar"
           className="absolute right-4 top-4 rounded-md p-1 text-[#888] transition-colors hover:bg-[#1a1a1a] hover:text-white"
         >
           <X className="h-4 w-4" />

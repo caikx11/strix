@@ -85,13 +85,13 @@ export function ScanPromptComposer({
     if (selectedTarget === ROOT_TARGET_VALUE) {
       return {
         targetId: rootAgent?.id ?? null,
-        targetName: "Root agent",
+        targetName: "Agente raiz",
       };
     }
     const agent = agents.find((a) => a.id === selectedTarget) ?? null;
     return {
       targetId: agent?.id ?? rootAgent?.id ?? null,
-      targetName: agent?.name ?? "Root agent",
+      targetName: agent?.name ?? "Agente raiz",
     };
   }, [agents, fixedAgentId, isModal, rootAgent, selectedTarget]);
 
@@ -128,12 +128,12 @@ export function ScanPromptComposer({
     setSending(false);
     if (res.ok) {
       setValue("");
-      setFeedback(`Sent to ${name}`);
+      setFeedback(`Enviado a ${name}`);
       track("agent_steered");
     } else if (res.error === "not_delivered") {
-      setFeedback("Could not reach that agent (it may have finished).");
+      setFeedback("Não foi possível alcançar esse agente (pode ter finished).");
     } else {
-      setFeedback("Could not send that message. Try again.");
+      setFeedback("Não foi possível enviar mensagem. Tente de novo.");
     }
   }, [sending, value, targetId, targetName]);
 
@@ -147,7 +147,7 @@ export function ScanPromptComposer({
           className
         )}
         aria-expanded={false}
-        aria-label="Expand live prompt composer"
+        aria-label="Expandir composer de prompt live"
       >
         <div className="flex min-w-0 items-center gap-2">
           <Sparkles className="h-4 w-4 shrink-0 text-[#666]" />
@@ -200,7 +200,7 @@ export function ScanPromptComposer({
                     role="listbox"
                   >
                     <TargetMenuItem
-                      label="Root agent"
+                      label="Agente raiz"
                       active={selectedTarget === ROOT_TARGET_VALUE}
                       onSelect={() => {
                         setSelectedTarget(ROOT_TARGET_VALUE);

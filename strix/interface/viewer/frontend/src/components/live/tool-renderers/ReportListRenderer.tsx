@@ -68,7 +68,7 @@ export default function ReportListRenderer({ toolName, result }: ToolRendererPro
           </div>
         ) : (
           <div className="mt-1 text-[#555] text-xs">
-            {(res && typeof res === "object" && (res.error as string)) || "Report not found"}
+            {(res && typeof res === "object" && (res.error as string)) || "Relatório não encontrado"}
           </div>
         )}
       </div>

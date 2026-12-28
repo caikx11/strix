@@ -26,7 +26,7 @@ export default function AgentCommsRenderer({ toolName, args }: ToolRendererProps
     return (
       <div>
         <span className={`font-semibold text-sm ${success === false ? "text-red-400/80" : "text-emerald-400/80"}`}>
-          {success === false ? "Agent failed" : "Agent completed"}
+          {success === false ? "Agente falhou" : "Agente concluído"}
         </span>
         {summary && <div className="mt-1.5"><TruncatedText text={summary} maxLines={20} /></div>}
         {findings && findings.length > 0 && (

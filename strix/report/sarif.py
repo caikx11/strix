@@ -666,11 +666,11 @@ def _coverage_rule_id(risk_area: str) -> str:
 
 
 def _build_coverage_rule(rule_id: str, risk_area: str) -> dict[str, Any]:
-    description = f"Coverage of {risk_area} across the assessed attack surface."
+    description = f"Cobertura de {risk_area} na attack surface avaliada."
     return {
         "id": rule_id,
         "name": _rule_name(rule_id, risk_area),
-        "shortDescription": {"text": f"Coverage: {risk_area}"},
+        "shortDescription": {"text": f"Cobertura: {risk_area}"},
         "fullDescription": {"text": description},
         "defaultConfiguration": {"level": "none"},
         "help": {"text": description, "markdown": description},

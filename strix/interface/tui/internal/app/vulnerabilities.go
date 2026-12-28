@@ -76,7 +76,7 @@ func (m Model) vulnerabilityListWidth() int {
 func (m Model) vulnerabilityTitle(index int) string {
 	title := render.StringValue(m.snapshot.Vulnerabilities[index]["title"])
 	if title == "" {
-		title = "Unknown Vulnerability"
+		title = "Vulnerabilidade desconhecida"
 	}
 	return title
 }
@@ -192,19 +192,19 @@ func (m Model) modalView() string {
 	switch m.modal {
 	case modalHelp:
 		title := lipgloss.NewStyle().Bold(true).Foreground(green).Width(34).Align(lipgloss.Center).Render("Strix Help")
-		body := lipgloss.NewStyle().Foreground(textColor).Render("F1        Help\nCtrl+O    Open viewer\nCtrl+Q/C  Quit\nESC       Stop Agent\nEnter     Send / expand node\nCtrl+J    Newline in message\nTab       Switch panels\n↑/↓       Browse sent messages\n          or navigate tree\nDrag      Select & copy text\nClick     Expand/collapse tool\nClick ▾/⤢ Collapse / zoom panel\nClick »/« Hide / show sidebar")
+		body := lipgloss.NewStyle().Foreground(textColor).Render("F1        Ajuda\nCtrl+O    Abrir viewer\nCtrl+Q/C  Sair\nESC       Parar agente\nEnter     Enviar / expandir nó\nCtrl+J    Nova linha na mensagem\nTab       Trocar painéis\n↑/↓       Navegar mensagens enviadas\n          ou árvore\nArrastar  Selecionar e copiar texto\nClique     Expandir/colapsar tool\nClique ▾/⤢ Colapsar / zoom painel\nClique »/« Ocultar / mostrar sidebar")
 		content := title + "\n\n" + body
 		return lipgloss.NewStyle().Width(38).Border(lipgloss.RoundedBorder()).BorderForeground(green).Background(black).Padding(1, 2).Render(content)
 	case modalQuit:
 		// #quit_dialog: width 24, border round #333333, title #d4d4d4.
-		return m.confirmView("Quit Strix?", 24, dark, textColor)
+		return m.confirmView("Sair da Strix?", 24, dark, textColor)
 	case modalStop:
 		name := "agent"
 		if len(m.snapshot.Agents) > 0 {
 			name = m.snapshot.Agents[m.selectedAgent].Name
 		}
 		// #stop_agent_dialog: width 30, border round #a3a3a3, title #a3a3a3.
-		return m.confirmView("🛑 Stop '"+name+"'?", 30, mid, mid)
+		return m.confirmView("🛑 Parar '"+name+"'?", 30, mid, mid)
 	case modalConfirmMount:
 		return m.mountConfirmView()
 	case modalApproval:
@@ -225,8 +225,8 @@ func (m Model) confirmView(title string, width int, border, titleColor lipgloss.
 // The mount prompt's buttons, named so the renderer and the click test cannot
 // drift apart.
 const (
-	mountConfirmLabel = "Mount"
-	mountCancelLabel  = "Skip"
+	mountConfirmLabel = "Montar"
+	mountCancelLabel  = "Pular"
 )
 
 // mountConfirmView asks before a target-less scan mounts the working directory.
@@ -322,17 +322,17 @@ func (m Model) confirmDialog(
 func vulnerabilityBody(v map[string]any) string {
 	fieldStyle := render.Bold(render.Field)
 	var b strings.Builder
-	b.WriteString("🐞 " + render.Bold(render.ReportHdr).Render("Vulnerability Report"))
+	b.WriteString("🐞 " + render.Bold(render.ReportHdr).Render("Relatório de Vulnerabilidade"))
 
 	field := func(label, value string) {
 		if value != "" {
 			b.WriteString("\n\n" + fieldStyle.Render(label+": ") + value)
 		}
 	}
-	field("Agent", render.StringValue(v["agent_name"]))
-	field("Title", render.StringValue(v["title"]))
+	field("Agente", render.StringValue(v["agent_name"]))
+	field("Título", render.StringValue(v["title"]))
 	if sev := render.StringValue(v["severity"]); sev != "" {
-		b.WriteString("\n\n" + fieldStyle.Render("Severity: ") +
+		b.WriteString("\n\n" + fieldStyle.Render("Severidade: ") +
 			lipgloss.NewStyle().Bold(true).Foreground(render.SeverityColor(sev)).Render(strings.ToUpper(sev)))
 	}
 	if score, ok := render.NumericValue(v["cvss"]); ok {
@@ -461,10 +461,10 @@ func (m *Model) showVulnerability(index int) {
 // The report's buttons. Prev and Next carry their arrows so a click test cannot
 // be fooled by the same word appearing in the body of a finding.
 const (
-	reportPrev = "‹ Prev"
-	reportNext = "Next ›"
-	reportCopy = "Copy"
-	reportDone = "Done"
+	reportPrev = "‹ Anterior"
+	reportNext = "Próximo ›"
+	reportCopy = "Copiar"
+	reportDone = "Concluído"
 )
 
 // reportButtons is the row as it stands, left to right. Stepping is offered only

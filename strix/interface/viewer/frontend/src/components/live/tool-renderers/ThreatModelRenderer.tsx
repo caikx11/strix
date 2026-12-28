@@ -11,13 +11,13 @@ interface Amendment {
 }
 
 const ACTION_LABELS: Record<string, { label: string; Icon: typeof Crosshair }> = {
-  get_threat_model: { label: "Threat model", Icon: Crosshair },
-  save_threat_model: { label: "Threat model saved", Icon: Save },
-  amend_threat_model: { label: "Threat model amended", Icon: Plus },
+  get_threat_model: { label: "Modelo de ameaça", Icon: Crosshair },
+  save_threat_model: { label: "Modelo de ameaça salvo", Icon: Save },
+  amend_threat_model: { label: "Modelo de ameaça alterado", Icon: Plus },
 };
 
 export default function ThreatModelRenderer({ toolName, args, result }: ToolRendererProps) {
-  const action = ACTION_LABELS[toolName] ?? { label: "Threat model", Icon: Crosshair };
+  const action = ACTION_LABELS[toolName] ?? { label: "Modelo de ameaça", Icon: Crosshair };
   const ActionIcon = action.Icon;
   const target = (args.target as string) ?? "";
   const res = result as Record<string, unknown> | string | null;
@@ -41,7 +41,7 @@ export default function ThreatModelRenderer({ toolName, args, result }: ToolRend
       <div>
         {header}
         <div className="mt-1.5 text-red-400/70 text-[13px]">
-          {(structured.error as string) ?? "Threat model call failed"}
+          {(structured.error as string) ?? "Chamada de modelo de ameaça falhou"}
         </div>
       </div>
     );

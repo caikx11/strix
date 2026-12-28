@@ -115,7 +115,7 @@ class _NumberedCanvas(pdfcanvas.Canvas):  # type: ignore[misc]  # reportlab base
     def _draw_footer(self, page: int, total: int) -> None:
         self.setFont(_SANS, 8)
         self.setFillColor(_FAINT)
-        self.drawCentredString(_PAGE_W / 2, 14 * mm, f"Page {page} of {total}")
+        self.drawCentredString(_PAGE_W / 2, 14 * mm, f"Página {page} de {total}")
 
 
 class _LogoMark(Flowable):  # type: ignore[misc]  # reportlab base is untyped
@@ -372,15 +372,15 @@ def _cover(
         )
     )
 
-    target = primary_target(record) or "Target"
+    target = primary_target(record) or "Alvo"
     meta_rows = [
-        ("TARGET", primary_target(record) or "unknown target"),
+        ("ALVO", primary_target(record) or "alvo desconhecido"),
         ("RUN", run_name),
-        ("SCAN MODE", str(record.get("scan_mode") or "n/a")),
-        ("STATUS", str(record.get("status") or "n/a")),
-        ("STARTED", _fmt_time(record.get("start_time"))),
-        ("COMPLETED", _fmt_time(record.get("end_time"))),
-        ("DURATION", _duration(record.get("start_time"), record.get("end_time"))),
+        ("MODO DO SCAN", str(record.get("scan_mode") or "n/d")),
+        ("ESTADO", str(record.get("status") or "n/d")),
+        ("INICIADO", _fmt_time(record.get("start_time"))),
+        ("CONCLUÍDO", _fmt_time(record.get("end_time"))),
+        ("DURAÇÃO", _duration(record.get("start_time"), record.get("end_time"))),
     ]
     meta_table = Table(
         [
@@ -401,7 +401,7 @@ def _cover(
         )
     )
 
-    confidential = Table([[Paragraph("CONFIDENTIAL", styles["confidential"])]], colWidths=[120])
+    confidential = Table([[Paragraph("CONFIDENCIAL", styles["confidential"])]], colWidths=[120])
     confidential.setStyle(
         TableStyle(
             [
@@ -417,9 +417,9 @@ def _cover(
     return [
         header,
         Spacer(1, 150),
-        Paragraph("PENETRATION TEST REPORT", styles["badge_label"]),
+        Paragraph("RELATÓRIO DE PENTEST", styles["badge_label"]),
         Spacer(1, 20),
-        Paragraph("Security Assessment", styles["cover_title"]),
+        Paragraph("Avaliação de Segurança", styles["cover_title"]),
         Paragraph(_esc(target), styles["cover_org"]),
         Spacer(1, 28),
         meta_table,
@@ -564,7 +564,7 @@ def _field_block(
 def _finding_flowables(
     styles: dict[str, ParagraphStyle], index: int, vuln: dict[str, Any]
 ) -> list[Flowable]:
-    title = vuln.get("title") or "Untitled finding"
+    title = vuln.get("title") or "Finding sem título"
     severity = _normalize_severity(vuln.get("severity"))
 
     meta_bits = []
@@ -585,18 +585,18 @@ def _finding_flowables(
         header.append(Paragraph("&nbsp;&nbsp;".join(meta_bits), styles["meta_inline"]))
 
     story: list[Flowable] = [KeepTogether(header)]
-    story.extend(_field_block(styles, "Description", vuln.get("description")))
-    story.extend(_field_block(styles, "Impact", vuln.get("impact")))
-    story.extend(_field_block(styles, "Technical analysis", vuln.get("technical_analysis")))
-    story.extend(_field_block(styles, "Proof of concept", vuln.get("poc_description")))
+    story.extend(_field_block(styles, "Descrição", vuln.get("description")))
+    story.extend(_field_block(styles, "Impacto", vuln.get("impact")))
+    story.extend(_field_block(styles, "Análise técnica", vuln.get("technical_analysis")))
+    story.extend(_field_block(styles, "Prova de conceito", vuln.get("poc_description")))
     poc_script = _strip_code_fence(vuln.get("poc_script_code"))
-    story.extend(_field_block(styles, "PoC script", poc_script, code=True))
-    story.extend(_field_block(styles, "Evidence", vuln.get("evidence"), code=True))
+    story.extend(_field_block(styles, "Script do PoC", poc_script, code=True))
+    story.extend(_field_block(styles, "Evidência", vuln.get("evidence"), code=True))
 
     remediation = vuln.get("remediation_steps")
     if isinstance(remediation, list):
         remediation = "\n".join(str(step) for step in remediation)
-    story.extend(_field_block(styles, "Remediation", remediation))
+    story.extend(_field_block(styles, "Remediação", remediation))
 
     story.append(Spacer(1, 22))
     return story
@@ -606,11 +606,11 @@ def _overview_flowables(
     styles: dict[str, ParagraphStyle], record: dict[str, Any], total: int, counts: dict[str, int]
 ) -> list[Flowable]:
     story: list[Flowable] = [
-        _section(styles, "Executive Summary"),
+        _section(styles, "Visão executiva"),
         Spacer(1, 16),
         _severity_grid(styles, counts),
         Spacer(1, 10),
-        Paragraph(f"<b>{total}</b> total findings across this assessment.", styles["body"]),
+        Paragraph(f"<b>{total}</b> problemas no total nesta avaliação.", styles["body"]),
     ]
     scan_results = record.get("scan_results")
     if not isinstance(scan_results, dict):
@@ -620,9 +620,9 @@ def _overview_flowables(
         story.append(Spacer(1, 16))
         story.extend(_markdown_flowables(_strip_leading_heading(summary), styles))
     for label, key in (
-        ("Methodology", "methodology"),
-        ("Technical Analysis", "technical_analysis"),
-        ("Recommendations", "recommendations"),
+        ("Metodologia", "methodology"),
+        ("Análise técnica", "technical_analysis"),
+        ("Recomendações", "recommendations"),
     ):
         value = scan_results.get(key)
         if isinstance(value, str) and value.strip():
@@ -664,7 +664,7 @@ def generate_report_pdf(run_dir: Path) -> bytes:
         for index, vuln in enumerate(vulns, start=1):
             story.extend(_finding_flowables(styles, index, vuln))
     else:
-        story.append(Paragraph("No findings were recorded for this run.", styles["body"]))
+        story.append(Paragraph("Nenhum problema registrado para este run.", styles["body"]))
 
     doc.build(story, canvasmaker=_NumberedCanvas)
     return buffer.getvalue()

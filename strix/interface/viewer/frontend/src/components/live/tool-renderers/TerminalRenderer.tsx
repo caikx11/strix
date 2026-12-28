@@ -119,7 +119,7 @@ export default function TerminalRenderer({ toolName, args, result }: ToolRendere
 
   return (
     <div>
-      <span className="text-emerald-400/80 font-semibold text-sm">{isStdin ? "Terminal input" : "Terminal"}</span>
+      <span className="text-emerald-400/80 font-semibold text-sm">{isStdin ? "Entrada do terminal" : "Terminal"}</span>
       {command && <SyntaxBlock code={command} language="bash" collapsible />}
       {error && <CodeBlock className="text-red-400/70">{error}</CodeBlock>}
       {output && <CodeBlock className="text-[#666]">{output}</CodeBlock>}

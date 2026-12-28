@@ -131,7 +131,7 @@ export function RunDetails({
           </h3>
           <dl className="space-y-2.5">
             {targets.length > 0 && (
-              <Field label="Targets">
+              <Field label="Alvos">
                 <div className="space-y-1">
                   {targets.map((t, i) => (
                     <div key={i} className="flex flex-wrap items-center gap-2">
@@ -146,18 +146,18 @@ export function RunDetails({
                 </div>
               </Field>
             )}
-            <Field label="Instruction">
+              <Field label="Instrução">
               {instruction ? (
                 <span className="whitespace-pre-wrap">{instruction}</span>
               ) : (
                 <span className="text-[#666]">None</span>
               )}
             </Field>
-            {scanMode && <Field label="Pentest mode">{scanMode}</Field>}
-            <Field label="Scope">{scope}</Field>
-            <Field label="Mode">{nonInteractive ? "Non-interactive" : "Interactive"}</Field>
+            {scanMode && <Field label="Modo do pentest">{scanMode}</Field>}
+            <Field label="Escopo">{scope}</Field>
+            <Field label="Modo">{nonInteractive ? "Não interativo" : "Interativo"}</Field>
             {localSources.length > 0 && (
-              <Field label="Local sources">
+              <Field label="Fontes locais">
                 <div className="space-y-0.5 font-mono text-[#ddd]">
                   {localSources.map((s, i) => (
                     <div key={i}>{s}</div>
@@ -165,7 +165,7 @@ export function RunDetails({
                 </div>
               </Field>
             )}
-            {status && <Field label="Status">{status}</Field>}
+            {status && <Field label="Estado">{status}</Field>}
           </dl>
         </section>
 
@@ -175,9 +175,9 @@ export function RunDetails({
           </h3>
           {hasUsage ? (
             <dl className="space-y-2.5 tabular-nums">
-              <Field label="Model">{models.length ? models.join(", ") : "n/a"}</Field>
+              <Field label="Modelo">{models.length ? models.join(", ") : "n/d"}</Field>
               {subscription && (
-                <Field label="Provider">
+                <Field label="Provedor">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="rounded-full border border-[#22c55e]/40 bg-[#22c55e]/10 px-2 py-0.5 text-[11px] text-[#22c55e]">
                       ChatGPT subscription

@@ -7,9 +7,9 @@ import type { View } from "@/App";
 const MAX_MESSAGE = 5000;
 
 const ERROR_COPY: Record<string, string> = {
-  invalid_email: "That email doesn't look right.",
-  invalid_message: "Please write a little more.",
-  unavailable: "Couldn't send that just now. Try again.",
+  invalid_email: "Esse email não parece válido.",
+  invalid_message: "Escreva um pouco mais.",
+  unavailable: "Não foi possível enviar agora. Tente de novo.",
 };
 
 /**
@@ -103,7 +103,7 @@ export default function FeedbackView({
                 maxLength={MAX_MESSAGE}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
-                placeholder="What's working, what's not, what you'd love to see…"
+                placeholder="O que funciona, o que não, o que você gostaria de ver…"
                 className="w-full resize-y rounded-lg border border-[#2a2a2a] bg-black px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-white/50 focus:ring-2 focus:ring-white/10"
               />
             </label>
@@ -124,7 +124,7 @@ export default function FeedbackView({
               disabled={!canSend}
               className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-60"
             >
-              {step === "sending" ? "Sending…" : "Send feedback"}
+              {step === "sending" ? "Enviando…" : "Enviar feedback"}
             </button>
           </>
         )}

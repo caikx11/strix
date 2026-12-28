@@ -55,7 +55,7 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 
 	title := render.StringValue(v["title"])
 	if title == "" {
-		title = "Untitled Vulnerability"
+		title = "Vulnerabilidade sem título"
 	}
 	lines = append(lines, "# "+title, "")
 
@@ -65,17 +65,17 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 		}
 	}
 	field("ID", render.StringValue(v["id"]))
-	field("Severity", strings.ToUpper(render.StringValue(v["severity"])))
-	field("Found", render.StringValue(v["timestamp"]))
-	field("Agent", render.StringValue(v["agent_name"]))
-	field("Target", render.StringValue(v["target"]))
+	field("Severidade", strings.ToUpper(render.StringValue(v["severity"])))
+	field("Encontrado", render.StringValue(v["timestamp"]))
+	field("Agente", render.StringValue(v["agent_name"]))
+	field("Alvo", render.StringValue(v["target"]))
 	if dep, ok := v["dependency_metadata"].(map[string]any); ok {
 		field("Package", render.StringValue(dep["package_name"]))
-		field("Ecosystem", render.StringValue(dep["package_ecosystem"]))
-		field("Installed Version", render.StringValue(dep["installed_version"]))
-		field("Fixed Version", render.StringValue(dep["fixed_version"]))
-		field("Introduced By", render.StringValue(dep["introduced_by"]))
-		field("Dependency Chain", render.StringValue(dep["dependency_path"]))
+		field("Ecosistema", render.StringValue(dep["package_ecosystem"]))
+		field("Versão instalada", render.StringValue(dep["installed_version"]))
+		field("Versão corrigida", render.StringValue(dep["fixed_version"]))
+		field("Introduzido por", render.StringValue(dep["introduced_by"]))
+		field("Cadeia de dependência", render.StringValue(dep["dependency_path"]))
 	}
 	field("Endpoint", render.StringValue(v["endpoint"]))
 	field("Method", render.StringValue(v["method"]))

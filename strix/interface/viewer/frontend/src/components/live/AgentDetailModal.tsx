@@ -122,7 +122,7 @@ export function AgentDetailModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Agent ${shownAgent.name}`}
+      aria-label={`Agente ${shownAgent.name}`}
     >
       <div
         className="relative flex h-[60vh] w-[calc(100vw-4rem)] max-w-6xl flex-col overflow-hidden rounded-xl border border-[#222] bg-[#0a0a0a] shadow-2xl"
@@ -139,7 +139,7 @@ export function AgentDetailModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label="Fechar"
             className="flex-shrink-0 rounded-md p-1 text-[#888] transition-colors hover:bg-[#1a1a1a] hover:text-white"
           >
             <X className="h-4 w-4" />
@@ -151,8 +151,8 @@ export function AgentDetailModal({
             <AgentTranscript agent={shownAgent} events={events} showHeader={false} />
           )}
           {contentReady && approvalHistory.some(entry => entry.agent_id === shownAgent.id) && (
-            <section aria-label="Action approval history" className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm">
-              <h3 className="font-semibold">Action approvals</h3>
+            <section aria-label="Histórico de aprovação de ação" className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm">
+              <h3 className="font-semibold">Aprovações de ação</h3>
               <ol className="space-y-3">{approvalHistory.filter(entry => entry.agent_id === shownAgent.id).map((entry, index) => <li key={`${entry.timestamp}-${index}`} className="space-y-1 text-white/70"><p>{entry.content}</p>{entry.summary && <pre className="whitespace-pre-wrap break-words font-mono text-xs [overflow-wrap:anywhere]"><code translate="no">{entry.summary}</code></pre>}</li>)}</ol>
             </section>
           )}
