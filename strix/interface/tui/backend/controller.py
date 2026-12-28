@@ -305,7 +305,7 @@ class TuiController:
                     projected["id"] = f"vulnerability-{index}"
                 result.append(projected)
             return result
-        raise ValueError(f"Unknown collection: {name}")
+        raise ValueError(f"Collection desconhecida: {name}")
 
     def collection_snapshot(self, name: str) -> tuple[int | None, list[dict[str, Any]]]:
         """Return a collection cursor and complete bounded projection."""
@@ -321,7 +321,7 @@ class TuiController:
     ) -> tuple[int, list[dict[str, Any]]]:
         """Return event upserts since a monotonic source cursor."""
         if name != "events":
-            raise ValueError(f"Collection {name!r} does not expose incremental changes")
+            raise ValueError(f"Collection {name!r} não expõe mudanças incrementais")
         next_cursor, events = self.live_view.event_changes_since(cursor)
         return next_cursor, [
             collection_item_projection(event) for event in events[-MAX_TERMINAL_EVENTS:]
@@ -341,7 +341,7 @@ class TuiController:
         }
         handler = handlers.get(command)
         if handler is None:
-            raise ValueError(f"Unknown command: {command}")
+            raise ValueError(f"Comando desconhecido: {command}")
         result = await handler(payload)
         self.notify_changed()
         return result
@@ -357,25 +357,25 @@ class TuiController:
         self._require_setup_mutable()
         instruction = payload.get("instruction", "")
         if not isinstance(instruction, str):
-            raise TypeError("instruction must be a string")
+            raise TypeError("instruction deve ser string")
         self.instruction = instruction.strip()
         return {"instruction": self.instruction}
 
     async def _start(self, payload: dict[str, Any]) -> dict[str, Any]:
         if self.scan_started or self._start_in_progress:
-            raise RuntimeError("Scan is already starting or running")
+            raise RuntimeError("Scan já está Starting ou running")
         # Launching with no target mounts the working directory, so it requires
         # the user's explicit confirmation rather than happening silently.
         mount_working_dir = payload.get("mount_working_dir", False)
         if not isinstance(mount_working_dir, bool):
-            raise TypeError("mount_working_dir must be a boolean")
+            raise TypeError("mount_working_dir deve ser booleano")
         model = (load_settings().llm.model or "").strip()
         if not model:
-            raise ValueError("No model configured. Set STRIX_LLM first.")
+            raise ValueError("Nenhum model configurado. Configure STRIX_LLM primeiro.")
         if self._on_start is None:
-            raise RuntimeError("Scan start is unavailable")
+            raise RuntimeError("Scan start indisponível")
         if not self.targets and not mount_working_dir:
-            raise ValueError("No target set. Add a target first.")
+            raise ValueError("Nenhum target definido. Adicione target primeiro.")
         # The model check runs while still on the start screen, for a bare
         # prompt as much as for a named target, so a failure lands in the setup
         # log where the user can fix it and retry rather than in a dead run.
@@ -403,7 +403,7 @@ class TuiController:
 
     async def _begin_scan(self) -> None:
         if self._on_start is None:
-            raise RuntimeError("Scan start is unavailable")
+            raise RuntimeError("Scan start indisponível")
         self._start_in_progress = True
         try:
             await self._on_start()

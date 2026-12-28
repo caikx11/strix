@@ -106,7 +106,7 @@ def _login(console: Console, argv: list[str]) -> int:
     parser.add_argument(
         "--no-browser",
         action="store_true",
-        help="Do not open the browser. Print the verification URL instead.",
+        help="Não abre o browser. Imprime a URL de verificação.",
     )
     scope_mode = parser.add_mutually_exclusive_group()
     scope_mode.add_argument(
@@ -115,31 +115,31 @@ def _login(console: Console, argv: list[str]) -> int:
         metavar="SCOPE",
         default=None,
         help=(
-            "API scopes for the token, for example scans:read billing:write. "
-            "The server always includes a minimum scope set. "
-            "Without this option, an interactive picker opens after the browser step."
+            "Scopes API do token, ex.: scans:read billing:write. "
+            "O servidor sempre inclui scopes mínimos. "
+            "Sem esta opção, picker interativo abre após o browser."
         ),
     )
     scope_mode.add_argument(
         "--scope-profile",
         choices=("minimal", "recommended", "full"),
         default=None,
-        help="Scope profile to approve. Defaults to an interactive choice in a TTY.",
+        help="Perfil de scope para aprovar. Padrão: escolha interativa no TTY.",
     )
     parser.add_argument(
         "--device-name",
         default=None,
         metavar="NAME",
-        help="Privacy-safe label shown for this CLI session in the dashboard.",
+        help="Label privacy-safe mostrado para esta sessão CLI no dashboard.",
     )
     parser.add_argument(
         "--workspace",
         metavar="WORKSPACE",
         default=None,
         help=(
-            "Workspace that receives the token, by ID or by exact name. "
-            "Without this option, an interactive picker opens when you have "
-            "more than one workspace."
+            "Workspace que recebe o token, por ID ou nome exato. "
+            "Sem esta opção, picker interativo abre quando há "
+            "mais de um workspace."
         ),
     )
     previous_record = read_record()
@@ -150,9 +150,9 @@ def _login(console: Console, argv: list[str]) -> int:
 
     console.print()
     host = urlparse(_app_url()).netloc or _app_url()
-    console.print(f"[bold]Signing in to the Strix platform[/] [dim]({_terminal_markup(host)})[/]")
+    console.print(f"[bold]Entrando na plataforma Strix[/] [dim]({_terminal_markup(host)})[/]")
     console.print(
-        "[dim]This creates your account and workspace when needed, and stores an API token.[/]"
+        "[dim]Cria conta e workspace quando necessário, e salva API token.[/]"
     )
     console.print()
 

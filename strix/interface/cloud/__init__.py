@@ -24,25 +24,25 @@ from strix.interface.platform_cli import run_login
 from strix.interface.terminal_text import sanitize_terminal_text
 
 
-_USAGE_HEADER = """[bold]Usage:[/] strix cloud <command> [arguments]
+_USAGE_HEADER = """[bold]Uso:[/] strix cloud <command> [arguments]
 
-[bold]Session commands:[/]
-  login       Sign in to the managed platform and store an API token
-  logout      Remove the stored API token
-  whoami      Show the stored account, workspace, and token state
-  session     Inspect or narrow the remote CLI session
-  credits     Show the credit balance of the workspace
+[bold]Comandos de sessão:[/]
+  login       Entra na platform managed e salva API token
+  logout      Remove o API token salvo
+  whoami      Mostra conta, workspace e estado do token salvos
+  session     Inspeciona ou reduz a sessão CLI remota
+  credits     Mostra saldo de credits do workspace
 
-[bold]Resource commands:[/]"""
+[bold]Comandos de recursos:[/]"""
 
 _USAGE_FOOTER = """
-Run [bold]strix cloud <command> help[/] to list its verbs. Common read-only
-commands may also run their default verb when no verb is given.
-Every REST resource command accepts [bold]--json[/] and [bold]--token[/]. Write
-commands accept [bold]--data[/] with a JSON object of extra request fields.
-Login is an interactive device flow; [bold]whoami[/] and [bold]logout[/] also
-produce JSON automatically when output is redirected.
-API reference: https://docs.app.strix.ai"""
+Run [bold]strix cloud <command> help[/] para listar verbs. Comandos read-only
+comuns também podem rodar default verb quando nenhum verb dado.
+Todo comando de recurso REST aceita [bold]--json[/] e [bold]--token[/]. Write
+commands aceitam [bold]--data[/] com JSON object de extra request fields.
+Login é interactive device flow; [bold]whoami[/] e [bold]logout[/] também
+produzem JSON automaticamente quando output redirect.
+Referência API: https://docs.app.strix.ai"""
 
 _HELP_TOKENS = frozenset({"-h", "--help", "help"})
 
@@ -62,7 +62,7 @@ def run_cloud(argv: list[str]) -> int:
         if json_mode(flag="--json" in argv):
             sys.stdout.write(json.dumps({"error": "Interrupted.", "interrupted": True}) + "\n")
         else:
-            Console(stderr=True).print("[yellow]Interrupted.[/]")
+            Console(stderr=True).print("[yellow]Interrompido.[/]")
         return 130
 
 
@@ -96,14 +96,14 @@ def _run_cloud(argv: list[str]) -> int:  # noqa: PLR0911, PLR0912
             if "--json" in rest:
                 sys.stdout.write(json.dumps({"error": str(exc)}) + "\n")
             else:
-                console.print(f"[red]Error:[/] {escape(sanitize_terminal_text(exc))}")
+                console.print(f"[red]Erro:[/] {escape(sanitize_terminal_text(exc))}")
             return exc.exit_code
 
     if group not in SPEC:
         if as_json:
             sys.stdout.write(json.dumps({"error": f"unknown command: {group}"}) + "\n")
             return 2
-        console.print(f"[red]Unknown command:[/] {escape(sanitize_terminal_text(group))}")
+        console.print(f"[red]Comando desconhecido:[/] {escape(sanitize_terminal_text(group))}")
         _print_usage(console)
         return 2
     group_help = _is_help_request(rest)
@@ -144,7 +144,7 @@ def _print_verbs(
             {"name": verb, "help": command.help} for verb, command in SPEC[group].items()
         ]
         if group == "workspaces":
-            verbs.append({"name": "use", "help": "Switch the stored token to another workspace."})
+            verbs.append({"name": "use", "help": "Troca o token salvo para outro workspace."})
         payload: dict[str, object] = {
             "command": f"strix cloud {group}",
             "verbs": verbs,
@@ -157,7 +157,7 @@ def _print_verbs(
     for verb, cmd in SPEC[group].items():
         console.print(f"  {verb:<28}{cmd.help}")
     if group == "workspaces":
-        console.print(f"  {'use':<28}Switch the stored token to another workspace.")
+        console.print(f"  {'use':<28}Troca o token salvo para outro workspace.")
 
 
 def _print_usage_json() -> None:

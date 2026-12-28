@@ -202,11 +202,11 @@ def pull_docker_image() -> None:
 
     logger.info("Pulling docker image: %s", image)
     console.print()
-    console.print(f"[dim]Pulling image[/] {image}")
-    console.print("[dim yellow]This only happens on first run and may take a few minutes...[/]")
+    console.print(f"[dim]Baixando imagem[/] {image}")
+    console.print("[dim yellow]Só acontece no primeiro run e pode levar alguns minutos...[/]")
     console.print()
 
-    with console.status("[bold cyan]Downloading image layers...", spinner="dots") as status:
+    with console.status("[bold cyan]Baixando camadas da imagem...", spinner="dots") as status:
         try:
             layers_info: dict[str, str] = {}
             last_update = ""

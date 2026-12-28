@@ -170,32 +170,32 @@ def prepare_scan_source(
             return bundle
         if as_json or not (sys.stdin.isatty() and sys.stdout.isatty()):
             _source_approval_error(
-                "source upload requires explicit approval in non-interactive mode. "
-                "Review with --dry-run --show-files, then rerun with "
-                "--approve-sha256 <reviewed hash>; use --yes only for a deliberate "
-                "one-shot approval of the snapshot built by that invocation."
+                "source upload requer aprovação explícita em non-interactive mode. "
+                "Revise com --dry-run --show-files, então rerun com "
+                "--approve-sha256 <reviewed hash>; use --yes só para aprovação "
+                "one-shot deliberada do snapshot desta invocation."
             )
         console.print(
-            "[bold]Local source upload[/]\n"
-            f"  {len(bundle.manifest.files):,} file(s), "
+            "[bold]Upload de local source[/]\n"
+            f"  {len(bundle.manifest.files):,} arquivo(s), "
             f"{_format_bytes(bundle.manifest.total_bytes)} "
-            f"({_format_bytes(bundle.archive_bytes)} compressed)\n"
-            f"  {sum(bundle.manifest.excluded.values()):,} path(s) excluded\n"
-            "  Only the selected files will be sent to Strix Cloud."
+            f"({_format_bytes(bundle.archive_bytes)} comprimido)\n"
+            f"  {sum(bundle.manifest.excluded.values()):,} path(s) excluído(s)\n"
+            "  Só os arquivos selecionados serão enviados ao Strix Cloud."
         )
         if getattr(args, "show_files", False):
-            console.print(f"\n[bold]Selected files ({len(bundle.manifest.files):,})[/]")
+            console.print(f"\n[bold]Arquivos selecionados ({len(bundle.manifest.files):,})[/]")
             for selected in bundle.manifest.files:
                 console.print(
                     f"  {escape(sanitize_terminal_text(selected.archive_name))}", soft_wrap=True
                 )
         answer = (
-            console.input("Upload this source and start the scan? [y/N]: ", markup=False)
+            console.input("Enviar esta source e iniciar scan? [y/N]: ", markup=False)
             .strip()
             .lower()
         )
         if answer not in ("y", "yes"):
-            _source_approval_error("source upload cancelled.")
+            _source_approval_error("source upload cancelado.")
         keep_bundle = True
         return bundle
     finally:

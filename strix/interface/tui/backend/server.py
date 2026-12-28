@@ -75,7 +75,7 @@ class TuiBackendServer:
     ) -> None:
         """Negotiate protocol v3 before activating command or state traffic."""
         if self._socket is not None:
-            raise RuntimeError("TUI backend is already started")
+            raise RuntimeError("TUI backend já iniciado")
         connection.setblocking(False)  # noqa: FBT003
         self._socket = connection
         timeout = _HANDSHAKE_TIMEOUT if handshake_timeout is None else handshake_timeout
@@ -83,9 +83,9 @@ class TuiBackendServer:
             await self._send(envelope("hello", {"capabilities": list(PROTOCOL_CAPABILITIES)}))
             await asyncio.wait_for(self._receive_ready(), timeout=timeout)
         except TimeoutError as exc:
-            raise ProtocolHandshakeError("Timed out waiting for TUI protocol ready") from exc
+            raise ProtocolHandshakeError("Tempo esgotado esperando TUI protocol ready") from exc
         except (EOFError, ConnectionError, OSError) as exc:
-            raise ProtocolHandshakeError(f"TUI closed during protocol handshake: {exc}") from exc
+            raise ProtocolHandshakeError(f"TUI fechou durante protocol handshake: {exc}") from exc
         except (TypeError, ValueError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             raise ProtocolHandshakeError(str(exc)) from exc
 

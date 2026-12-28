@@ -125,24 +125,24 @@ def run_topup(  # noqa: PLR0911, PLR0912, PLR0915
                 console,
                 {
                     "error": (
-                        "Payment requires explicit approval in non-interactive mode. "
-                        "Review the challenge, then re-run with --yes to authorize payment."
+                        "Pagamento requer aprovação explícita no modo non-interactive. "
+                        "Revise challenge, então re-run com --yes para autorizar pagamento."
                     ),
                     "challenge": challenge,
                 },
                 as_json=as_json,
             )
             return http.EXIT_PAYMENT
-        answer = console.input(f"Buy {credit_count} credit(s) now? [y/N]: ").strip().lower()
+        answer = console.input(f"Comprar {credit_count} credit(s) agora? [y/N]: ").strip().lower()
         if answer not in ("y", "yes"):
-            console.print("[yellow]Payment cancelled.[/]")
+            console.print("[yellow]Pagamento cancelado.[/]")
             return http.EXIT_PAYMENT
 
     npx = shutil.which("npx")
     if npx is None:
         message = (
-            "Payment requires a wallet client. Install Node.js and run the command again, "
-            "or pay the challenge with an MPP wallet client."
+            "Pagamento requer wallet client. Instale Node.js e rode comando de novo, "
+            "ou pague challenge com MPP wallet client."
         )
         if as_json:
             emit(
@@ -152,7 +152,7 @@ def run_topup(  # noqa: PLR0911, PLR0912, PLR0915
             )
         else:
             emit(console, challenge, as_json=False)
-            console.print(f"[yellow]Payment required.[/] {message}")
+            console.print(f"[yellow]Pagamento requerido.[/] {message}")
         return http.EXIT_PAYMENT
 
     payment_method = getattr(args, "payment_method", None) or os.environ.get(
@@ -214,8 +214,8 @@ def run_topup(  # noqa: PLR0911, PLR0912, PLR0915
     stderr = str(getattr(result, "stderr", "") or "").strip()
     if not as_json:
         console.print(
-            "[yellow]The wallet exited without a confirmed receipt. The payment outcome is "
-            "unknown; run `strix cloud billing credits` before retrying.[/]"
+            "[yellow]A wallet saiu sem receipt confirmado. Outcome de pagamento é "
+            "desconhecido; rode `strix cloud billing credits` antes de retry.[/]"
         )
         detail = _wallet_detail(stderr or stdout or "")
         if detail:
@@ -426,7 +426,7 @@ def _run_link_wallet_flow(
     request_id, approval_url = spend_request
 
     if not quiet:
-        console.print(f"[yellow]Approve the payment in the Link app:[/] {approval_url}")
+        console.print(f"[yellow]Aprove pagamento no Link app:[/] {approval_url}")
         if sys.stdin.isatty() and sys.stdout.isatty() and approval_url.startswith("https://"):
             with suppress(Exception):
                 webbrowser.open(approval_url)
@@ -632,9 +632,9 @@ def _prepare_link_wallet(console: Console, npx: str, *, as_json: bool) -> str | 
         return manual_setup
 
     console.print(
-        "[yellow]No Stripe Link wallet is connected.[/] Strix starts the Link sign-in now. "
-        "Approve the connection in the Link app, then Strix continues the payment. "
-        "The user approves every payment in the Link app."
+        "[yellow]Nenhuma Stripe Link wallet conectada.[/] Strix inicia Link sign-in agora. "
+        "Aprove conexão no Link app, então Strix continua pagamento. "
+        "Usuário aprova todo pagamento no Link app."
     )
     try:
         _run_link_cli(

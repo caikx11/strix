@@ -595,7 +595,7 @@ def emit(  # noqa: PLR0911, PLR0912, PLR0915
         sys.stdout.write(json.dumps(data, indent=2, default=str) + "\n")
         return
     if warning:
-        console.print(f"[bold yellow]Save this now:[/] {escape(sanitize_terminal_text(warning))}")
+        console.print(f"[bold yellow]Salve isto agora:[/] {escape(sanitize_terminal_text(warning))}")
     hint = _combine_hints(hint, _pagination_hint(data))
     if view == "source_manifest" and _is_record(data):
         _print_source_manifest(console, data)
@@ -650,7 +650,7 @@ def emit(  # noqa: PLR0911, PLR0912, PLR0915
                 scan_rows,
                 row_numbers=False,
                 omit_columns=omit_columns,
-                hint=_combine_hints("Inspect one scan with `strix cloud scans get ID`.", hint),
+                hint=_combine_hints("Inspecione um scan com `strix cloud scans get ID`.", hint),
                 view=view,
             )
             return
@@ -662,7 +662,7 @@ def emit(  # noqa: PLR0911, PLR0912, PLR0915
                 vulnerability_rows,
                 row_numbers=False,
                 omit_columns=omit_columns | frozenset({"scan_id"}),
-                hint=_combine_hints("Inspect one finding with `strix cloud vulns get ID`.", hint),
+                hint=_combine_hints("Inspecione um finding com `strix cloud vulns get ID`.", hint),
                 view=view,
             )
             return
@@ -675,7 +675,7 @@ def emit(  # noqa: PLR0911, PLR0912, PLR0915
                 row_numbers=False,
                 omit_columns=omit_columns,
                 hint=_combine_hints(
-                    "Use `strix cloud pr-reviews get ID` for one review.",
+                    "Use `strix cloud pr-reviews get ID` para uma review.",
                     _view_hint(data, view),
                     hint,
                 ),
@@ -821,7 +821,7 @@ def _view_hint(data: Any, view: str | None) -> str | None:
         if isinstance(address, str) and address.strip():
             hint = f"Inbox: {sanitize_terminal_text(address.strip())}."
     elif view == "GET /schedules":
-        hint = "Inspect one schedule with `strix cloud schedules get ID`."
+        hint = "Inspecione um schedule com `strix cloud schedules get ID`."
     return hint
 
 
@@ -829,14 +829,14 @@ def _trace_view_hint(data: dict[str, Any]) -> str | None:
     scan_id = data.get("scan_id")
     suffix = f" {scan_id}" if scan_id else " SCAN_ID"
     parts = [
-        f"Inspect a complete event with `strix cloud scans trace-event{suffix} EVENT_ID`; "
-        "use --json for full tool arguments and results."
+        f"Inspecione evento completo com `strix cloud scans trace-event{suffix} EVENT_ID`; "
+        "use --json para argumentos e resultados completos de tool."
     ]
     cursor = data.get("cursor")
     if data.get("has_more") and isinstance(cursor, str) and cursor:
         parts.append(
-            f"Continue the same trace command with `--cursor {cursor}`; keep its "
-            "--agent-id, --tool-name, and --limit options."
+            f"Continue o mesmo trace command com `--cursor {cursor}`; keep its "
+            "--agent-id, --tool-name e --limit options."
         )
     note = data.get("note")
     if isinstance(note, str) and note.strip():
@@ -853,9 +853,9 @@ def _knowledge_repo_hint(data: dict[str, Any]) -> str | None:
     policies = data.get("policies")
     if _is_list(policies):
         noun = "policy" if len(policies) == 1 else "policies"
-        parts.append(f"{len(policies)} {noun} apply.")
+        parts.append(f"{len(policies)} {noun} aplicam.")
     if parts:
-        parts.append("Use --json to view the profile and policy metadata.")
+        parts.append("Use --json para ver metadados de profile e policy.")
     return _combine_hints(*parts)
 
 
@@ -909,11 +909,11 @@ def _pagination_message(pagination: dict[str, Any]) -> str | None:
         return "0 total."
     if offset >= total:
         last_offset = max(0, ((total - 1) // max(1, limit)) * max(1, limit))
-        return f"No items at offset {offset}; {total} total. Retry with `--offset {last_offset}`."
+        return f"Nenhum item em offset {offset}; {total} total. Retry com `--offset {last_offset}`."
     shown_through = min(offset + limit, total)
-    message = f"Showing {offset + 1}-{shown_through} of {total}."
+    message = f"Mostrando {offset + 1}-{shown_through} de {total}."
     if offset + limit < total:
-        message += f" Continue with `--offset {offset + limit}`."
+        message += f" Continue com `--offset {offset + limit}`."
     return message
 
 
@@ -923,13 +923,13 @@ def _page_pagination_message(page: int, total_pages: int, total: Any, *, has_nex
     last_page = max(1, total_pages)
     if page > last_page:
         total_note = f"; {total} total" if isinstance(total, int) else ""
-        return f"No items on page {page}{total_note}. Retry with `--page {last_page}`."
-    parts = [f"Page {page}/{last_page}"]
+        return f"Nenhum item na página {page}{total_note}. Retry com `--page {last_page}`."
+    parts = [f"Página {page}/{last_page}"]
     if isinstance(total, int):
         parts.append(f"{total} total")
     message = " · ".join(parts) + "."
     if (has_next is True or page < total_pages) and page >= 0:
-        message += f" Continue with `--page {page + 1}`."
+        message += f" Continue com `--page {page + 1}`."
     return message
 
 
@@ -1121,15 +1121,15 @@ def _print_chat_credentials(console: Console, data: dict[str, Any]) -> None:
             "Available saved test users",
             _credential_summary_rows(data, "available_test_users"),
             "chat_credentials_test_users",
-            "Attach one with `strix cloud chat credentials set CHAT_ID --test-user-ids ID`.",
+            "Anexe um com `strix cloud chat credentials set CHAT_ID --test-user-ids ID`.",
         ),
         (
             "Credentials from requested scans",
             _credential_summary_rows(data, "available_scan_credentials"),
             "chat_credentials_scans",
             (
-                "Discover these with `strix cloud chat credentials CHAT_ID --scan-ids SCAN_ID`; "
-                "attach them with `strix cloud chat credentials set CHAT_ID --scan-ids SCAN_ID`."
+                "Descubra com `strix cloud chat credentials CHAT_ID --scan-ids SCAN_ID`; "
+                "anexe com `strix cloud chat credentials set CHAT_ID --scan-ids SCAN_ID`."
             ),
         ),
     )
@@ -1142,7 +1142,7 @@ def _print_chat_credentials(console: Console, data: dict[str, Any]) -> None:
             hint=section_hint,
             show_json_hint=False,
         )
-    console.print("[dim]Use --json for the complete credential metadata.[/]")
+    console.print("[dim]Use --json para metadados completos de credencial.[/]")
 
 
 def _integration_rows(data: Any) -> list[dict[str, Any]] | None:
@@ -1316,7 +1316,7 @@ def _print_table(
     show_json_hint: bool = True,
 ) -> None:
     if not rows:
-        console.print("[dim]No items.[/]")
+        console.print("[dim]Nenhum item.[/]")
         if hint:
             console.print(f"[dim]{escape(sanitize_terminal_text(hint))}[/]")
         return
@@ -1338,7 +1338,7 @@ def _print_table(
         _print_copyable_selectors(console, rows, columns)
         footer = f"{len(rows)} item(s)."
         if show_json_hint:
-            footer += " Use --json for the full records."
+            footer += " Use --json para registros completos."
         console.print(f"[dim]{footer}[/]")
         if hint:
             console.print(f"[dim]{escape(sanitize_terminal_text(hint))}[/]")
@@ -1583,10 +1583,10 @@ def _print_supply_chain_summary(console: Console, data: dict[str, Any]) -> None:
         console,
         _supply_chain_repository_rows(data),
         view="supply_chain_repositories",
-        hint="Inspect one repository with `strix cloud repos supply-chain summary ID`.",
+        hint="Inspecione um repository com `strix cloud repos supply-chain summary ID`.",
         show_json_hint=False,
     )
-    console.print("[dim]Use --json for complete totals and repository records.[/]")
+    console.print("[dim]Use --json para totais e registros completos de repository.[/]")
 
 
 def _supply_chain_repository_rows(data: dict[str, Any]) -> list[dict[str, Any]]:

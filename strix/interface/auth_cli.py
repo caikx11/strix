@@ -61,7 +61,7 @@ def run_auth(argv: list[str]) -> int:
     if handler is not None:
         return handler()
 
-    console.print(f"[red]Unknown auth command:[/] {subcommand}\n")
+    console.print(f"[red]Comando auth desconhecido:[/] {subcommand}\n")
     console.print(_USAGE)
     return 2
 
@@ -72,12 +72,12 @@ def _login(console: Console, argv: list[str]) -> int:
         "provider",
         nargs="?",
         default=LOGIN_PROVIDER,
-        help="Model provider to sign in with (default: chatgpt).",
+        help="Provedor LLM para entrar (padrão: chatgpt).",
     )
     parser.add_argument(
         "--manual",
         action="store_true",
-        help="Skip the local callback server and paste the redirect URL by hand.",
+        help="Ignora o callback server local e cola a URL de redirect manualmente.",
     )
     try:
         args = parser.parse_args(argv)
@@ -86,8 +86,8 @@ def _login(console: Console, argv: list[str]) -> int:
 
     if args.provider.lower() not in _ACCEPTED_PROVIDERS:
         console.print(
-            f"[red]Unsupported provider:[/] {args.provider}. "
-            f"Only '{LOGIN_PROVIDER}' (ChatGPT subscription) is supported."
+            f"[red]Provedor não suportado:[/] {args.provider}. "
+            f"Só '{LOGIN_PROVIDER}' (assinatura ChatGPT) é suportado."
         )
         return 2
 
@@ -96,9 +96,9 @@ def _login(console: Console, argv: list[str]) -> int:
     authorize_url = codex.build_authorize_url(challenge, state)
 
     console.print()
-    console.print("[bold]Signing in with ChatGPT[/] [dim](provider: chatgpt)[/]")
+    console.print("[bold]Entrando com ChatGPT[/] [dim](provider: chatgpt)[/]")
     console.print(
-        "[dim]This uses your ChatGPT Plus/Pro plan for inference instead of a metered API key.[/]"
+        "[dim]Usa seu plano ChatGPT Plus/Pro para inferência em vez de API key metered.[/]"
     )
     console.print()
 
@@ -107,7 +107,7 @@ def _login(console: Console, argv: list[str]) -> int:
     except codex.CodexAuthError as exc:
         return _fail(console, exc)
     except KeyboardInterrupt:
-        console.print("\n[yellow]Sign-in cancelled.[/]")
+        console.print("\n[yellow]Entrada cancelada.[/]")
         return 130
 
     codex.save_record(record)

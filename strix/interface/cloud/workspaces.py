@@ -31,12 +31,12 @@ def run_workspace_use(argv: list[str]) -> int:
     console = Console()
     parser = CloudArgumentParser(
         prog="strix cloud workspaces use",
-        description="Switch the stored API token to another workspace.",
+        description="Troca o API token salvo para outro workspace.",
     )
     parser.add_argument(
         "workspace",
         metavar="WORKSPACE",
-        help="Workspace number from `workspaces list`, ID, or exact name.",
+        help="Número de workspace de `workspaces list`, ID ou nome exato.",
     )
     scope_mode = parser.add_mutually_exclusive_group()
     scope_mode.add_argument(
@@ -45,28 +45,28 @@ def run_workspace_use(argv: list[str]) -> int:
         metavar="SCOPE",
         default=None,
         help=(
-            "Use a custom scope set within the login-approved ceiling. "
-            "Without this option, preserve the server-side scope preference."
+            "Usa scope set custom dentro do ceiling aprovado no login. "
+            "Sem esta opção, preserva preferência de scope server-side."
         ),
     )
     scope_mode.add_argument(
         "--scope-profile",
         choices=("minimal", "recommended", "full"),
         default=None,
-        help="Change to a profile within the authority approved at login.",
+        help="Muda para perfil dentro da autoridade aprovada no login.",
     )
-    parser.add_argument("--show-scopes", action="store_true", help="Print every granted scope.")
-    parser.add_argument("--json", action="store_true", help="Print the raw JSON response.")
-    parser.add_argument("--token", default=None, help="API token override.")
+    parser.add_argument("--show-scopes", action="store_true", help="Imprime todo scope granted.")
+    parser.add_argument("--json", action="store_true", help="Imprime resposta JSON crua.")
+    parser.add_argument("--token", default=None, help="Override do API token.")
     parser.add_argument(
         "--workspace-id",
         default=None,
         metavar="ORG_ID",
-        help="Expected workspace for an override CLI token.",
+        help="Workspace esperado para override CLI token.",
     )
-    parser.add_argument("--app-url", default=None, metavar="URL", help="Platform URL override.")
+    parser.add_argument("--app-url", default=None, metavar="URL", help="Override da platform URL.")
     parser.add_argument(
-        "--timeout", default=None, type=float, metavar="SECONDS", help="Request timeout in seconds."
+        "--timeout", default=None, type=float, metavar="SECONDS", help="Timeout da request em segundos."
     )
     as_json = json_mode(flag="--json" in argv)
     try:

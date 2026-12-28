@@ -532,7 +532,7 @@ def _handoff_link(
             f"the platform response did not include the expected {cmd.link or 'continuation'} URL."
         )
     if not is_safe_web_url(url, trusted_origin=http.app_url()):
-        raise http.CloudError("the platform returned an invalid continuation URL.")
+        raise http.CloudError("a platform retornou URL de continuation inválida.")
     interactive = (
         not as_json
         and sys.stdin.isatty()
@@ -542,7 +542,7 @@ def _handoff_link(
     if as_json:
         emit(console, result, as_json=True)
     else:
-        console.print("Open this URL to continue:")
+        console.print("Abra esta URL para continuar:")
         console.print(f"  {sanitize_terminal_text(url)}", markup=False, soft_wrap=True)
     if interactive:
         webbrowser.open(url)
@@ -558,15 +558,15 @@ def _load_data(value: str) -> dict[str, Any]:
         try:
             text = path.read_text(encoding="utf-8")
         except OSError as exc:
-            raise http.CloudError(f"could not read {path}: {exc}") from exc
+            raise http.CloudError(f"não foi possível ler {path}: {exc}") from exc
     else:
         text = value
     try:
         parsed_value = json.loads(text)
     except ValueError as exc:
-        raise http.CloudError("--data must be a JSON object.", exit_code=http.EXIT_USAGE) from exc
+        raise http.CloudError("--data deve ser JSON object.", exit_code=http.EXIT_USAGE) from exc
     if not isinstance(parsed_value, dict):
-        raise http.CloudError("--data must be a JSON object.", exit_code=http.EXIT_USAGE)
+        raise http.CloudError("--data deve ser JSON object.", exit_code=http.EXIT_USAGE)
     return cast("dict[str, Any]", parsed_value)
 
 
@@ -575,7 +575,7 @@ def _merge_extra_body(body: dict[str, Any], extra_body: dict[str, Any]) -> None:
     if collisions:
         flags = ", ".join(f"--{name.replace('_', '-')}" for name in collisions)
         raise http.CloudError(
-            f"--data cannot override explicit option(s): {flags}",
+            f"--data não pode sobrescrever option(s) explícitas: {flags}",
             exit_code=http.EXIT_USAGE,
         )
     body.update(extra_body)
@@ -591,46 +591,46 @@ def _build_parser(group: str, verb_label: str, cmd: Cmd) -> argparse.ArgumentPar
         # Required body fields may be supplied securely through --data @file/-;
         # validate them only after the two body sources are merged.
         _add_option(parser, param, required=False)
-    json_help = "Print the raw JSON response."
+    json_help = "Imprime a resposta JSON crua."
     if cmd.binary:
-        json_help = "With --output, print structured download metadata as JSON."
+        json_help = "Com --output, imprime metadados estruturados de download como JSON."
     elif cmd.path == "/audit":
-        json_help = "Print JSON results, or download metadata when exporting with --output."
+        json_help = "Imprime resultados JSON, ou metadados de download ao exportar com --output."
     parser.add_argument("--json", action="store_true", help=json_help)
-    parser.add_argument("--token", default=None, help="API token override.")
+    parser.add_argument("--token", default=None, help="Override do API token.")
     parser.add_argument(
         "--workspace-id",
         default=None,
         metavar="ORG_ID",
-        help="Expected workspace for an override CLI token (or STRIX_WORKSPACE_ID).",
+        help="Workspace esperado para override CLI token (ou STRIX_WORKSPACE_ID).",
     )
-    parser.add_argument("--app-url", default=None, metavar="URL", help="Platform URL override.")
+    parser.add_argument("--app-url", default=None, metavar="URL", help="Override da platform URL.")
     parser.add_argument(
         "--timeout",
         default=None,
         type=_positive_seconds,
         metavar="SECONDS",
-        help="Request timeout in seconds.",
+        help="Timeout da request em segundos.",
     )
     if cmd.method in ("POST", "PUT", "PATCH"):
         parser.add_argument(
             "--data",
             default=None,
             metavar="JSON",
-            help="JSON object with extra request fields. Use @file to read a file, or - for stdin.",
+            help="JSON object com extra request fields. Use @file para ler arquivo, ou - para stdin.",
         )
     _add_idempotency_option(parser, cmd)
     if cmd.path == "/billing/auto-topup" and cmd.method == "PUT":
         parser.add_argument(
             "--no-monthly-cap",
             action="store_true",
-            help="Remove the monthly cap. Omit this flag to keep the stored cap.",
+            help="Remove o cap mensal. Omita flag para manter cap salvo.",
         )
     if cmd.binary or cmd.path == "/audit":
         output_help = (
-            "Write the CSV or NDJSON-compatible export to this file."
+            "Grava export CSV ou NDJSON-compatible neste arquivo."
             if cmd.path == "/audit" and not cmd.binary
-            else "Write to this file."
+            else "Grava neste arquivo."
         )
         parser.add_argument("--output", default=None, metavar="FILE", help=output_help)
         parser.add_argument(
