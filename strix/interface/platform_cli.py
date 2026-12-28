@@ -151,9 +151,7 @@ def _login(console: Console, argv: list[str]) -> int:
     console.print()
     host = urlparse(_app_url()).netloc or _app_url()
     console.print(f"[bold]Entrando na plataforma Strix[/] [dim]({_terminal_markup(host)})[/]")
-    console.print(
-        "[dim]Cria conta e workspace quando necessário, e salva API token.[/]"
-    )
+    console.print("[dim]Cria conta e workspace quando necessário, e salva API token.[/]")
     console.print()
 
     try:

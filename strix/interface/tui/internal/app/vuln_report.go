@@ -70,7 +70,7 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 	field("Agente", render.StringValue(v["agent_name"]))
 	field("Alvo", render.StringValue(v["target"]))
 	if dep, ok := v["dependency_metadata"].(map[string]any); ok {
-		field("Package", render.StringValue(dep["package_name"]))
+		field("Pacote", render.StringValue(dep["package_name"]))
 		field("Ecosistema", render.StringValue(dep["package_ecosystem"]))
 		field("Versão instalada", render.StringValue(dep["installed_version"]))
 		field("Versão corrigida", render.StringValue(dep["fixed_version"]))
@@ -78,12 +78,12 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 		field("Cadeia de dependência", render.StringValue(dep["dependency_path"]))
 	}
 	field("Endpoint", render.StringValue(v["endpoint"]))
-	field("Method", render.StringValue(v["method"]))
+	field("Método", render.StringValue(v["method"]))
 	field("CVE", render.StringValue(v["cve"]))
 	field("CWE", render.StringValue(v["cwe"]))
 	field("CVSS", render.StringValue(v["cvss"]))
 	if fe := render.StringValue(v["fix_effort"]); fe != "" {
-		field("Fix Effort", titleCaseWords(fe))
+		field("Dificuldade de correção", titleCaseWords(fe))
 	}
 	if bd, ok := v["cvss_breakdown"].(map[string]any); ok && len(bd) > 0 {
 		if parts := render.CVSSVectorParts(bd); len(parts) > 0 {
@@ -93,23 +93,23 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 
 	description := render.StringValue(v["description"])
 	if description == "" {
-		description = "No description provided."
+		description = "Nenhuma descrição fornecida."
 	}
-	lines = append(lines, "", "## Description", "", description)
+	lines = append(lines, "", "## Descrição", "", description)
 
 	section := func(label, value string) {
 		if value != "" {
 			lines = append(lines, "", "## "+label, "", value)
 		}
 	}
-	section("Impact", render.StringValue(v["impact"]))
-	section("Technical Analysis", render.StringValue(v["technical_analysis"]))
-	section("Evidence", render.StringValue(v["evidence"]))
+	section("Impacto", render.StringValue(v["impact"]))
+	section("Análise técnica", render.StringValue(v["technical_analysis"]))
+	section("Evidência", render.StringValue(v["evidence"]))
 
 	pocDescription := render.StringValue(v["poc_description"])
 	pocScript := render.StringValue(v["poc_script_code"])
 	if pocDescription != "" || pocScript != "" {
-		lines = append(lines, "", "## Proof of Concept", "")
+		lines = append(lines, "", "## Prova de conceito", "")
 		if pocDescription != "" {
 			lines = append(lines, pocDescription, "")
 		}
@@ -124,7 +124,7 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 	}
 
 	if locations, ok := v["code_locations"].([]any); ok && len(locations) > 0 {
-		lines = append(lines, "", "## Code Analysis", "")
+		lines = append(lines, "", "## Análise de código", "")
 		for i, item := range locations {
 			loc, ok := item.(map[string]any)
 			if !ok {
@@ -132,17 +132,17 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 			}
 			file := render.StringValue(loc["file"])
 			if file == "" {
-				file = "unknown"
+				file = "desconhecido"
 			}
 			lineRef := ""
 			if start := render.StringValue(loc["start_line"]); start != "" {
 				if end := render.StringValue(loc["end_line"]); end != "" && end != start {
-					lineRef = fmt.Sprintf(" (lines %s-%s)", start, end)
+					lineRef = fmt.Sprintf(" (linhas %s-%s)", start, end)
 				} else {
-					lineRef = fmt.Sprintf(" (line %s)", start)
+					lineRef = fmt.Sprintf(" (linha %s)", start)
 				}
 			}
-			lines = append(lines, fmt.Sprintf("**Location %d:** `%s`%s", i+1, file, lineRef))
+			lines = append(lines, fmt.Sprintf("**Local %d:** `%s`%s", i+1, file, lineRef))
 			if label := render.StringValue(loc["label"]); label != "" {
 				lines = append(lines, "  "+label)
 			}
@@ -153,7 +153,7 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 			before := render.StringValue(loc["fix_before"])
 			after := render.StringValue(loc["fix_after"])
 			if before != "" || after != "" {
-				lines = append(lines, "**Suggested Fix:**", "```diff")
+				lines = append(lines, "**Correção sugerida:**", "```diff")
 				if before != "" {
 					for _, l := range strings.Split(before, "\n") {
 						lines = append(lines, "- "+l)
@@ -170,8 +170,8 @@ func vulnerabilityMarkdownReport(v map[string]any) string {
 		}
 	}
 
-	section("Remediation", render.StringValue(v["remediation_steps"]))
-	section("Assumptions", render.StringValue(v["assumptions"]))
+	section("Remediação", render.StringValue(v["remediation_steps"]))
+	section("Premissas", render.StringValue(v["assumptions"]))
 
 	lines = append(lines, "")
 	return strings.Join(lines, "\n")

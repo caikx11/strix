@@ -199,7 +199,7 @@ def test_detail_field_cap_counts_only_populated_values() -> None:
 
 def test_empty_envelope_has_a_clear_empty_state() -> None:
     output = _console_output({"webhooks": [], "total": 0}, view="GET /webhooks")
-    assert "No items." in output
+    assert "Nenhum item." in output
     assert "{}" not in output
 
 
@@ -1106,7 +1106,7 @@ def test_one_time_api_token_has_save_now_warning(
     )
     assert cloud.run_cloud(["tokens", "create", "--type", "personal", "--name", "test"]) == 0
     output = capsys.readouterr().out
-    assert "Save this now" in output
+    assert "Salve isto agora" in output
     assert "shown only once" in output
 
 

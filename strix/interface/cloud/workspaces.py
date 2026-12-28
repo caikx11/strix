@@ -66,7 +66,11 @@ def run_workspace_use(argv: list[str]) -> int:
     )
     parser.add_argument("--app-url", default=None, metavar="URL", help="Override da platform URL.")
     parser.add_argument(
-        "--timeout", default=None, type=float, metavar="SECONDS", help="Timeout da request em segundos."
+        "--timeout",
+        default=None,
+        type=float,
+        metavar="SECONDS",
+        help="Timeout da request em segundos.",
     )
     as_json = json_mode(flag="--json" in argv)
     try:

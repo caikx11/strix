@@ -304,11 +304,11 @@ def test_noninteractive_source_upload_requires_yes(
         lambda *_args, **_kwargs: pytest.fail("approval must happen before any API request"),
     )
     assert cloud.run_cloud(["scans", "start", "--source", str(tmp_path), "--json"]) == 1
-    output = capsys.readouterr().out
-    assert "requires explicit approval" in output
+    output = json.loads(capsys.readouterr().out)["error"]
+    assert "requer aprovação explícita" in output
     assert "--approve-sha256 <reviewed hash>" in output
     assert "--yes" in output
-    assert "one-shot approval" in output
+    assert "aprovação one-shot" in output
 
 
 def test_source_digest_approval_rejects_a_changed_snapshot(
@@ -341,7 +341,10 @@ def test_source_digest_approval_rejects_a_changed_snapshot(
         )
         == http.EXIT_ERROR
     )
-    assert "does not match" in json.loads(capsys.readouterr().out)["error"]
+    assert (
+        "changed while the source archive was being built"
+        in json.loads(capsys.readouterr().out)["error"]
+    )
 
 
 def test_source_upload_is_completed_and_attached_to_scan(

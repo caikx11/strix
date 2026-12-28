@@ -86,19 +86,19 @@ Quando reporting bugs, please include:
 - Python version e OS
 - Strix version
 - LLMs being used
-- Full error traceback
-- Steps to reproduce
-- Expected vs actual behavior
+- Traceback completo do erro
+- Passos para reproduzir
+- Comportamento esperado vs real
 
 ## 💡 Feature Requests
 
 We welcome feature ideas! Please:
 
-- Check existing issues first
-- Describe use case clearly
-- Explain why would benefit users
-- Consider implementation approach
-- Be open to discussion
+- Verifique os issues existentes primeiro
+- Descreva o caso de uso claramente
+- Explique por que beneficiaria os usuários
+- Considere a abordagem de implementação
+- Esteja aberto a discussão
 
 ## 🖥️ Local viewer SPA
 
@@ -116,19 +116,18 @@ Commit both source change e regenerated `strix/interface/viewer/static/`.
 
 ## Package builds
 
-Editable installs do not need Go; eles run TUI from source (`go run`).
+Instalações editáveis não precisam de Go; elas executam a TUI da fonte (`go run`).
 
-Wheels always bundle matching Go sidecar e são platform-specific:
+Wheels sempre incluem sidecar Go correspondente e são específicos da plataforma:
 
 ```bash
 make wheel
 ```
 
-O build hook (`scripts/tui_sidecar_hook.py`) compiles sidecar, embeds it as
-`strix/bin/strix-tui`, e assigns current platform tag. Requiere Go
-1.24.x ou newer e fails rather than producing wheel without sidecar.
-`scripts/build.sh` e `strix.spec` são likewise strict for frozen PyInstaller
-releases.
+O build hook (`scripts/tui_sidecar_hook.py`) compila o sidecar, incorpora como
+`strix/bin/strix-tui` e atribui a tag da plataforma atual. Requer Go
+1.24.x ou newer e falha em vez de produzir wheel sem sidecar.
+`scripts/build.sh` e `strix.spec` são igualmente estritos para releases frozen do PyInstaller.
 
 ## 🤝 Community
 
@@ -137,11 +136,11 @@ releases.
 
 ## ✨ Recognition
 
-We value all contributions! Contributors will be:
-- Listed in release notes
-- Thanked in our Discord
-- Added to contributors list (coming soon)
+Valorizamos todas as contribuições! Os contribuidores serão:
+- Listados nas notas de release
+- Agradecidos no nosso Discord
+- Adicionados à lista de contribuidores (em breve)
 
 ---
 
-**Questions?** Reach out on [Discord](https://discord.gg/strix-ai) ou crie issue. We're here to help!
+**Dúvidas?** Fale no [Discord](https://discord.gg/strix-ai) ou crie um issue. Estamos aqui para ajudar!

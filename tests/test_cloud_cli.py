@@ -887,7 +887,7 @@ def test_topup_noninteractive_requires_explicit_payment_approval(
 
     assert code == http.EXIT_PAYMENT
     payload = json.loads(capsys.readouterr().out)
-    assert "requires explicit approval" in payload["error"]
+    assert "requer aprovação explícita" in payload["error"]
     assert payload["challenge"] == challenge
 
 
@@ -916,7 +916,7 @@ def test_topup_machine_output_never_prompts_even_with_terminal_stdin(
     assert cloud.run_cloud(argv) == http.EXIT_PAYMENT
 
     payload = json.loads(capsys.readouterr().out)
-    assert "requires explicit approval" in payload["error"]
+    assert "requer aprovação explícita" in payload["error"]
     assert payload["challenge"] == challenge
 
 
@@ -950,7 +950,7 @@ def test_data_cannot_override_an_explicit_payment_amount(
         )
         == http.EXIT_USAGE
     )
-    assert "cannot override explicit" in json.loads(capsys.readouterr().out)["error"]
+    assert "não pode sobrescrever" in json.loads(capsys.readouterr().out)["error"]
 
 
 def test_topup_missing_wallet_keeps_json_machine_readable(
@@ -1267,8 +1267,8 @@ def test_topup_human_mode_requires_a_bridge_confirmed_receipt(
 
     assert cloud.run_cloud(["billing", "topup", "--credits", "5", "--yes"]) == 5
     output = capsys.readouterr().out
-    assert "without a confirmed receipt" in output
-    assert "outcome is unknown" in output
+    assert "sem receipt confirmado" in output
+    assert "desconhecido" in output
     assert "billing credits" in output
 
 
@@ -1792,7 +1792,7 @@ def test_handoff_links_reject_non_http_schemes(
 
     assert cloud.run_cloud(argv) == http.EXIT_ERROR
     output = capsys.readouterr().out
-    assert "invalid continuation URL" in output
+    assert "URL de continuation inválida" in output
     assert next(iter(payload.values())) not in output
 
 
@@ -2812,7 +2812,7 @@ def test_token_human_list_shows_lifecycle_status(
                 "repos/usestrix__strix/auth.md",
                 "doc-id",
                 "Repository profile: Profile",
-                "1 policy apply",
+                "1 policy aplicam",
             ),
             ("org-secret", "profile-secret", "policy-secret", "nested field"),
         ),
@@ -3203,7 +3203,7 @@ def test_supply_chain_org_summary_human_view_shows_totals_and_repository_risk(
         assert value in output
     for value in ("org-secret", "scan-secret", "ecosystems"):
         assert value not in output
-    assert "Use --json for complete totals and repository records" in output
+    assert "Use --json para totais e registros completos" in output
 
 
 @pytest.mark.parametrize(
@@ -3379,8 +3379,8 @@ def test_trace_human_view_summarizes_events_and_preserves_selector(
         assert secret not in output
     assert "scans trace-event scan-id EVENT_ID" in output
     normalized_output = " ".join(output.replace("`", "").split())
-    assert "same trace command with --cursor next-secret" in normalized_output
-    assert "keep its --agent-id, --tool-name, and --limit options" in normalized_output
+    assert "--cursor next-secret" in normalized_output
+    assert "--agent-id, --tool-name e --limit" in normalized_output
     assert "Older trace events remain available." in normalized_output
 
 
@@ -3413,7 +3413,7 @@ def test_paginated_human_list_shows_total_and_continuation_command(
 
     assert cloud.run_cloud(["domains", "list"]) == 0
     output = capsys.readouterr().out
-    assert "Page 1/3" in output
+    assert "Página 1/3" in output
     assert "51 total" in output
     assert "--page 2" in output
 
@@ -3455,7 +3455,7 @@ def test_offset_pagination_explains_an_out_of_range_page() -> None:
     )
 
     output = stream.getvalue()
-    assert "No items at offset 4; 3 total." in output
+    assert "Nenhum item em offset 4; 3 total." in output
     assert "--offset 2" in output
     assert "Showing 3-3" not in output
 
@@ -3481,7 +3481,7 @@ def test_page_pagination_explains_an_out_of_range_page() -> None:
     )
 
     output = stream.getvalue()
-    assert "No items on page 4; 51 total." in output
+    assert "Nenhum item na página 4; 51 total." in output
     assert "--page 3" in output
     assert "Page 4/3" not in output
 

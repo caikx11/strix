@@ -262,7 +262,7 @@ async def test_start_validates_model_before_callback() -> None:
 
     controller = TuiController(args(), on_start=start)
     await controller.handle("setup.add_target", {"target": "https://example.com"})
-    with pytest.raises(ValueError, match="No model configured"):
+    with pytest.raises(ValueError, match="Nenhum model configurado"):
         await controller.handle("setup.start", {})
     assert started is False
 
@@ -300,7 +300,7 @@ async def test_start_without_target_requires_mount_consent() -> None:
     controller = TuiController(args(), on_start=start)
 
     # Mounting the working directory is never silent.
-    with pytest.raises(ValueError, match="No target set"):
+    with pytest.raises(ValueError, match="Nenhum target definido"):
         await controller.handle("setup.start", {})
     assert started is False
     assert controller.targets == []
@@ -556,11 +556,11 @@ async def test_start_rejects_concurrent_and_repeated_submissions() -> None:
 
     first_start = asyncio.create_task(controller.handle("setup.start", {}))
     await entered.wait()
-    with pytest.raises(RuntimeError, match="already starting or running"):
+    with pytest.raises(RuntimeError, match="Scan já está Starting ou running"):
         await controller.handle("setup.start", {})
     release.set()
     await first_start
-    with pytest.raises(RuntimeError, match="already starting or running"):
+    with pytest.raises(RuntimeError, match="Scan já está Starting ou running"):
         await controller.handle("setup.start", {})
 
 
@@ -625,7 +625,7 @@ async def test_stop_handles_coordinator_rejection_after_stale_active_projection(
 @pytest.mark.asyncio
 async def test_unknown_command_is_rejected() -> None:
     controller = TuiController(args())
-    with pytest.raises(ValueError, match="Unknown command"):
+    with pytest.raises(ValueError, match="Comando desconhecido"):
         await controller.handle("nope", {})
 
 

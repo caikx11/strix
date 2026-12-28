@@ -595,7 +595,9 @@ def emit(  # noqa: PLR0911, PLR0912, PLR0915
         sys.stdout.write(json.dumps(data, indent=2, default=str) + "\n")
         return
     if warning:
-        console.print(f"[bold yellow]Salve isto agora:[/] {escape(sanitize_terminal_text(warning))}")
+        console.print(
+            f"[bold yellow]Salve isto agora:[/] {escape(sanitize_terminal_text(warning))}"
+        )
     hint = _combine_hints(hint, _pagination_hint(data))
     if view == "source_manifest" and _is_record(data):
         _print_source_manifest(console, data)
@@ -835,7 +837,7 @@ def _trace_view_hint(data: dict[str, Any]) -> str | None:
     cursor = data.get("cursor")
     if data.get("has_more") and isinstance(cursor, str) and cursor:
         parts.append(
-            f"Continue o mesmo trace command com `--cursor {cursor}`; keep its "
+            f"Continue o mesmo comando trace com `--cursor {cursor}`; mantenha as "
             "--agent-id, --tool-name e --limit options."
         )
     note = data.get("note")

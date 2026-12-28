@@ -146,7 +146,7 @@ func TestClientRejectsOversizedCommandBeforeWrite(t *testing.T) {
 	connection := &recordingConn{}
 	client := newClient(connection)
 	_, err := client.Send("setup.set_instruction", map[string]string{"instruction": strings.Repeat("x", maxCommandBytes)})
-	if err == nil || !strings.Contains(err.Error(), "exceeds") {
+	if err == nil || !strings.Contains(err.Error(), "excede") {
 		t.Fatalf("oversized send error = %v", err)
 	}
 	if connection.Len() != 0 || len(client.pending) != 0 {
@@ -267,7 +267,7 @@ func TestConnectFromEnvironmentRequiresCompleteTransport(t *testing.T) {
 	t.Setenv("STRIX_TUI_TOKEN", "")
 
 	_, err := ConnectFromEnvironment()
-	if err == nil || !strings.Contains(err.Error(), "STRIX_TUI_ADDR and STRIX_TUI_TOKEN") {
+	if err == nil || !strings.Contains(err.Error(), "STRIX_TUI_ADDR e STRIX_TUI_TOKEN") {
 		t.Fatalf("error = %v, want missing transport error", err)
 	}
 }

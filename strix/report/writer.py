@@ -231,7 +231,7 @@ def render_vulnerability_md(report: dict[str, Any]) -> str:  # noqa: PLR0912, PL
     dep_meta = report.get("dependency_metadata") or {}
     metadata: list[tuple[str, Any]] = [
         ("Alvo", report.get("target")),
-        ("Package", dep_meta.get("package_name")),
+        ("Pacote", dep_meta.get("package_name")),
         ("Ecosistema", dep_meta.get("package_ecosystem")),
         ("Versão instalada", dep_meta.get("installed_version")),
         ("Versão corrigida", dep_meta.get("fixed_version")),
@@ -313,16 +313,16 @@ def render_vulnerability_md(report: dict[str, Any]) -> str:  # noqa: PLR0912, PL
             lines.append("")
 
     if report.get("code_locations"):
-        lines.append("## Code Analysis\n")
+        lines.append("## Análise de código\n")
         for i, loc in enumerate(report["code_locations"]):
-            file_ref = loc.get("file", "unknown")
+            file_ref = loc.get("file", "desconhecido")
             line_ref = ""
             if loc.get("start_line") is not None:
                 if loc.get("end_line") and loc["end_line"] != loc["start_line"]:
-                    line_ref = f" (lines {loc['start_line']}-{loc['end_line']})"
+                    line_ref = f" (linhas {loc['start_line']}-{loc['end_line']})"
                 else:
-                    line_ref = f" (line {loc['start_line']})"
-            lines.append(f"**Location {i + 1}:** `{file_ref}`{line_ref}")
+                    line_ref = f" (linha {loc['start_line']})"
+            lines.append(f"**Local {i + 1}:** `{file_ref}`{line_ref}")
             if loc.get("label"):
                 lines.append(f"  {loc['label']}")
             if loc.get("snippet"):
@@ -371,26 +371,26 @@ def render_update_history(history: Any) -> list[str]:
     if not entries:
         return []
 
-    lines = ["## Update History\n"]
+    lines = ["## Histórico de updates\n"]
     for entry in entries:
-        author = str(entry.get("agent_name") or entry.get("agent_id") or "an agent")
+        author = str(entry.get("agent_name") or entry.get("agent_id") or "um agente")
         raw_fields = entry.get("fields")
         fields: list[Any] = raw_fields if isinstance(raw_fields, list) else []
         changed = ", ".join(str(field) for field in fields)
-        timestamp = str(entry.get("timestamp") or "unknown")
-        lines.append(f"**{timestamp}** — {author} updated: {changed}")
+        timestamp = str(entry.get("timestamp") or "desconhecido")
+        lines.append(f"**{timestamp}** — {author} atualizou: {changed}")
         raw_dropped = entry.get("dropped_fields")
         if isinstance(raw_dropped, list) and raw_dropped:
             dropped = ", ".join(str(field) for field in raw_dropped)
-            lines.append(f"  Dropped as superseded: {dropped}")
+            lines.append(f"  Descartado como obsoleto: {dropped}")
         for key, label in (
             ("previous_severity", "severity"),
             ("previous_cvss", "CVSS"),
             ("previous_confidence", "confidence"),
         ):
             if entry.get(key) is not None:
-                lines.append(f"  Previous {label}: {entry[key]}")
+                lines.append(f"  Anterior {label}: {entry[key]}")
         if entry.get("reason"):
-            lines.append(f"  Reason: {entry['reason']}")
+            lines.append(f"  Motivo: {entry['reason']}")
         lines.append("")
     return lines

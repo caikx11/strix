@@ -104,7 +104,7 @@ def test_render_vulnerability_md_includes_dependency_fields() -> None:
             remediation_steps="Upgrade to 4.17.21.",
         ),
     )
-    assert "**Package:** lodash" in md
+    assert "**Pacote:** lodash" in md
     assert "**Ecosistema:** npm" in md
     assert "**Versão instalada:** 4.17.20" in md
     assert "**Versão corrigida:** 4.17.21" in md

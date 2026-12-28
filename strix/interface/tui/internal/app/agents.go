@@ -204,7 +204,7 @@ func (m Model) agentsView(width, height int) string {
 	end := min(len(entries), start+height)
 	for _, entry := range entries[start:end] {
 		if entry.approvalStatus {
-			lines = append(lines, render.Dim().Render(truncate(entry.prefix+"  waiting for approval", width)))
+			lines = append(lines, render.Dim().Render(truncate(entry.prefix+"  aguardando aprovação", width)))
 			continue
 		}
 		agent := m.snapshot.Agents[entry.index]

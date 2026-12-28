@@ -64,7 +64,7 @@ _SCAN_START_BODY = (
     P(
         "headers",
         "json",
-        help='Array JSON de objetos de header target: [{"name":"...","value":"...","notes":"..."}].',
+        help='Array JSON de header objects: [{"name":"...","value":"...","notes":"..."}].',
     ),
     P("concerns", help="Preocupações de segurança livres para investigar."),
     P("focus", help="Instruções de foco livres para os agents."),

@@ -136,7 +136,7 @@ Strix Cloud:
         "--target",
         type=str,
         action="append",
-        help="Target a testar: URL, repositório, caminho de diretório local, nome de domínio, endereço IP, "
+        help="Target a testar: URL, repositório, diretório local, domínio, endereço IP, "
         "arquivo de spec de API (OpenAPI/Swagger .json/.yaml ou exportação Postman), ou uma "
         "coleção Postman por ID (postman://<collection-uuid>[?env=<environment-uuid>], requer "
         "POSTMAN_API_KEY). Diretórios locais são montados graváveis no sandbox. "
@@ -386,9 +386,7 @@ Strix Cloud:
         parser.error("--fail-on só se aplica a runs headless; adicione -n/--non-interactive.")
 
     if args.instruction and args.instruction_file:
-        parser.error(
-            "Não pode especificar --instruction e --instruction-file. Use um."
-        )
+        parser.error("Não pode especificar --instruction e --instruction-file. Use um.")
 
     if args.instruction_file:
         instruction_path = Path(args.instruction_file)
@@ -569,7 +567,9 @@ def load_resume_state(args: argparse.Namespace) -> None:
         try:
             args.workspace_files = resolve_workspace_files(restored)
         except ValueError as error:
-            raise ResumeError(f"--resume {args.resume}: arquivo workspace inválido: {error}") from error
+            raise ResumeError(
+                f"--resume {args.resume}: arquivo workspace inválido: {error}"
+            ) from error
     if workspace_mount:
         if not Path(workspace_mount).expanduser().is_dir():
             raise ResumeError(

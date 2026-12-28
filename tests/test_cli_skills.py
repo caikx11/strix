@@ -137,7 +137,7 @@ def test_skills_dir_flag_rejects_missing_directory(
     with pytest.raises(SystemExit):
         cli_main.parse_arguments()
 
-    assert "--skills-dir directory not found" in capsys.readouterr().err
+    assert "--skills-dir: diretório não encontrado" in capsys.readouterr().err
 
 
 def test_env_skill_dir_is_searched_and_shadows_builtin(

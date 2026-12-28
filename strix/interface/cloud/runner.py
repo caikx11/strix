@@ -617,7 +617,8 @@ def _build_parser(group: str, verb_label: str, cmd: Cmd) -> argparse.ArgumentPar
             "--data",
             default=None,
             metavar="JSON",
-            help="JSON object com extra request fields. Use @file para ler arquivo, ou - para stdin.",
+            help="JSON object com extra request fields. Use @file para ler arquivo "
+            "ou - para stdin.",
         )
     _add_idempotency_option(parser, cmd)
     if cmd.path == "/billing/auto-topup" and cmd.method == "PUT":

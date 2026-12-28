@@ -454,7 +454,7 @@ async def test_packaged_child_slower_than_handshake_timeout_fails(
     connect_timeouts = _stub_launch(monkeypatch, runtime, ["test-sidecar"], backend)
 
     try:
-        with pytest.raises(go_tui.GoTuiPreActivationError, match="Timed out"):
+        with pytest.raises(go_tui.GoTuiPreActivationError, match="Tempo esgotado"):
             await asyncio.wait_for(runtime.run(), timeout=2)
         assert connect_timeouts == [None]
     finally:
@@ -474,7 +474,7 @@ async def test_silent_go_run_child_still_times_out(
     monkeypatch.setattr(go_tui, "_GO_RUN_HANDSHAKE_TIMEOUT", 0.05)
 
     try:
-        with pytest.raises(go_tui.GoTuiPreActivationError, match="Timed out"):
+        with pytest.raises(go_tui.GoTuiPreActivationError, match="Tempo esgotado"):
             await asyncio.wait_for(runtime.run(), timeout=2)
     finally:
         child.close()

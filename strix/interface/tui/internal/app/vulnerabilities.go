@@ -237,11 +237,11 @@ func (m Model) mountConfirmView() string {
 	width := min(52, max(20, m.width-4))
 	dir := strings.TrimSpace(m.snapshot.PendingMount)
 	if dir == "" {
-		dir = "the current directory"
+		dir = "o diretório atual"
 	}
-	title := render.Bold(amber).Render("△ Mount working directory?")
+	title := render.Bold(amber).Render("△ Montar diretório?")
 	body := render.Col(white).Render(truncatePath(dir, width-4)) + "\n" +
-		render.Dim().Render("writable in the sandbox · skip to run without it")
+		render.Dim().Render("gravável · pular para rodar sem ele")
 	return m.cornerPrompt(title, body, width, mountConfirmLabel, mountCancelLabel)
 }
 
@@ -518,9 +518,9 @@ func (m Model) reportButton(label string, focused bool) string {
 	if label == reportCopy {
 		switch {
 		case m.vulnerabilityCopied:
-			label = "Copied!"
+			label = "Copiado!"
 		case m.vulnerabilityCopyError != "":
-			label = "Copy failed"
+			label = "Falha na cópia"
 		}
 	}
 	if focused {

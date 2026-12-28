@@ -39,7 +39,7 @@ Configure o Strix usando environment variables ou um config file.
   provider que `STRIX_LLM` (por exemplo dois modelos `openrouter/`), ou atrás do mesmo `LLM_API_BASE`, a menos que tenha uma entrada explícita `STRIX_MODEL_CONNECTIONS`; caso contrário, o scan para.
 
   Os overrides `STRIX_LLM_*_COST_PER_MTOK` não se aplicam a esses modelos. Se
-  LiteLLM não pode price one e o provider reports no cost, seu usage counts como
+  LiteLLM não pode precificar um e o provider não reporta custo, seu usage conta como
   `$0` contra `--max-budget`.
 </ParamField>
 
@@ -48,7 +48,8 @@ Configure o Strix usando environment variables ou um config file.
   `STRIX_EFFORT_LLMS` para rodar o orchestrator e effort levels em diferentes
   providers. Cada entrada requer seu próprio `api_key` e `api_base`; nenhum é
   inherited do orchestrator. Para endpoint local keyless, use placeholder key
-  não secreta. Optional `api_type`, `extra_headers` e `extra_body` replace
+  não secreta.
+  `api_type` opcional, `extra_headers` e `extra_body` substituem
   os valores correspondentes da main connection para esse modelo.
 
   ```bash
@@ -144,7 +145,7 @@ Configure o Strix usando environment variables ou um config file.
 </ParamField>
 
 <ParamField path="STRIX_REASONING_EFFORT" default="high" type="string">
-  Controle thinking effort para reasoning models. Valores válidos: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Defaults to `medium` for quick scan mode.
+  Controle de thinking effort para reasoning models. Valores válidos: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Padrão `medium` para quick scan mode.
 </ParamField>
 
 <ParamField path="STRIX_MEMORY_COMPRESSOR_TIMEOUT" default="30" type="integer">
@@ -152,21 +153,21 @@ Configure o Strix usando environment variables ou um config file.
 </ParamField>
 
 <ParamField path="STRIX_OPENROUTER_STICKY_SESSIONS" default="false" type="boolean">
-  Envia um `session_id` por-agent em OpenRouter requests, então calls de cada agent stays on one upstream provider e seu prompt cache carries over between turns. When unset, OpenRouter routes every request freely.
+  Envia um `session_id` por-agent em OpenRouter requests, então calls de cada agent ficam em one upstream provider e seu prompt cache passa entre turns. Quando não definido, OpenRouter roteia cada request livremente.
 </ParamField>
 
 <ParamField path="STRIX_PAUSE_ON_PROVIDER_QUOTA" default="false" type="boolean">
-  Pause the scan quando LLM provider reports que account não tem quota ou credits left, em vez de deixar scan fail. All agents wait, e findings e agent progress are kept. Depois que restore quota, envie mensagem no TUI para continue. Para headless run (`-n`), stop it e continue com `strix -n --resume <run-name>`. Um paused headless run waits until você stop it, então set job timeout no CI. Rate limits are retried as usual, e invalid API key ainda fails scan.
+  Pausa o scan quando o LLM provider reporta que a conta não tem quota ou credits restantes, em vez de deixar o scan falhar. Todos os agents esperam, e findings e progresso do agent são preservados. Depois que restaurar quota, envie mensagem no TUI para continuar. Para headless run (`-n`), pare e continue com `strix -n --resume <run-name>`. Um paused headless run espera até você para, então defina job timeout no CI. Rate limits são retentados como usual, e API key inválida ainda faz o scan falhar.
 </ParamField>
 
 <ParamField path="STRIX_CACHE_BLOCK_TOKENS" default="128" type="integer">
-  Token block size que providers cache prompts em. Um turn counts como cache miss no run report somente quando cached tokens fall pelo menos essa quantity short do previous prompt e prompt não shrink. Lower para providers com smaller blocks (DeepSeek e GLM usam 64; vLLM defaults to 16).
+  Tamanho de bloco de tokens que os providers usam para cache de prompts. Um turn conta como cache miss no run report somente quando cached tokens ficam pelo menos essa quantity abaixo do previous prompt e o prompt não encolhe. Menor para providers com smaller blocks (DeepSeek e GLM usam 64; vLLM padrão 16).
 </ParamField>
 
 ### Dedicated deduplication model
 
-Finding deduplication é uma cheap, structured classification task. Por padrão runs on main model, mas você pode route it to smaller/cheaper model sem
-afetar agents que fazem actual testing.
+A deduplicação de findings é uma classificação cheap e structured. Por padrão executa no main model, mas você pode roteá-la para um modelo menor/mais barato sem
+afetar os agents que fazem actual testing.
 
 <ParamField path="STRIX_DEDUPE_MODEL" type="string">
   Model usado para juge se candidate finding duplicates existing report.
@@ -272,22 +273,22 @@ Quando remote vars são set, Strix dual-writes telemetry to both local JSONL e r
 </ParamField>
 
 <ParamField path="STRIX_DOCKER_SANDBOX_NETWORK" type="string">
-  Nome de Docker network existente para sandbox container. Então sandbox can reach other containers na essa network por container name ou network alias. Strix connects to sandbox through its address nessa network, então machine que runs Strix must reach esse address. A Linux host can do this. Com Docker Desktop, run Strix em container na mesma network. Quando unset, sandbox uses default bridge network. See [Local Docker targets](/integrations/ci-cd#local-docker-targets).
+  Nome de Docker network existente para sandbox container. Então o sandbox pode alcançar outros containers nessa network por container name ou network alias. O Strix conecta ao sandbox pelo endereço nessa network, então a máquina que executa o Strix deve alcançar esse endereço. Um host Linux pode fazer isso. Com Docker Desktop, execute o Strix em container na mesma network. Quando não definido, o sandbox usa default bridge network. Veja [Local Docker targets](/integrations/ci-cd#local-docker-targets).
 </ParamField>
 
 ## Sandbox Configuration
 
 <ParamField path="STRIX_SANDBOX_EXECUTION_TIMEOUT" default="120" type="integer">
-  Maximum execution time em segundos para sandbox operations.
+  Tempo máximo de execução em segundos para operações do sandbox.
 </ParamField>
 
 <ParamField path="STRIX_SANDBOX_CONNECT_TIMEOUT" default="10" type="integer">
-  Timeout em segundos para connecting to sandbox container.
+  Timeout em segundos para conectar ao sandbox container.
 </ParamField>
 
 ## Config File
 
-Strix stores configuration em `~/.strix/cli-config.json`. Você também pode specify custom config file:
+O Strix armazena configuração em `~/.strix/cli-config.json`. Você também pode especificar um custom config file:
 
 ```bash
 strix --target ./app --config /path/to/config.json
@@ -319,3 +320,4 @@ export PERPLEXITY_API_KEY="pplx-..."
 # Optional: Custom timeouts
 export LLM_TIMEOUT="600"
 export STRIX_SANDBOX_EXECUTION_TIMEOUT="300"
+```

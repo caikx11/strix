@@ -693,17 +693,17 @@ func (m Model) viewerContentWidth() int {
 func (m Model) viewerView(width int) string {
 	switch m.snapshot.ViewerStatus {
 	case "running":
-		status := lipgloss.NewStyle().Foreground(green).Render("● Viewer running")
+		status := lipgloss.NewStyle().Foreground(green).Render("● Viewer em execução")
 		if m.snapshot.ViewerURL != nil && strings.TrimSpace(*m.snapshot.ViewerURL) != "" {
 			return status + "\n" + hyperlinkBlock(strings.TrimSpace(*m.snapshot.ViewerURL), width, lipgloss.NewStyle().Foreground(dim))
 		}
 		return status
 	case "unavailable":
-		return truncate(lipgloss.NewStyle().Foreground(amber).Render("Viewer UI not built"), width)
+		return truncate(lipgloss.NewStyle().Foreground(amber).Render("UI do viewer não compilada"), width)
 	case "failed":
-		return truncate(lipgloss.NewStyle().Foreground(red).Render("Viewer failed to start"), width)
+		return truncate(lipgloss.NewStyle().Foreground(red).Render("Viewer não conseguiu iniciar"), width)
 	default:
-		return truncate(lipgloss.NewStyle().Foreground(textColor).Render("▶ Watch live in browser"), width)
+		return truncate(lipgloss.NewStyle().Foreground(textColor).Render("▶ Acompanhar ao vivo no browser"), width)
 	}
 }
 
@@ -717,7 +717,7 @@ func (m Model) statsView() string {
 		if b.Len() > 0 {
 			b.WriteString("\n")
 		}
-		b.WriteString(lipgloss.NewStyle().Foreground(green).Render("ChatGPT subscription"))
+		b.WriteString(lipgloss.NewStyle().Foreground(green).Render("Assinatura ChatGPT"))
 	}
 	total := numberValue(m.snapshot.Usage["total_tokens"])
 	if total > 0 {
@@ -882,37 +882,37 @@ func (m Model) statusView(width int) string {
 	left, right := "", ""
 	if len(m.snapshot.Agents) > 0 && !m.snapshot.SetupMode {
 		agent := m.snapshot.Agents[m.selectedAgent]
-		quitHint := lipgloss.NewStyle().Foreground(white).Render("ctrl-q") + lipgloss.NewStyle().Foreground(dim).Render(" ") + lipgloss.NewStyle().Foreground(dim).Render("quit")
+		quitHint := lipgloss.NewStyle().Foreground(white).Render("ctrl-q") + lipgloss.NewStyle().Foreground(dim).Render(" ") + lipgloss.NewStyle().Foreground(dim).Render("sair")
 		switch agent.Status {
 		case "running":
 			if m.agentHasEvents(agent.ID) {
-				left = m.sweepView() + lipgloss.NewStyle().Foreground(white).Render("esc") + lipgloss.NewStyle().Foreground(dim).Render(" ") + lipgloss.NewStyle().Foreground(dim).Render("stop")
+				left = m.sweepView() + lipgloss.NewStyle().Foreground(white).Render("esc") + lipgloss.NewStyle().Foreground(dim).Render(" ") + lipgloss.NewStyle().Foreground(dim).Render("parar")
 			} else {
-				left = m.sweepView() + lipgloss.NewStyle().Foreground(white).Render("Initializing")
+				left = m.sweepView() + lipgloss.NewStyle().Foreground(white).Render("Inicializando")
 			}
 			right = quitHint
 		case "waiting":
-			left = lipgloss.NewStyle().Foreground(dim).Render("Send message to resume")
+			left = lipgloss.NewStyle().Foreground(dim).Render("Envie mensagem para retomar")
 			if msg := agent.ErrorMessage; msg != "" {
-				left = statusMessage(msg, red, " · Send message to resume", width)
+				left = statusMessage(msg, red, " · Envie mensagem para retomar", width)
 			}
 		case "budget_paused":
-			left = lipgloss.NewStyle().Foreground(amber).Render("Budget limit reached") +
-				lipgloss.NewStyle().Foreground(dim).Render(" · Send a message to continue")
+			left = lipgloss.NewStyle().Foreground(amber).Render("Limite de budget alcanzado") +
+				lipgloss.NewStyle().Foreground(dim).Render(" · Envie mensagem para continuar")
 			if msg := agent.ErrorMessage; msg != "" {
-				left = statusMessage(msg, amber, " · Restore it, then send a message", width)
+				left = statusMessage(msg, amber, " · Restaure, então envie uma mensagem", width)
 			}
 			right = quitHint
 		case "completed":
-			left = lipgloss.NewStyle().Foreground(mid).Render("Agent completed")
+			left = lipgloss.NewStyle().Foreground(mid).Render("Agente concluído")
 		case "stopped":
-			left = lipgloss.NewStyle().Foreground(mid).Render("Agent stopped")
+			left = lipgloss.NewStyle().Foreground(mid).Render("Agente parado")
 		case "failed", "crashed":
 			msg := agent.ErrorMessage
 			if msg == "" {
-				msg = "Agent failed"
+				msg = "Agente falhou"
 			}
-			left = statusMessage(msg, red, " · Send message to resume", width)
+			left = statusMessage(msg, red, " · Envie mensagem para retomar", width)
 		}
 		if showSidebar, _, _, _ := m.layout(); !showSidebar {
 			if model := m.selectedAgentModel(); model != "" {

@@ -145,7 +145,7 @@ O Strix está pronto para agents. Dê a Claude Code, Cursor, Codex ou qualquer a
 npx skills add usestrix/strix
 ```
 
-Esto instala nove skills para executar pentests, corrigir findings e fazer scans de CI em código, apps web, APIs e OWASP Top 10. Agents podem usar o CLI local ou a cloud gerenciada com o mesmo motor.
+Isso instala nove skills para executar pentests, corrigir findings e fazer scans de CI em código, apps web, APIs e OWASP Top 10. Agents podem usar o CLI local ou a cloud gerenciada com o mesmo motor.
 
 Veja [`AGENTS.md`](AGENTS.md) para referência rápida, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) para o CLI e [docs.app.strix.ai](https://docs.app.strix.ai) para a API.
 
@@ -262,7 +262,7 @@ strix -n --target https://your-app.com
 
 ### CI/CD (GitHub Actions)
 
-O Strix pode ser adicionado ao pipeline para ejecutar um teste de segurança em pull requests com um workflow leve de GitHub Actions:
+O Strix pode ser adicionado ao pipeline para executar um teste de segurança em pull requests com um workflow leve de GitHub Actions:
 
 ```yaml
 name: strix-penetration-test

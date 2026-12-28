@@ -52,34 +52,34 @@ func (m Model) approvalView() string {
 	a := m.snapshot.PendingApprovals[0]
 	_, _, chatWidth, _ := m.layout()
 	width := min(76, max(20, chatWidth-4))
-	title := "△ Run this command?"
+	title := "△ Executar este comando?"
 	switch a.Tool {
 	case "repeat_request":
-		title = "△ Send this request?"
+		title = "△ Enviar esta request?"
 	case "call_mcp":
-		title = "△ Run this tool?"
+		title = "△ Executar esta tool?"
 	}
 	if count := max(len(m.snapshot.PendingApprovals), m.snapshot.PendingApprovalCount); count > 1 {
-		title += fmt.Sprintf("  1 of %d", count)
+		title += fmt.Sprintf("  1 de %d", count)
 	}
 	seconds := 0
 	if expires, err := time.Parse(time.RFC3339Nano, a.ExpiresAt); err == nil {
 		seconds = max(0, int(math.Ceil(expires.Sub(m.approvalNow).Seconds())))
 	}
 	category := strings.ReplaceAll(a.Category, "_", " ")
-	timeoutAction := "blocks"
+	timeoutAction := "bloqueia"
 	if m.snapshot.ApprovalOnTimeout == "allow" {
-		timeoutAction = "runs"
+		timeoutAction = "executa"
 	}
 	if len(category) > 0 {
 		category = strings.ToUpper(category[:1]) + category[1:]
 	}
 	lines, whole := m.approvalLines(a, width)
 	if !whole {
-		lines = append(lines, "[too long to show in full here: it can only be blocked]")
+		lines = append(lines, "[muito longo para mostrar aqui: só pode ser bloqueado]")
 	}
 	body := truncate(ansi.Strip(a.AgentName), width-4) + "\n" + strings.Join(lines, "\n") + "\n" +
-		fmt.Sprintf("%s · %s in %d:%02d", category, timeoutAction, seconds/60, seconds%60) + "\n" +
+		fmt.Sprintf("%s · %s em %d:%02d", category, timeoutAction, seconds/60, seconds%60) + "\n" +
 		"←/→ escolher · enter confirmar · esc bloquear"
 	return m.cornerPrompt(render.Bold(amber).Render(title), body, width, "Permitir", "Bloquear")
 }

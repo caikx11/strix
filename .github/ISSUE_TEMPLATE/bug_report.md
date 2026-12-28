@@ -1,33 +1,33 @@
 ---
-name: Bug report
-about: Create a report to help us improve
+name: Relatório de bug
+about: Criar um relatório para nos ajudar a melhorar
 title: "[BUG]"
 labels: bug
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Descreva o bug**
+Uma descrição clara e concisa do bug.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+**Para reproduzir**
+Passos para reproduzir o comportamento:
 1.
 2.
 3.
 4.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Comportamento esperado**
+Uma descrição clara e concisa do que você esperava que acontecesse.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+**Capturas de tela**
+Se aplicável, adicione capturas de tela para explicar o problema.
 
-**System Information:**
-- OS: [e.g. Ubuntu 22.04]
-- Strix Version or Commit: [e.g. 0.1.18]
-- Python Version: [e.g. 3.12]
-- LLM Used: [e.g. GPT-5, Claude Sonnet 4.6]
+**Informações do sistema:**
+- SO: [ex. Ubuntu 22.04]
+- Versão ou commit do Strix: [ex. 0.1.18]
+- Versão do Python: [ex. 3.12]
+- LLM usado: [ex. GPT-5, Claude Sonnet 4.6]
 
-**Additional context**
-Add any other context about the problem here.
+**Contexto adicional**
+Adicione qualquer outro contexto sobre o problema aqui.

@@ -479,7 +479,7 @@ func (m Model) targetsView(width, maxRows int) string {
 		rows = append(rows, render.Col(dim).Render("▸ ")+render.Col(white).Render(truncate(target, max(1, width-2))))
 	}
 	if hidden := total - visible; hidden > 0 {
-		rows = append(rows, render.Dim().Render(fmt.Sprintf("+%d more", hidden)))
+		rows = append(rows, render.Dim().Render(fmt.Sprintf("+%d mais", hidden)))
 	}
 	return strings.Join(rows, "\n")
 }

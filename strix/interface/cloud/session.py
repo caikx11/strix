@@ -32,7 +32,9 @@ def run_session(argv: list[str]) -> int:
         normalized.pop(0)
         return _run_scopes_set(console, normalized)
     if verb not in {"show", "scopes"}:
-        console.print(f"[red]Comando de sessão desconhecido:[/] {escape(sanitize_terminal_text(verb))}")
+        console.print(
+            f"[red]Comando de sessão desconhecido:[/] {escape(sanitize_terminal_text(verb))}"
+        )
         _print_help(console)
         return http.EXIT_USAGE
     return _run_show(console, normalized, scopes_only=verb == "scopes")
@@ -82,7 +84,9 @@ def _run_show(console: Console, argv: list[str], *, scopes_only: bool) -> int:
     if not scopes_only:
         device_name = escape(str(record.get("device_name") or "this device"))
         console.print(f"[green]Sessão CLI ativa[/] em [bold]{device_name}[/]")
-        console.print(f"  Workspace: {escape(str(record.get('organization_id') or 'desconhecido'))}")
+        console.print(
+            f"  Workspace: {escape(str(record.get('organization_id') or 'desconhecido'))}"
+        )
     console.print(f"  Access: {profile} · {len(scopes)} scopes granted · {len(ceiling)} máximo")
     if args.show_scopes or scopes_only:
         console.print(f"  Granted: [dim]{escape(' '.join(scopes))}[/]")

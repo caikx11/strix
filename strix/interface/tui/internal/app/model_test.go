@@ -362,10 +362,10 @@ func TestStartedSnapshotTransitionsToLiveView(t *testing.T) {
 	model.handleEnvelope(stateEnvelope(t, 2, runningState))
 	model.handleEnvelope(bootstrapEnvelope(t, "agents", 1, protocol.Agent{ID: "one", Name: "LIVE_AGENT", Status: "running"}))
 	view := model.View()
-	if !strings.Contains(view, "LIVE_AGENT") || !strings.Contains(view, "Send a message") || strings.Contains(view, "Configure your pentest") {
+	if !strings.Contains(view, "LIVE_AGENT") || !strings.Contains(view, "Envie uma mensagem") || strings.Contains(view, "Configure your pentest") {
 		t.Fatalf("started snapshot did not switch to the live view: %s", view)
 	}
-	if model.input.Placeholder != "Send a message" {
+	if model.input.Placeholder != "Envie uma mensagem" {
 		t.Fatalf("live input placeholder was not updated: %q", model.input.Placeholder)
 	}
 }
@@ -549,7 +549,7 @@ func TestVulnerabilityDetailScrollsWithoutHidingFooter(t *testing.T) {
 	model.openModal(modalVulnerability)
 
 	view := model.modalView()
-	if !strings.Contains(view, "Done") {
+	if !strings.Contains(view, "Concluído") {
 		t.Fatalf("finding footer is not visible before scrolling: %s", view)
 	}
 	_, wantHeight := model.vulnerabilityDialogSize()
@@ -562,7 +562,7 @@ func TestVulnerabilityDetailScrollsWithoutHidingFooter(t *testing.T) {
 	if model.modal != modalVulnerability || model.vulnViewport.YOffset == 0 {
 		t.Fatalf("page down dismissed or did not scroll finding: modal=%v offset=%d", model.modal, model.vulnViewport.YOffset)
 	}
-	if view = model.modalView(); !strings.Contains(view, "Done") {
+	if view = model.modalView(); !strings.Contains(view, "Concluído") {
 		t.Fatalf("finding footer disappeared after scrolling: %s", view)
 	}
 
@@ -612,7 +612,7 @@ func TestVulnerabilityCopySupportsKeyboardAndMouse(t *testing.T) {
 	if len(copied) != 1 || !strings.Contains(copied[0], "Copy me") || !strings.Contains(copied[0], "Finding detail") {
 		t.Fatalf("keyboard Copy wrote unexpected report: %#v", copied)
 	}
-	if !model.vulnerabilityCopied || !strings.Contains(ansi.Strip(model.modalView()), "Copied!") {
+	if !model.vulnerabilityCopied || !strings.Contains(ansi.Strip(model.modalView()), "Copiado!") {
 		t.Fatal("successful keyboard Copy was not reflected in the dialog")
 	}
 
@@ -622,7 +622,7 @@ func TestVulnerabilityCopySupportsKeyboardAndMouse(t *testing.T) {
 	copyX, copyY := -1, -1
 	for row, line := range strings.Split(view, "\n") {
 		plain := ansi.Strip(line)
-		if index := strings.Index(plain, "Copy"); index >= 0 {
+		if index := strings.Index(plain, "Copiar"); index >= 0 {
 			copyX, copyY = left+ansi.StringWidth(plain[:index]), top+row
 		}
 	}
@@ -733,7 +733,7 @@ func TestVulnerabilityDetailFitsNarrowTerminal(t *testing.T) {
 	model.openModal(modalVulnerability)
 	view := model.modalView()
 
-	if !strings.Contains(view, "Done") {
+	if !strings.Contains(view, "Concluído") {
 		t.Fatalf("finding footer is missing in narrow terminal: %s", view)
 	}
 	if got := len(strings.Split(view, "\n")); got > model.height {
@@ -856,7 +856,7 @@ func TestFindingTitlesWrapAndViewerCTAIsClickable(t *testing.T) {
 	if strings.Count(view, "\n") < 1 || strings.Contains(view, "…") {
 		t.Fatalf("finding title was not wrapped: %s", view)
 	}
-	if cta := ansi.Strip(model.viewerView(40)); !strings.Contains(cta, "Watch live in browser") {
+	if cta := ansi.Strip(model.viewerView(40)); !strings.Contains(cta, "Acompanhar ao vivo no browser") {
 		t.Fatalf("viewer CTA is missing: %s", cta)
 	}
 
@@ -877,7 +877,7 @@ func TestRunningViewerShowsCompleteWrappedURL(t *testing.T) {
 	model.snapshot.ViewerURL = &url
 
 	view := ansi.Strip(model.viewerView(18))
-	if !strings.Contains(view, "Viewer running") {
+	if !strings.Contains(view, "Viewer em execução") {
 		t.Fatalf("viewer status is missing: %s", view)
 	}
 	urlLines := strings.Split(strings.SplitN(view, "\n", 2)[1], "\n")
@@ -1119,10 +1119,10 @@ func TestTerminalSnapshotWithoutAgentsDoesNotKeepLoading(t *testing.T) {
 		error string
 		want  string
 	}{
-		{state: "failed", error: "authentication rejected", want: "Scan failed"},
-		{state: "stopped", want: "Scan stopped"},
-		{state: "completed", want: "Scan completed"},
-		{state: "preparing", want: "Preparing scan..."},
+		{state: "failed", error: "authentication rejected", want: "Falha no scan"},
+		{state: "stopped", want: "Scan parado"},
+		{state: "completed", want: "Scan concluído"},
+		{state: "preparing", want: "Preparando scan..."},
 	}
 
 	for _, tt := range tests {
@@ -1158,13 +1158,19 @@ func TestCrashedAndBudgetPausedAgentStatusParity(t *testing.T) {
 		t.Fatalf("agent status icons do not match Textual: %s", tree)
 	}
 	crashed := ansi.Strip(model.statusView(100))
-	if !strings.Contains(crashed, "provider failed") || !strings.Contains(crashed, "Send message to resume") {
+	if !strings.Contains(crashed, "provider failed") || !strings.Contains(crashed, "Envie mensagem para retomar") {
 		t.Fatalf("crashed status lacks recovery guidance: %s", crashed)
 	}
 	model.selectedAgent = 1
 	paused := ansi.Strip(model.statusView(100))
-	if !strings.Contains(paused, "Budget limit reached") || !strings.Contains(paused, "Send a message to continue") || !strings.Contains(paused, "ctrl-q") {
-		t.Fatalf("budget-paused status lacks Textual guidance: %s", paused)
+	if !strings.Contains(paused, "Limite de budget") {
+		t.Fatalf("budget-paused status lacks budget warning: %s", paused)
+	}
+	if !strings.Contains(paused, "Envie mensagem para continuar") {
+		t.Fatalf("budget-paused status lacks resume guidance: %s", paused)
+	}
+	if !strings.Contains(paused, "ctrl-q") {
+		t.Fatalf("budget-paused status lacks quit hint: %s", paused)
 	}
 }
 
@@ -1209,7 +1215,7 @@ func TestBudgetPauseShowsOneWarningToastUntilResumed(t *testing.T) {
 	if cmd := model.notifyBudgetPause(); cmd == nil {
 		t.Fatal("expected a toast command on first budget pause")
 	}
-	if !strings.Contains(model.toast, "Budget limit reached") {
+	if !strings.Contains(model.toast, "Limite de budget alcançado") {
 		t.Fatalf("toast %q missing budget warning", model.toast)
 	}
 	if cmd := model.notifyBudgetPause(); cmd != nil {
@@ -1235,7 +1241,7 @@ func TestProviderQuotaPauseNamesTheProviderAccount(t *testing.T) {
 	if cmd := model.notifyBudgetPause(); cmd == nil {
 		t.Fatal("expected a toast command on a provider pause")
 	}
-	if !strings.Contains(model.toast, "LLM provider account is out of quota or credits") {
+	if !strings.Contains(model.toast, "Conta do LLM provider sem quota ou credits") {
 		t.Fatalf("toast %q does not name the provider account", model.toast)
 	}
 	status := ansi.Strip(model.statusView(120))
@@ -1271,7 +1277,7 @@ func TestStatsViewShowsSubscription(t *testing.T) {
 	model.snapshot.Subscription = true
 	model.snapshot.Usage = map[string]any{"total_tokens": float64(1200), "cost": 0.0}
 	stats := ansi.Strip(model.statsView())
-	if !strings.Contains(stats, "ChatGPT subscription") {
+	if !strings.Contains(stats, "Assinatura ChatGPT") {
 		t.Fatalf("stats missing subscription line: %q", stats)
 	}
 	if strings.Contains(stats, "$") {
@@ -1279,7 +1285,7 @@ func TestStatsViewShowsSubscription(t *testing.T) {
 	}
 	model.snapshot.Usage["cost"] = 3.5
 	stats = ansi.Strip(model.statsView())
-	if !strings.Contains(stats, "$3.50") || !strings.Contains(stats, "ChatGPT subscription") {
+	if !strings.Contains(stats, "$3.50") || !strings.Contains(stats, "Assinatura ChatGPT") {
 		t.Fatalf("subscription root must still show metered sub-agent spend: %q", stats)
 	}
 }
@@ -1294,8 +1300,8 @@ func TestVulnerabilityMarkdownReport(t *testing.T) {
 		"remediation_steps": "Use bound parameters.",
 	})
 	for _, want := range []string{
-		"# SQLi in login", "**Severity:** HIGH", "**CVSS:** 8.1",
-		"## Description", "```python\nprint('x')\n```", "## Remediation",
+		"# SQLi in login", "**Severidade:** HIGH", "**CVSS:** 8.1",
+		"## Descrição", "```python\nprint('x')\n```", "## Remediação",
 	} {
 		if !strings.Contains(report, want) {
 			t.Fatalf("report missing %q:\n%s", want, report)

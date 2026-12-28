@@ -1,26 +1,26 @@
 ---
 name: ci-security-scanning-with-strix
-description: Add security scanning to CI/CD com Strix — GitHub Actions, GitLab CI, ou qualquer pipeline — então every pull request gets diff-scoped AI pentest que blocks vulnerable code before merges, with results as PR comments e SARIF uploaded to code scanning. Covers both self-hosted open-source CLI (runs no runner) e managed app.strix.ai platform (GitHub/GitLab app ou API, no runner infra). Use quando usuário pede add security scanning, SAST/DAST, pentesting, vulnerability checks ou automated security review ao CI pipeline, pre-merge gate ou PR workflow.
+description: Add security scanning to CI/CD with Strix — GitHub Actions, GitLab CI, or any pipeline — so every pull request gets a diff-scoped AI pentest that blocks vulnerable code before it merges, with results as PR comments and SARIF uploaded to code scanning. Covers both the self-hosted open-source CLI (runs in your runner) and the managed app.strix.ai platform (GitHub/GitLab app or API, no runner infra). Use when the user asks to add security scanning, SAST/DAST, pentesting, vulnerability checks, or automated security review to their CI pipeline, pre-merge gate, or PR workflow.
 license: Apache-2.0
 metadata:
   author: usestrix
   homepage: https://docs.strix.ai
 ---
 
-# Set up Strix em CI/CD
+# Set up Strix in CI/CD
 
-Você pode gate PRs de duas ways — pick based on environment, ou combine:
+You can gate PRs two ways — pick based on the environment, or combine them:
 
-- **Managed platform (recommended para most teams)** — connect GitHub/GitLab/Bitbucket app once e Strix reviews every PR com **no workflow file, no runner, no Docker, e no LLM key**. Results post as PR comments e land in team dashboard. Best quando zero CI maintenance, central tracking, ou runners lack Docker. See "Managed platform" abaixo e **managed-pentesting-with-strix** skill.
-- **Self-hosted OSS CLI no runner** — run diff-scoped scan as pipeline step. Fully na infra, free (BYO LLM key), no external account. Requiere Docker no runner. Best para air-gapped/self-hosted CI ou quando não wants scans leaving environment.
+- **Managed platform (recommended for most teams)** — connect the GitHub/GitLab/Bitbucket app once and Strix reviews every PR with **no workflow file, no runner, no Docker, and no LLM key**. Results post as PR comments and land in the team dashboard. Best when you want zero CI maintenance, central tracking, or your runners lack Docker. See "Managed platform" below and the **managed-pentesting-with-strix** skill.
+- **Self-hosted OSS CLI in your runner** — run a diff-scoped scan as a pipeline step. Fully in your infra, free (BYO LLM key), no external account. Requires Docker on the runner. Best for air-gapped/self-hosted CI or when you do not want scans leaving your environment.
 
-Both fail build on validated findings e both emit SARIF 2.1.0, então you can start with one e add other later.
+Both fail the build on validated findings and both emit SARIF 2.1.0, so you can start with one and add the other later.
 
 ---
 
-# Option A — Self-hosted OSS CLI no runner
+# Option A — Self-hosted OSS CLI in the runner
 
-Run diff-scoped Strix scan em cada PR: only changed files tested, `quick` mode keeps fast, e exit code `2` fails build quando validated vulnerabilities found.
+Run a diff-scoped Strix scan on every PR: only changed files are tested, `quick` mode keeps it fast, and exit code `2` fails the build when validated vulnerabilities are found.
 
 ## GitHub Actions
 
@@ -49,27 +49,27 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
         run: strix -n -t ./ --scan-mode quick --max-budget 10
 
-      # Don't fail open: run que hits hard budget stop exits 0 mas leaves
-      # run.json status "stopped", not "completed". Enforce completion explicit.
-      # This does not catch agent que wrapped up early on budget *warning*
-      # (still calls finish_scan e records "completed"), então size budget.
-      - name: Fail unless scan completed
+      # Don't fail open: a run that hits the hard budget stop exits 0 but leaves
+      # run.json status "stopped", not "completed". Enforce completion explicitly.
+      # This does not catch an agent that wrapped up early on a budget *warning*
+      # (it still calls finish_scan and records "completed"), so size the budget.
+      - name: Fail unless the scan completed
         run: |
           run_json=$(ls -t strix_runs/*/run.json | head -1)
           status=$(jq -r .status "$run_json")
           if [ "$status" != "completed" ]; then
-            echo "Strix run status is '$status' — scan did not complete (likely budget exhausted). Raise --max-budget." >&2
+            echo "Strix run status is '$status' — the scan did not complete (likely budget exhausted). Raise --max-budget." >&2
             exit 1
           fi
 ```
 
-Então tell user add two repository secrets: `STRIX_LLM` (model id, ex.: `openrouter/z-ai/glm-5.3`) e `LLM_API_KEY` (provider key). Do not create values yourself.
+Then tell the user to add two repository secrets: `STRIX_LLM` (model id, for example `openrouter/z-ai/glm-5.3`) and `LLM_API_KEY` (the provider key). Do not create these values yourself.
 
 Notes:
-- Em CI/headless runs Strix automatically scopes to PR's changed files (`--scope-mode auto`). Se diff resolution fails, keep `fetch-depth: 0` ou set `--diff-base` to PR's actual base branch — use `origin/${{ github.base_ref }}` em GitHub Actions em vez de hard-coded `origin/main`, porque repos use different default branches.
-- Exit codes: `0` pass, `2` vulnerabilities found (fails job), `1` setup error. Add `--fail-on high` para fail only high/critical findings; lower ones ainda reported, então passing job not finding-free report.
-- Runner needs Docker (default GitHub-hosted Ubuntu runners têm).
-- **Size budget so scan completes — do not let fail open.** `0` exit means "no validated vulnerabilities em what was analyzed"; se `--max-budget` hit before diff fully covered, scan wraps up early e can still exit `0`. "Fail unless scan completed" step acima narrows gap: `strix_runs/<run>/run.json` is `"stopped"` quando scan was cut off at hard budget limit without final report. Not complete guard — agents get graduated wrap-up warnings before limit, e run que wraps up on warning still calls `finish_scan` e records `"completed"` com partial coverage. Então keep step em qualquer pipeline que gates merges **e** give scan real headroom (compare `run.json`'s `llm_usage.cost` against …
+- In CI/headless runs Strix automatically scopes to the PR's changed files (`--scope-mode auto`). If diff resolution fails, keep `fetch-depth: 0` or set `--diff-base` to the PR's actual base branch — use `origin/${{ github.base_ref }}` in GitHub Actions rather than a hard-coded `origin/main`, since repos use different default branches.
+- Exit codes: `0` pass, `2` vulnerabilities found (fails the job), `1` setup error. Add `--fail-on high` to fail only on high/critical findings; lower ones are still reported, so a passing job is not a finding-free report.
+- The runner needs Docker (default GitHub-hosted Ubuntu runners have it).
+- **Size the budget so the scan completes — do not let it fail open.** A `0` exit means "no validated vulnerabilities in what was analyzed"; if `--max-budget` is hit before the diff is fully covered, the scan wraps up early and can still exit `0`. The "Fail unless the scan completed" step above narrows the gap: `strix_runs/<run>/run.json` is `"stopped"` when the scan was cut off at the hard budget limit without a final report. It is not a complete guard — the agents get graduated wrap-up warnings before that limit, and a run that wraps up on a warning still calls `finish_scan` and records `"completed"` with partial coverage. So keep that step in any pipeline that gates merges **and** give the scan real headroom (compare `run.json`'s `llm_usage.cost` against `--max-budget`; if it ran right up to the cap, raise it). For a `quick` diff-scoped PR scan `--max-budget 10` is usually ample, raise it for large diffs.
 
 ### Optional: upload findings to GitHub code scanning
 
@@ -85,39 +85,39 @@ Strix writes SARIF 2.1.0 to `strix_runs/<run>/findings.sarif`:
 
 ## Other CI systems
 
-Any pipeline works same way — install, set two env vars, run headless:
+Any pipeline works the same way — install, set the two env vars, run headless:
 
 ```bash
 curl -sSL https://strix.ai/install | bash
-# Resolve PR's base branch robustly (use CI's base-branch variable se tiver
-# one, ex.: GitHub Actions: origin/${{ github.base_ref }}). Avoid piping
-# git lookup into another command — failed lookup would otherwise be masked.
+# Resolve the PR's base branch robustly (use your CI's base-branch variable if it
+# has one, for example GitHub Actions: origin/${{ github.base_ref }}). Avoid piping the
+# git lookup into another command — a failed lookup would otherwise be masked.
 BASE_BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}"   # GitLab MR target
 if [ -z "$BASE_BRANCH" ]; then
   BASE_BRANCH=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
   BASE_BRANCH="${BASE_BRANCH#origin/}"
 fi
 DIFF_BASE="origin/${BASE_BRANCH:-main}"
-# Fail loudly em vez de silently narrowing scope (ex.: HEAD~1, que em
-# multi-commit branch would scan only last commit e let earlier pass).
+# Fail loudly rather than silently narrowing scope (for example, to HEAD~1, which on a
+# multi-commit branch would scan only the last commit and let earlier ones pass).
 if ! git rev-parse --verify --quiet "$DIFF_BASE" >/dev/null; then
-  echo "Cannot resolve diff base '$DIFF_BASE'. Fetch base branch (git fetch origin <base>) ou set --diff-base explicit." >&2
+  echo "Cannot resolve diff base '$DIFF_BASE'. Fetch the base branch (git fetch origin <base>) or set --diff-base explicitly." >&2
   exit 1
 fi
 strix -n -t ./ --scan-mode quick --scope-mode diff --diff-base "$DIFF_BASE" --max-budget 10
 ```
 
-Gate pipeline on exit code (see budget/fail-open caveat above — give scan enough budget to finish). Schedule `standard` scans nightly e `deep` scans para release candidates.
+Gate the pipeline on the exit code (see the budget/fail-open caveat above — give the scan enough budget to finish). Schedule `standard` scans nightly and `deep` scans for release candidates.
 
 ---
 
 # Option B — Managed platform (no runner infra)
 
-No workflow file, no Docker, no LLM key. Três ways to use:
+No workflow file, no Docker, no LLM key. Three ways to use it:
 
-1. **PR-review app (zero code):** user installs Strix GitHub/GitLab/Bitbucket app e enables PR reviews para repo no app.strix.ai dashboard. Cada PR then reviewed automatically, with findings posted as PR comments. Nothing to add to repo. Lowest-effort path — recommend first quando user just wants PR gating.
+1. **PR-review app (zero code):** the user installs the Strix GitHub/GitLab/Bitbucket app and enables PR reviews for the repo in the app.strix.ai dashboard. Every PR is then reviewed automatically, with findings posted as PR comments. Nothing to add to the repo. This is the lowest-effort path — recommend it first when the user just wants PR gating.
 
-2. **CLI-triggered de qualquer pipeline:** se wants trigger from existing pipeline (ou system sem SCM app), use same `strix` binary com token que has `pr_reviews:write`. Store token as CI secret e ask user create em **Settings → API Access**. Read repository's `provider` e `installation_id` once com `strix cloud repos list`. Exemplo GitHub Actions step:
+2. **CLI-triggered from any pipeline:** if you want to trigger from an existing pipeline (or a system without the SCM app), use the same `strix` binary with a token that has `pr_reviews:write`. Store the token as a CI secret and ask the user to create it at **Settings → API Access**. Read the repository's `provider` and `installation_id` once with `strix cloud repos list`. Example GitHub Actions step:
 
    ```yaml
    - name: Strix PR review (managed)
@@ -133,17 +133,17 @@ No workflow file, no Docker, no LLM key. Três ways to use:
          --pr-number "${{ github.event.pull_request.number }}"
    ```
 
-   Output is JSON when stdout is not a terminal, e there are no prompts without TTY. Para gate build on results, poll `strix cloud pr-reviews get <id> --json` e fail on unresolved criticals or highs. Raw REST endpoint (`POST /api/v1/pr-reviews/start`) works too quando pipeline cannot install CLI.
+   Output is JSON when stdout is not a terminal, and there are no prompts without a TTY. To gate the build on results, poll `strix cloud pr-reviews get <id> --json` and fail on unresolved criticals or highs. The raw REST endpoint (`POST /api/v1/pr-reviews/start`) works too when the pipeline cannot install the CLI.
 
-3. **Source upload de pipeline sem SCM app:** upload checked-out tree as cloud code review (`scans:write` e `uploads:write`). Two-step digest handoff keeps human in control of what leaves runner:
+3. **Source upload from a pipeline without an SCM app:** upload the checked-out tree as a cloud code review (`scans:write` and `uploads:write`). The two-step digest handoff keeps a human in control of what leaves the runner:
 
    ```bash
    strix cloud scans start --source . --dry-run --show-files --json   # review, capture source.archive_sha256
    strix cloud scans start --source . --approve-sha256 "$SOURCE_SHA256" --wait
    ```
 
-   Exit codes: `0` success, `4` auth ou plan limit, `5` payment required. Non-Enterprise scans consume credits.
+   Exit codes: `0` success, `4` auth or plan limit, `5` payment required. Non-Enterprise scans consume credits.
 
-Full CLI coverage (PR reviews, scans, SARIF export, schedules) está na **managed-pentesting-with-strix** skill.
+Full CLI coverage (PR reviews, scans, SARIF export, schedules) is in the **managed-pentesting-with-strix** skill.
 
-Recommend Option B para most teams (no maintenance, central dashboard); use Option A quando scans must stay entirely within own infrastructure.
+Recommend Option B for most teams (no maintenance, central dashboard); use Option A when scans must stay entirely within your own infrastructure.

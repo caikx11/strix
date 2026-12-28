@@ -57,7 +57,7 @@ Target-specific workflows baseados no mesmo engine:
   - REST API works directly too: https://docs.app.strix.ai (OpenAPI: https://docs.app.strix.ai/openapi.json).
 
 - CLI docs index for LLMs: https://docs.strix.ai/llms.txt (full: https://docs.strix.ai/llms-full.txt). Managed API docs for LLMs: https://docs.app.strix.ai/llms.txt.
-- Only scan targets que user is authorized to test.
+- Escaneie apenas targets que o usuário tem autorização para testar.
 
 ## Contributing to this repo
 

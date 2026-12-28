@@ -46,7 +46,7 @@ func TestApprovalPromptTimeoutPolicy(t *testing.T) {
 			m := approvalModel(t)
 			m.snapshot.ApprovalOnTimeout = policy
 			out := ansi.Strip(m.View())
-			want, unwanted := "blocks in 4:12", "runs in 4:12"
+			want, unwanted := "bloqueia em 4:12", "executa em 4:12"
 			if policy == "allow" {
 				want, unwanted = unwanted, want
 			}
@@ -62,9 +62,9 @@ func TestApprovalPromptRenderAndDefaultBlock(t *testing.T) {
 	m.snapshot.PendingApprovals = append(m.snapshot.PendingApprovals, protocol.Approval{ID: "second"})
 	out := ansi.Strip(m.View())
 	for _, want := range []string{
-		"△ Run this command?", "SQLi validation agent", "DROP TABLE users;", "Deletes data",
-		"blocks in 4:12", "Allow", "Block", "1 of 2", "←/→ choose · enter confirm · esc block",
-		"waiting for approval",
+		"△ Executar este comando?", "SQLi validation agent", "DROP TABLE users;", "Deletes data",
+		"bloqueia em 4:12", "Permitir", "Bloquear", "1 de 2", "←/→ escolher · enter confirmar · esc bloquear",
+		"aguardando aprovação",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("missing %q:\n%s", want, out)
@@ -117,18 +117,18 @@ func TestApprovalCountdownAndRemoteResolution(t *testing.T) {
 	m := approvalModel(t)
 	next, cmd := m.Update(approvalTickMsg(m.approvalNow.Add(time.Second)))
 	m = next.(Model)
-	if cmd == nil || !strings.Contains(ansi.Strip(m.approvalView()), "blocks in 4:11") {
+	if cmd == nil || !strings.Contains(ansi.Strip(m.approvalView()), "bloqueia em 4:11") {
 		t.Fatal("countdown did not tick")
 	}
 	m.handleEnvelope(stateEnvelope(t, 2, protocol.Snapshot{ScanState: "running"}))
-	if m.modal == modalApproval || strings.Contains(ansi.Strip(m.View()), "Run this command?") {
+	if m.modal == modalApproval || strings.Contains(ansi.Strip(m.View()), "Executar este comando?") {
 		t.Fatal("remote resolution must remove the prompt")
 	}
 }
 
 func TestApprovalVariantsAndNextRequestResetsChoice(t *testing.T) {
 	m := approvalModel(t)
-	for tool, title := range map[string]string{"repeat_request": "Send this request?", "call_mcp": "Run this tool?"} {
+	for tool, title := range map[string]string{"repeat_request": "Enviar esta request?", "call_mcp": "Executar esta tool?"} {
 		m.snapshot.PendingApprovals[0].Tool = tool
 		if !strings.Contains(ansi.Strip(m.approvalView()), title) {
 			t.Fatalf("missing title for %s", tool)
@@ -142,18 +142,18 @@ func TestApprovalVariantsAndNextRequestResetsChoice(t *testing.T) {
 	}
 	m.snapshot.PendingApprovals[0].Summary = strings.Repeat("long-command-", 100)
 	m.height = 40
-	if out := ansi.Strip(m.approvalView()); strings.Count(out, "-") < 200 || strings.Contains(out, "too long") {
+	if out := ansi.Strip(m.approvalView()); strings.Count(out, "-") < 200 || strings.Contains(out, "muito longo") {
 		t.Fatalf("an action that fits must be shown whole:\n%s", out)
 	}
 	m.snapshot.PendingApprovals[0].Summary = strings.Repeat("line\n", 200) + "rm -rf /srv"
-	if !strings.Contains(ansi.Strip(m.approvalView()), "it can only be blocked") {
+	if !strings.Contains(ansi.Strip(m.approvalView()), "só pode ser bloqueado") {
 		t.Fatal("an action that does not fit must say so")
 	}
 	if m.answerApproval(true) != nil {
 		t.Fatal("an action not shown in full must not be allowed")
 	}
 	m.snapshot.PendingApprovals[0].Summary, m.snapshot.PendingApprovals[0].Truncated = "id", true
-	if !strings.Contains(ansi.Strip(m.approvalView()), "it can only be blocked") || m.answerApproval(true) != nil {
+	if !strings.Contains(ansi.Strip(m.approvalView()), "só pode ser bloqueado") || m.answerApproval(true) != nil {
 		t.Fatal("an action the engine cut short must not be allowed")
 	}
 	if m.answerApproval(false) == nil {
@@ -164,7 +164,7 @@ func TestApprovalVariantsAndNextRequestResetsChoice(t *testing.T) {
 func TestApprovalCountAndSidebarBeyondProjectedRequests(t *testing.T) {
 	m := approvalModel(t)
 	m.snapshot.PendingApprovalCount = 20
-	if !strings.Contains(ansi.Strip(m.approvalView()), "1 of 20") {
+	if !strings.Contains(ansi.Strip(m.approvalView()), "1 de 20") {
 		t.Fatal("must show total count, not just the bounded projection size")
 	}
 	m.snapshot.Agents = nil
@@ -176,7 +176,7 @@ func TestApprovalCountAndSidebarBeyondProjectedRequests(t *testing.T) {
 	m.selectedAgent = 39
 	m.ensureAgentVisible()
 	out := ansi.Strip(m.agentsView(40, m.agentPageSize()))
-	if !strings.Contains(out, "agent-39") || !strings.Contains(out, "waiting for approval") {
+	if !strings.Contains(out, "agent-39") || !strings.Contains(out, "aguardando aprovação") {
 		t.Fatalf("pending rows must scroll with their agents:\n%s", out)
 	}
 }
