@@ -1,6 +1,6 @@
 ---
 title: "OpenAI"
-description: "Configure Strix with OpenAI models"
+description: "Configure o Strix com modelos OpenAI"
 ---
 
 ## Setup
@@ -10,31 +10,31 @@ export STRIX_LLM="openai/gpt-6.1-sol"
 export LLM_API_KEY="sk-..."
 ```
 
-## Example Models
+## Modelos de exemplo
 
-Use any OpenAI model with the format `openai/<model>`:
+Use qualquer modelo OpenAI no formato `openai/<model>`:
 
-| Model | Description |
+| Modelo | Descrição |
 |-------|-------------|
-| `openai/gpt-6.1-sol` | Best balance of capability and cost for agentic security work |
-| `openai/gpt-6-astra` | Flagship, maximum capability |
-| `openai/gpt-6-luna` | Fast and cheap |
+| `openai/gpt-6.1-sol` | Melhor equilíbrio entre capacidade e custo para security work agentic |
+| `openai/gpt-6-astra` | Flagship, máxima capacidade |
+| `openai/gpt-6-luna` | Rápido e barato |
 
-See [OpenAI Models Documentation](https://platform.openai.com/docs/models) for the full list.
+Veja a [documentação de modelos OpenAI](https://platform.openai.com/docs/models) para a lista completa.
 
 <Note>
-Security testing with OpenAI models needs [Daybreak](https://openai.com/daybreak/) (Trusted Access for Cyber). Without it the models refuse most offensive tasks. [Request access](https://openai.com/form/enterprise-trusted-access-for-cyber/).
+Testes de segurança com modelos OpenAI precisam de [Daybreak](https://openai.com/daybreak/) (Trusted Access for Cyber). Sem ele, os modelos recusam a maioria das tasks ofensivas. [Solicite acesso](https://openai.com/form/enterprise-trusted-access-for-cyber/).
 </Note>
 
-## Get API Key
+## Obter chave de API
 
-1. Go to [platform.openai.com](https://platform.openai.com)
-2. Navigate to API Keys
-3. Create a new secret key
+1. Acesse [platform.openai.com](https://platform.openai.com)
+2. Navegue até API Keys
+3. Crie uma nova chave secreta
 
-## Custom Base URL
+## Base URL personalizada
 
-For OpenAI-compatible APIs:
+Para APIs compatíveis com OpenAI:
 
 ```bash
 export STRIX_LLM="openai/gpt-6.1-sol"

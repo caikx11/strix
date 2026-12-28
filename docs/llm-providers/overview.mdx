@@ -1,18 +1,18 @@
 ---
 title: "Overview"
-description: "Configure your AI model for Strix"
+description: "Configure seu modelo de IA para o Strix"
 ---
 
-Strix uses [LiteLLM](https://docs.litellm.ai/docs/providers) for model compatibility, supporting 100+ LLM providers.
+O Strix usa [LiteLLM](https://docs.litellm.ai/docs/providers) para compatibilidade de modelos, suportando 100+ provedores LLM.
 
 ## Configuration
 
-Set your model and API key:
+Defina seu modelo e API key:
 
-| Model                 | Provider                  | Configuration                    |
+| Modelo                 | Provider                  | Configuration                    |
 | --------------------- | ------------------------- | -------------------------------- |
-| GLM-5.3 (recommended) | Vercel AI Gateway         | `vercel_ai_gateway/zai/glm-5.3`  |
-| GLM-5.3 (recommended) | OpenRouter                | `openrouter/z-ai/glm-5.3`        |
+| GLM-5.3 (recomendado) | Vercel AI Gateway         | `vercel_ai_gateway/zai/glm-5.3`  |
+| GLM-5.3 (recomendado) | OpenRouter                | `openrouter/z-ai/glm-5.3`        |
 | GPT-6.1 Sol           | OpenAI                    | `openai/gpt-6.1-sol`             |
 | Claude Opus 5.5       | Anthropic                 | `anthropic/claude-opus-5-5`      |
 | Claude Sonnet 5.5     | Anthropic                 | `anthropic/claude-sonnet-5-5`    |
@@ -22,7 +22,7 @@ Set your model and API key:
 | Kimi K3.1 Pro         | Moonshot                  | `moonshot/kimi-k3.1-pro`         |
 
 <Note>
-Frontier OpenAI, Anthropic and Gemini models need a cyber access program for security testing: [Daybreak](https://openai.com/daybreak/) for OpenAI, the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) for Anthropic, and the [Fairwind Program](https://deepmind.google/fairwind-program/) for Gemini.
+Modelos frontier OpenAI, Anthropic e Gemini precisam de um programa de acesso cyber para testes de segurança: [Daybreak](https://openai.com/daybreak/) para OpenAI, o [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) para Anthropic e o [Fairwind Program](https://deepmind.google/fairwind-program/) para Gemini.
 </Note>
 
 <CodeGroup>
@@ -39,47 +39,47 @@ export LLM_API_KEY="your-api-key"
 
 ## Local Models
 
-Run models locally with [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai), or any OpenAI-compatible server:
+Execute modelos localmente com [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai) ou qualquer server compatível com OpenAI:
 
 ```bash
 export STRIX_LLM="ollama/llama4"
 export LLM_API_BASE="http://localhost:11434"
 ```
 
-See the [Local Models guide](/llm-providers/local) for setup instructions and recommended models.
+Veja o [guia Local Models](/llm-providers/local) para instruções de setup e modelos recomendados.
 
 ## Provider Guides
 
 <CardGroup cols={2}>
   <Card title="OpenAI" href="/llm-providers/openai">
-    GPT-5.4 models.
+    Modelos GPT-5.4.
   </Card>
   <Card title="Anthropic" href="/llm-providers/anthropic">
-    Claude Opus, Sonnet, and Haiku.
+    Claude Opus, Sonnet e Haiku.
   </Card>
   <Card title="OpenRouter" href="/llm-providers/openrouter">
-    Access 100+ models through a single API.
+    Acesso a 100+ modelos por uma única API.
   </Card>
   <Card title="Vercel AI Gateway" href="/llm-providers/vercel-ai-gateway">
-    Access 100+ models through one OpenAI-compatible endpoint.
+    Acesso a 100+ modelos por um endpoint compatível com OpenAI.
   </Card>
   <Card title="Google Vertex AI" href="/llm-providers/vertex">
-    Gemini 3 models via Google Cloud.
+    Modelos Gemini 3 via Google Cloud.
   </Card>
   <Card title="AWS Bedrock" href="/llm-providers/bedrock">
-    Claude and Titan models via AWS.
+    Modelos Claude e Titan via AWS.
   </Card>
   <Card title="Azure OpenAI" href="/llm-providers/azure">
     GPT-5.4 via Azure.
   </Card>
   <Card title="Local Models" href="/llm-providers/local">
-    Llama 4, Mistral, and self-hosted models.
+    Llama 4, Mistral e modelos self-hosted.
   </Card>
 </CardGroup>
 
 ## Model Format
 
-Use LiteLLM's `provider/model-name` format:
+Use o formato `provider/model-name` do LiteLLM:
 
 ```
 openrouter/z-ai/glm-5.3

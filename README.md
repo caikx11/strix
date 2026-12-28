@@ -8,7 +8,7 @@
 
 # Strix
 
-### The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app’s vulnerabilities.
+### A ferramenta open-source de pentesting com IA. Hackers de IA autônomos que encontram e corrigem as vulnerabilidades do seu aplicativo.
 
 <br/>
 
@@ -36,22 +36,22 @@
 
 
 > [!TIP]
-> **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - [Get started with no setup required](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=tip_ci).
+> **Novo!** O Strix se integra perfeitamente ao GitHub Actions e pipelines CI/CD. Escaneie vulnerabilidades automaticamente a cada pull request e bloqueie código inseguro antes que chegue à produção - [Comece sem configuração](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=tip_ci).
 
 ---
 
 
-## Strix Overview
+## Visão geral do Strix
 
-Strix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools.
+O Strix são agentes autônomos de pentesting com IA que agem como hackers reais: executam seu código dinamicamente, encontram vulnerabilidades e validam-nas com prova de conceito. Criado para desenvolvedores e equipes de segurança que precisam de testes rápidos e precisos, sem a carga de pentesting manual ou os falsos positivos de ferramentas de análise estática.
 
-**Key Capabilities:**
+**Capacidades principais:**
 
-- **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box
-- **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale
-- **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners
-- **Developer‑first CLI** - actionable findings with remediation guidance
-- **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports
+- **Conjunto completo de pentesting** - reconnaissance, exploitation e validação prontos para uso
+- **Orquestração multi-agente** - equipes de pentesters de IA que colaboram e escala
+- **Validação real de exploits** - PoCs funcionais, não falsos positivos como scanners legados
+- **CLI oriented a desenvolvedores** - findings acionáveis com orientação de correção
+- **Auto-fix e reports** - gera patches e reports de pentest prontos para conformidade
 
 
 <br>
@@ -64,20 +64,20 @@ Strix are autonomous AI penetration testing agents that act just like real hacke
 </div>
 
 
-## Use Cases
+## Casos de uso
 
-- **Application Security Testing** - Detect and validate critical vulnerabilities in your applications
-- **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports
-- **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting
-- **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production
+- **Testes de segurança de aplicativos** - Detecte e valide vulnerabilidades críticas nos seus aplicativos
+- **Pentesting rápido** - Faça pentests em horas, não semanas, com reports de conformidade
+- **Automação de bug bounty** - Automatize pesquisas e gere PoCs para reports mais rápidos
+- **Integração CI/CD** - Execute testes no CI/CD para bloquear vulnerabilidades antes da produção
 
-## 🚀 Quick Start
+## 🚀 Início rápido
 
-**Prerequisites:**
-- Docker (running)
-- An LLM API key from any [supported provider](https://docs.strix.ai/llm-providers/overview) (OpenAI, Anthropic, Google, etc.)
+**Pré-requisitos:**
+- Docker (em execução)
+- Uma chave de API de LLM de qualquer [provedor compatível](https://docs.strix.ai/llm-providers/overview) (OpenAI, Anthropic, Google etc.)
 
-### Installation & First Scan
+### Instalação e primeiro scan
 
 ```bash
 # Install Strix
@@ -93,9 +93,9 @@ strix --target ./app-directory
 ```
 
 > [!NOTE]
-> First run automatically pulls the sandbox Docker image. Results are saved to `strix_runs/<run-name>`
+> O primeiro uso baixa automaticamente a imagem Docker do sandbox. Os resultados são salvos em `strix_runs/<run-name>`
 
-### Updating
+### Atualização
 
 ```bash
 # Self-update the standalone binary to the latest release
@@ -105,92 +105,92 @@ strix --update
 curl -sSL https://strix.ai/install | bash
 ```
 
-Installed with pipx, uv, or pip? `strix --update` prints the matching upgrade command instead (`pipx upgrade strix-agent`, `uv tool upgrade strix-agent`, `pip install --upgrade strix-agent`). Strix also shows a notice with the right command when a new version is available.
+Instalado com pipx, uv ou pip? `strix --update` mostra o comando de atualização correspondente (`pipx upgrade strix-agent`, `uv tool upgrade strix-agent`, `pip install --upgrade strix-agent`). O Strix também mostra um aviso com o comando correto quando há uma nova versão.
 
 ---
 
-## Ways to Run Strix
+## Formas de executar o Strix
 
-- **Open Source** - free, runs locally with Docker and your own LLM key. [Quick Start](https://docs.strix.ai/quickstart)
-- **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. [Run a pentest →](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=table_cloud)
-- **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. [Try Strix Enterprise →](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=table_demo)
+- **Open Source** - gratuito, executa localmente com Docker e sua própria chave de LLM. [Início rápido](https://docs.strix.ai/quickstart)
+- **Strix Cloud** - sem configuração, findings validados, auto-fix com um clique e revisão de PRs. [Executar pentest →](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=table_cloud)
+- **Enterprise** - SSO, reports prontos para conformidade, VPC ou deployment auto-hospedado. [Experimentar Strix Enterprise →](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=table_demo)
 
 ---
 
 ## ☁️ Strix Cloud
 
-Try the Strix full-stack penetration testing platform at **[app.strix.ai](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=cloud_heading)** - sign up for free, connect your repos and domains, and launch a pentest in minutes.
+Experimente a plataforma Strix full-stack de pentesting em **[app.strix.ai](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=cloud_heading)** - cadastre-se grátis, conecte seus repositórios e domínios e inicie um pentest em minutos.
 
-- **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps
-- **One-click autofix** - AI-generated security patches as ready-to-merge pull requests
-- **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments
-- **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines
-- **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time
+- **Findings validados com PoCs** - cada vulnerabilidade inclui exploit de prova de conceito funcional e passos de reprodução
+- **Auto-fix com um clique** - patches de segurança gerados por IA como pull requests prontos para merge
+- **Pentesting contínuo** - scan دائم de vulnerabilidades que acompanha seus deployments
+- **Integrações DevSecOps** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear e pipelines CI/CD
+- **Aprendizado contínuo** - IA que usa findings anteriores, se adapta ao código e reduz falsos positivos
 
-[**Run a pentest →**](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=cloud_cta)
+[**Executar pentest →**](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=cloud_cta)
 
 ## 🏢 Enterprise
 
-Get the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment.
+Receba a mesma experiência Strix com controles enterprise: SSO (SAML/OIDC), reports personalizados de pentest prontos para conformidade (SOC 2, ISO 27001, PCI DSS), suporte dedicado e SLA, opções de deployment (VPC ou auto-hospedado), suporte BYOK e agents de pentesting com IA adaptados ao seu ambiente.
 
-[**Try Strix Enterprise →**](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=enterprise_cta)
+[**Experimentar Strix Enterprise →**](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=enterprise_cta)
 
 ---
 
-## 🤖 Use Strix from Your Coding Agent
+## 🤖 Use o Strix do seu coding agent
 
-Strix is agent-ready. Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests, fix findings, and set up CI scanning:
+O Strix está pronto para agents. Dê a Claude Code, Cursor, Codex ou qualquer agent [compatível com SKILL.md](https://agentskills.io) a capacidade de executar pentests, corrigir findings e configurar scans de CI:
 
 ```bash
 npx skills add usestrix/strix
 ```
 
-This installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine.
+Esto instala nove skills para executar pentests, corrigir findings e fazer scans de CI em código, apps web, APIs e OWASP Top 10. Agents podem usar o CLI local ou a cloud gerenciada com o mesmo motor.
 
-See [`AGENTS.md`](AGENTS.md) for the quick reference, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) for the CLI, and [docs.app.strix.ai](https://docs.app.strix.ai) for the API.
+Veja [`AGENTS.md`](AGENTS.md) para referência rápida, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) para o CLI e [docs.app.strix.ai](https://docs.app.strix.ai) para a API.
 
 ---
 
-## ✨ Features
+## ✨ Funcionalidades
 
-### Agentic Pentesting Tools
+### Tools de pentesting agentic
 
-Strix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers:
+Os agents do Strix vêm com um conjunto abrangente de segurança ofensiva - as mesmas tools usadas por pentesters profissionais e hackers ethis:
 
-- **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido
-- **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows
-- **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation
-- **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits
-- **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting
-- **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing
-- **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification
+- **HTTP Interception Proxy** - Manipulação e análise completas de request/response com Caido
+- **Browser Exploitation** - Browser automatizado para testar XSS, CSRF, clickjacking e auth bypass
+- **Shell & Command Execution** - Terminal interativo para desenvolvimento e post-exploitation de exploits
+- **Custom Exploit Runtime** - Sandbox Python para escrever e validar exploits de prova de conceito
+- **Reconnaissance & OSINT** - Mapeamento automatizado da superfície de ataque, enumeração de subdomínios e fingerprinting
+- **Static & Dynamic Code Analysis** - SAST + DAST para testes abrangentes de segurança
+- **Vulnerability Knowledge Base** - Findings estruturados com scoring CVSS e classificação OWASP
 
-### Comprehensive Vulnerability Scanner
+### Scanner abrangente de vulnerabilidades
 
-Strix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond:
+O Strix identifica, valida e explora uma ampla gama de vulnerabilidades no OWASP Top 10 e além:
 
 - **Broken Access Control** - IDOR, privilege escalation, auth bypass
 - **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI
-- **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE
+- **Server-Side Vulnerabilities** - SSRF, XXE, deserialização insegura, RCE
 - **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF
-- **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass
-- **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors
-- **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues
+- **Business Logic Flaws** - Race conditions, manipulação de pagamentos, workflow bypass
+- **Authentication & Session** - JWT attacks, session fixation, credential stuffing
+- **Infrastructure & Cloud** - Misconfigurações, serviços expostos, problemas de cloud
 - **API Security** - Broken authentication, mass assignment, rate limiting bypass
 
-### Graph of Agents (Multi-Agent Pentesting)
+### Grafo de agents (pentesting multi-agente)
 
-Advanced multi-agent orchestration for comprehensive automated penetration testing:
+Orquestração multi-agente avançada para pentesting automatizado abrangente:
 
-- **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation
-- **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage
-- **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team
+- **Distributed Pentesting** - Agents de IA especializados para recon, exploitation e post-exploitation
+- **Scalable Security Testing** - Executar em paralelo em múltiplos targets para cobertura rápida e abrangente
+- **Dynamic Coordination** - Agents compartilham descobertas, encadeiam vulnerabilidades e colaboram como red team
 
 ---
 
 ## 🖥️ Local Web Viewer
 
-Every scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command:
+Cada scan grava resultados em disco enquanto executa. Abra-os em um dashboard local com um comando:
 
 ```bash
 # Open the most recent run
@@ -203,15 +203,15 @@ strix view my-run-name
 strix view --host 0.0.0.0 --port 8080 --no-open
 ```
 
-The dashboard shows the findings, a live map of the agent team, and past runs. Nothing leaves your machine, and the UI ships prebuilt. `strix view` binds to `127.0.0.1` and prints a tokened link that grants access to the run, so share it carefully.
+O dashboard mostra findings, mapa ao vivo do time de agents e execuções anteriores. Nada sai da sua máquina e a UI já vem compilada. `strix view` escuta em `127.0.0.1` e imprime um link com token que concede acesso à execução, então compartilhe com cuidado.
 
-See the [viewer documentation](https://docs.strix.ai/usage/viewer) for the options and for reaching the viewer from another machine.
+Veja a [documentação do viewer](https://docs.strix.ai/usage/viewer) para as opções e acesso de outra máquina.
 
 ---
 
-## Usage Examples
+## Exemplos de uso
 
-### Basic Usage
+### Uso básico
 
 ```bash
 # Scan a local codebase
@@ -226,9 +226,9 @@ strix --target https://your-app.com
 
 ### API Testing (OpenAPI / Swagger / Postman)
 
-Point Strix at an API contract and it tests every declared endpoint instead of
-having to discover them by crawling. Pair the spec with the live base URL so the
-agent knows where to send traffic:
+Aponte o Strix a um contrato de API e ele testa todos os endpoints declarados, sem
+precisar discover by crawling. Combine a spec com a base URL ao vivo para o
+agent saber onde enviar tráfego:
 
 ```bash
 # OpenAPI / Swagger file, Postman export, or a live collection by id
@@ -237,7 +237,7 @@ strix --target postman://<collection-uuid> --target https://api.your-app.com
 ```
 
 
-### Advanced Testing Scenarios
+### Cenários avançados de teste
 
 ```bash
 # Grey-box authenticated testing
@@ -250,11 +250,11 @@ strix -t https://github.com/org/app -t https://your-app.com
 strix --target-list ./targets.txt
 ```
 
-See the [CLI reference](https://docs.strix.ai/usage/cli) for every option, including scan modes, diff scope, instruction files, and budgets.
+Veja a [referência CLI](https://docs.strix.ai/usage/cli) para todas as opções, incluindo scan modes, diff scope, instruction files e budgets.
 
-### Headless Mode
+### Modo headless
 
-Run Strix programmatically without interactive UI using the `-n/--non-interactive` flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found.
+Execute o Strix programaticamente sem UI interativa com `-n/--non-interactive` - ideal para servidores e jobs automatizados. O CLI imprime findings em tempo real e o report final antes de sair. Sai com código não-zero quando há vulnerabilidades.
 
 ```bash
 strix -n --target https://your-app.com
@@ -262,7 +262,7 @@ strix -n --target https://your-app.com
 
 ### CI/CD (GitHub Actions)
 
-Strix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow:
+O Strix pode ser adicionado ao pipeline para ejecutar um teste de segurança em pull requests com um workflow leve de GitHub Actions:
 
 ```yaml
 name: strix-penetration-test
@@ -290,9 +290,9 @@ jobs:
 ```
 
 > [!TIP]
-> In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the
-> checkout above fetches full history. See the
-> [CI/CD documentation](https://docs.strix.ai/integrations/github-actions) for the details.
+> Em runs de PR no CI, o Strix limita automaticamente quick reviews aos arquivos alterados; por isso o
+> checkout acima busca todo o histórico. Veja a
+> [documentação CI/CD](https://docs.strix.ai/integrations/github-actions) para detalhes.
 
 ### Configuration
 
@@ -306,12 +306,12 @@ export LLM_API_BASE="your-api-base-url"  # if using a local model, e.g. Ollama, 
 ```
 
 > [!NOTE]
-> Strix automatically saves your configuration to `~/.strix/cli-config.json`, so you don't have to re-enter it on every run.
-> See the [configuration reference](https://docs.strix.ai/advanced/configuration) for every environment variable.
+> O Strix salva automaticamente sua configuração em `~/.strix/cli-config.json`, então você não precisa reentrá-la a cada execução.
+> Veja a [referência de configuração](https://docs.strix.ai/advanced/configuration) para cada variável de ambiente.
 
-#### Sign in with a ChatGPT subscription
+#### Entre com assinatura ChatGPT
 
-Instead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription:
+Em vez de uma chave de APImetered, você pode executar o Strix na sua assinatura ChatGPT Plus/Pro:
 
 ```bash
 strix auth login chatgpt             # sign in with your ChatGPT account
@@ -319,9 +319,9 @@ export STRIX_LLM="chatgpt/gpt-5.4"   # chatgpt/<model> runs on the subscription
 strix auth status                    # show the active sign-in, or logout to forget it
 ```
 
-#### Use the managed platform: `strix cloud`
+#### Use a plataforma gerenciada: `strix cloud`
 
-Run scans on [app.strix.ai](https://app.strix.ai) from the terminal, without Docker or an LLM key:
+Execute scans em [app.strix.ai](https://app.strix.ai) pelo terminal, sem Docker ou chave de LLM:
 
 ```bash
 strix cloud login                                  # browser sign-in, one credential per install
@@ -330,13 +330,13 @@ strix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait
 strix cloud vulns list --severity critical
 ```
 
-Every [REST API](https://docs.app.strix.ai) operation has a matching `strix cloud <resource> <verb>` command. Run `strix cloud` to list the resources, and add `help` to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass `--json`. Binary downloads are the exception: redirect the raw bytes, or combine `--output FILE --json` for download metadata.
+Toda operação da [REST API](https://docs.app.strix.ai) tem um comando correspondente `strix cloud <resource> <verb>`. Execute `strix cloud` para listar resources e adicione `help` a um resource para listar verbos. A saída é JSON quando stdout não é terminal ou com `--json`. Downloads binários são exceção: redirecione os bytes brutos ou combine `--output FILE --json` para metadados.
 
-See the [cloud CLI documentation](https://docs.strix.ai/cloud/cli) for scopes, workspaces, billing, and source-upload options.
+Veja a [documentação cloud CLI](https://docs.strix.ai/cloud/cli) para scopes, workspaces, billing e opções de upload.
 
-#### Connect your own MCP servers
+#### Conecte seus próprios servidores MCP
 
-Strix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create `~/.strix/mcp-servers.json` with a JSON list of local `stdio` servers or remote `http` servers:
+O Strix pode conectar aos servidores Model Context Protocol (MCP) que você lista e expor suas tools ao agent durante uma execução. Crie `~/.strix/mcp-servers.json` com uma lista JSON de servidores locais `stdio` ou remotos `http`:
 
 ```json
 [
@@ -350,9 +350,9 @@ Strix can connect to Model Context Protocol (MCP) servers you list and expose th
 ]
 ```
 
-Each server's tools are namespaced by `name`, for example `github_list_issues`. See the [MCP documentation](https://docs.strix.ai/integrations/mcp) for the full schema, tool filtering, and `stdio` servers.
+As tools de cada servidor são namespaced por `name`, por exemplo `github_list_issues`. Veja a [documentação MCP](https://docs.strix.ai/integrations/mcp) para schema completo, filtro de tools e servidores `stdio`.
 
-**Recommended models for best results:**
+**Modelos recomendados para melhores resultados:**
 
 - [Z.ai GLM-5.3 on Vercel AI Gateway](https://vercel.com/ai-gateway/models/glm-5.3) - `vercel_ai_gateway/zai/glm-5.3` (recommended)
 - [Z.ai GLM-5.3 on OpenRouter](https://openrouter.ai/z-ai/glm-5.3) - `openrouter/z-ai/glm-5.3` (recommended)
@@ -363,31 +363,31 @@ Each server's tools are namespaced by `name`, for example `github_list_issues`. 
 - [DeepSeek V4 Pro](https://platform.deepseek.com) - `deepseek/deepseek-v4-pro`
 - [Moonshot Kimi K3.1 Pro](https://platform.kimi.ai) - `moonshot/kimi-k3.1-pro`
 
-See the [LLM Providers documentation](https://docs.strix.ai/llm-providers/overview) for all supported providers including Vertex AI, Bedrock, Azure, and local models.
+Veja a [documentação de LLM Providers](https://docs.strix.ai/llm-providers/overview) para todos os provedores, incluindo Vertex AI, Bedrock, Azure e modelos locais.
 
-## Documentation
+## Documentação
 
-Full documentation is available at **[docs.strix.ai](https://docs.strix.ai)** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration.
+Documentação completa em **[docs.strix.ai](https://docs.strix.ai)** - incluindo guias detalhados de uso, integrações CI/CD, skills e configuração avançada.
 
-## Contributing
+## Contribuindo
 
-We welcome contributions of code, docs, and new skills - check out our [Contributing Guide](https://docs.strix.ai/contributing) to get started or open a [pull request](https://github.com/usestrix/strix/pulls)/[issue](https://github.com/usestrix/strix/issues).
+Bem-vindos contributions de código, docs e novas skills - consulte nosso [Contributing Guide](https://docs.strix.ai/contributing) para começar ou abra um [pull request](https://github.com/usestrix/strix/pulls)/[issue](https://github.com/usestrix/strix/issues).
 
-## Join Our Community
+## Entre na nossa comunidade
 
-Have questions? Found a bug? Want to contribute? **[Join our Discord!](https://discord.gg/strix-ai)**
+Dúvidas? Encontrou bug? Quer contribuir? **[Entre no nosso Discord!](https://discord.gg/strix-ai)**
 
-## Support the Project
+## Apoie o projeto
 
-**Love Strix?** Give us a ⭐ on GitHub!
+**Gosta do Strix?** Dê uma ⭐ no GitHub!
 
-## Acknowledgements
+## Agradecimentos
 
-Strix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm), [Caido](https://github.com/caido/caido), [Nuclei](https://github.com/projectdiscovery/nuclei), [Playwright](https://github.com/microsoft/playwright), and [Bubble Tea](https://github.com/charmbracelet/bubbletea). Huge thanks to their maintainers!
+O Strix se apoia no trabalho incrível de projetos open-source como [LiteLLM](https://github.com/BerriAI/litellm), [Caido](https://github.com/caido/caido), [Nuclei](https://github.com/projectdiscovery/nuclei), [Playwright](https://github.com/microsoft/playwright) e [Bubble Tea](https://github.com/charmbracelet/bubbletea). Muito obrigado aos maintainers!
 
 
 > [!WARNING]
-> **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions.
-> You alone are responsible for obtaining authorization and complying with the law. Strix is provided "as is" with no warranty or liability for misuse.
+> **Somente uso autorizado.** O Strix testa ativamente os targets indicados; execute-o somente em sistemas que você possui ou tem **permissão explícita por escrito** para testar, dentro do escopo acordado. Testes não autorizados são ilegais na maioria das jurisdições.
+> Você é responsável por obter autorização e cumprir a lei. O Strix é fornecido "as is", sem garantia ou responsabilidade por mau uso.
 
 </div>

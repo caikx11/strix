@@ -1,32 +1,32 @@
 ---
-title: "Contributing"
-description: "Contribute to Strix development"
+title: "Contribuindo"
+description: "Contribua para o desenvolvimento do Strix"
 ---
 
 ## Development Setup
 
-### Prerequisites
+### Pré-requisitos
 
 - Python 3.12+
-- Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts)
-- Docker (running)
+- Último patch Go 1.24.x (somente para desenvolvimento Bubble Tea TUI e artefatos de release)
+- Docker (em execução)
 - [uv](https://docs.astral.sh/uv/)
 - Git
 
 ### Local Development
 
 <Steps>
-  <Step title="Clone the repository">
+  <Step title="Clone o repositório">
     ```bash
     git clone https://github.com/usestrix/strix.git
     cd strix
     ```
   </Step>
-  <Step title="Install dependencies">
+  <Step title="Instale as dependências">
     ```bash
     make setup-dev
 
-    # or manually:
+    # ou manualmente:
     uv sync
     uv run pre-commit install
     ```
@@ -37,77 +37,77 @@ description: "Contribute to Strix development"
     export LLM_API_KEY="your-api-key"
     ```
   </Step>
-  <Step title="Run Strix">
+  <Step title="Execute o Strix">
     ```bash
     uv run strix --target https://example.com
     ```
   </Step>
 </Steps>
 
-## Contributing Skills
+## Skills de contribuição
 
-Skills are specialized knowledge packages that enhance agent capabilities. They live in `strix/skills/`
+Skills são pacotes especializados de conhecimento que melhoram capacidades de agents. Ficam em `strix/skills/`
 
-### Creating a Skill
+### Criando uma Skill
 
-1. Choose the right category
-2. Create a `.md` file with YAML frontmatter (`name` and `description` fields)
-3. Include practical examples—working payloads, commands, test cases
-4. Provide validation methods to confirm findings
-5. Submit via PR
+1. Escolha a categoria adequada
+2. Crie um arquivo `.md` com YAML frontmatter (`name` e `description`)
+3. Inclua exemplos práticos—payloads, comandos e test cases funcionais
+4. Forneça métodos de validação para confirmar findings
+5. Envie via PR
 
-## Contributing Code
+## Contribuindo Código
 
 ### Pull Request Process
 
-1. **Create an issue first** — Describe the problem or feature
-2. **Fork and branch** — Work from `main`
-3. **Make changes** — Follow existing code style
-4. **Write tests** — Ensure coverage for new features
-5. **Run checks** — `make check-all` should pass
-6. **Submit PR** — Link to issue and provide context
+1. **Crie uma issue primeiro** — Descreva o problema ou funcionalidity
+2. **Fork e branch** — Trabalhe a partir de `main`
+3. **Faça mudanças** — Siga o estilo existente do código
+4. **Escreva testes** — Garanta cobertura para novas funcionalidades
+5. **Execute checks** — `make check-all` deve passar
+6. **Envie PR** — Vincule à issue e forneça contexto
 
 ### Code Style
 
-- PEP 8 with 100-character line limit
-- Type hints for all functions
-- Docstrings for public methods
-- Small, focused functions
-- Meaningful variable names
+- PEP 8 com limite de 100 caracteres por linha
+- Type hints em todas as funções
+- Docstrings para métodos públicos
+--functions pequenas e focadas
+- Nomes significativos de variáveis
 
 ## Package Builds
 
-Editable installs do not require Go; they run the TUI from source (`go run`).
+Instalações editáveis não requerem Go; executam o TUI do fonte (`go run`).
 
-Wheels are intentionally strict: they always bundle the matching Go sidecar and
-are platform-specific.
+Wheels são intencionalmente rigorosos: sempre incluem o Go sidecar correspondente e
+são específicos da plataforma.
 
 ```bash
 make wheel
 ```
 
-The build hook (`scripts/tui_sidecar_hook.py`) requires Go 1.24.x or newer, embeds
-the sidecar as `strix/bin/strix-tui`, and assigns the current platform tag.
-Frozen releases built by `scripts/build.sh` and `strix.spec` also require the
-sidecar.
+O build hook (`scripts/tui_sidecar_hook.py`) requer Go 1.24.x ou newer, embute
+o sidecar como `strix/bin/strix-tui` e atribui a tag da plataforma atual.
+Releases frozen construídos por `scripts/build.sh` e `strix.spec` também requerem
+o sidecar.
 
 ## Reporting Issues
 
-Include:
+Inclua:
 
-- Python version and OS
-- Strix version (`strix --version`)
-- LLM being used
-- Full error traceback
-- Steps to reproduce
+- Versão Python e SO
+- Versão Strix (`strix --version`)
+- LLM em uso
+- Traceback completo do erro
+- Passos para reproduzir
 
 ## Community
 
 <CardGroup cols={2}>
   <Card title="Discord" icon="discord" href="https://discord.gg/strix-ai">
-    Join the community for help and discussion.
+    Entre na comunidade para ajuda e discussão.
   </Card>
   <Card title="GitHub Issues" icon="github" href="https://github.com/usestrix/strix/issues">
-    Report bugs and request features.
+    Reporte bugs e solicite funcionalidades.
   </Card>
 </CardGroup>

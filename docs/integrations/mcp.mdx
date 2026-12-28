@@ -1,28 +1,28 @@
 ---
 title: "MCP Servers"
-description: "Connect your own MCP servers and expose their tools to the agent"
+description: "Conecte seus próprios servidores MCP e exponha tools ao agent"
 ---
 
-Strix can connect to [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers you list and expose their tools to the agent during a run. Use this to let the agent read how your system is actually built instead of inferring it from the outside.
+O Strix pode conectar aos servidores [Model Context Protocol (MCP)](https://modelcontextprotocol.io) que você lista e exponha tools ao agent durante uma execução. Use isso para deixar o agent ler como seu sistema é realmente construído em vez de inferir pelo exterior.
 
-A few things it pays off for:
+Algumas coisas pelas quais vale a pena:
 
-- **A database server.** The agent can read the schema and access policies and see tables left readable without them, rather than guessing from responses.
-- **A hosting or infrastructure server.** Deployments, domains and environment variable names tell it what is really running, so it tests what exists instead of what it discovered by crawling.
-- **An issue tracker.** Known and accepted risks stop the agent re-reporting findings you already triaged.
-- **A logging server.** Reading logs lets it confirm an exploit attempt actually landed instead of inferring it from a status code.
+- **Um database server.** O agent pode ler schema e access policies e ver tabelas que ficam legíveis sem eles, em vez de adivinhar pelas responses.
+- **Um hosting or infrastructure server.** Deployments, domains e nomes de environment variables dizem o que realmente está em execução, então testa o que existe em vez do que discover by crawling.
+- **Um issue tracker.** Riscos conhecidos e aceitos impedem o agent re-reportar findings que você já triou.
+- **Um logging server.** Ler logs deixa confirmar que uma tentativa de exploit realmente atingiu em vez de inferir por status code.
 
 ## Setup
 
-Create the file `~/.strix/mcp-servers.json`. It holds a JSON list of the servers you want the agent to reach. Each entry is either a local `stdio` server that Strix launches as a subprocess, or a remote `http` server.
+Crie o arquivo `~/.strix/mcp-servers.json`. Ele contém uma lista JSON dos servidores que você quer que o agent alcançe. Cada entrada é um servidor local `stdio` que o Strix launches como subprocess, ou um servidor remoto `http`.
 
-Create the directory if it does not exist, then write the file:
+Crie o diretório se não existir, então escreva o arquivo:
 
 ```bash
 mkdir -p ~/.strix
 ```
 
-Paste the servers you want into `~/.strix/mcp-servers.json`. The example below shows one of each transport: a local filesystem server over `stdio` and a remote GitHub server over `http` with a bearer token:
+Cole os servidores desejados em `~/.strix/mcp-servers.json`. O exemplo abaixo mostra um de cada transport: um servidor local filesystem sobre `stdio` e um servidor remoto GitHub sobre `http` com bearer token:
 
 ```json
 [
@@ -42,90 +42,89 @@ Paste the servers you want into `~/.strix/mcp-servers.json`. The example below s
 ]
 ```
 
-Strix reads this file at the start of each run. There is no default file, so no MCP tools are loaded until you create it. Edit `command`, `args`, `url`, and `token` to match your own servers.
+O Strix lê este arquivo no início de cada execução. Não há arquivo padrão, então nenhuma MCP tool é carregada até você criá-lo. Edite `command`, `args`, `url` e `token` para combinar com seus servidores.
 
 ## Fields
 
 <ParamField path="name" type="string" required>
-  A short label for the connection. Each server's tools are namespaced by
-  `name` (for example `local_fs_read_file`), so two servers can offer the same
-  tool name without colliding.
+  Um label curto para a conexão. As tools de cada servidor são namespaced por
+  `name` (por exemplo `local_fs_read_file`), então dois servidores podem oferecer o mesmo
+  nome de tool sem colidir.
 </ParamField>
 
 <ParamField path="transport" type="string">
-  `stdio` for a local subprocess server, or `http` for a remote server.
+  `stdio` para servidor subprocess local, ou `http` para servidor remoto.
 </ParamField>
 
 <ParamField path="command" type="string">
-  For `stdio` servers: the executable Strix launches (for example `npx`).
+  Para servidores `stdio`: o executável que o Strix launches (por exemplo `npx`).
 </ParamField>
 
 <ParamField path="args" type="array">
-  For `stdio` servers: the arguments passed to `command`.
+  Para servidores `stdio`: os argumentos passados a `command`.
 </ParamField>
 
 <ParamField path="url" type="string">
-  For `http` servers: the server endpoint URL.
+  Para servidores `http`: a URL do endpoint do servidor.
 </ParamField>
 
 <ParamField path="auth" type="object">
-  For `http` servers that need a bearer token:
+  Para servidores `http` que precisam de bearer token:
   `{ "kind": "bearer", "token": "your-token" }`.
 </ParamField>
 
 <ParamField path="allowed_tools" type="array">
-  Restrict which tools the agent can call. Omit it to expose every tool the
-  server offers, or set it to a list of tool names to allow only those. Strix
-  does not decide for you which of a server's tools only read and which change
-  things, so run the server in its own read-only mode if it has one.
+  Restrinja quais tools o agent pode chamar. Omita para exponha todas as tools que o
+  servidor oferece, ou defina uma lista de nomes para permitir somente essas. O Strix
+  não decide por você quais tools de um servidor só leem e quais mudam
+  coisas, então execute o servidor no próprio modo read-only se tiver.
 </ParamField>
 
 <ParamField path="notes" type="string">
-  Free-text notes for the agent about what this connection is and how you want
-  it used, for example "Staging analytics database, read-only, prefer aggregate
-  queries." When set, the notes are given to the agent at the start of the run
-  as a description of the connection.
+  Notas free-text para o agent sobre o que é esta conexão e como você quer
+  usá-la, por exemplo "Staging analytics database, read-only, prefer aggregate
+  queries." Quando definido, as notes são dadas ao agent no início da execução
+  como descrição da conexão.
 </ParamField>
 
 ## Choosing connections per run
 
-By default every connection in the file is used on each run. To narrow it for a
-single run without editing the file, use either flag (both repeatable):
+Por padrão, toda conexão do arquivo é usada em cada execução. Para restringir para uma
+execução sem editar o arquivo, use qualquer flag (ambas repetíveis):
 
 ```bash
 strix --mcp-server github -t ...        # use only the named connection(s)
 strix --mcp-exclude staging-db -t ...   # use everything except the named one(s)
 ```
 
-`--mcp-server` keeps only the connections you name; `--mcp-exclude` drops the
-ones you name. Connection names must be unique in the file; if two entries share
-a name, the first is kept and the rest are ignored.
+`--mcp-server` mantém somente as conexões que você nomeia; `--mcp-exclude` remove as
+nomeadas. Nomes de conexão devem ser únicos no arquivo; se duas entradas compartilharem
+um nome, a primeira é mantida e o restante ignorado.
 
 ## Pointing at a different file
 
-To read the config from another path instead of `~/.strix/mcp-servers.json`, either pass `--mcp-config <path>` on the command line:
+Para ler a config de outro path em vez de `~/.strix/mcp-servers.json`, passe `--mcp-config <path>` na linha de comando:
 
 ```bash
 strix --mcp-config ./mcp-servers.json -t ...
 ```
 
-or set the `STRIX_MCP_CONFIG` environment variable to that path. The flag takes precedence when both are given.
+ou defina a environment variable `STRIX_MCP_CONFIG` com esse path. O flag tem precedência quando ambos são dados.
 
 ## Startup confirmation
 
-When servers are configured, Strix prints a one-line summary at scan startup, for example `MCP: connected 1 server (14 tools): local_fs`, so you can confirm your servers connected.
+Quando servidores estão configurados, o Strix imprime um resumo de uma linha no startup do scan, por exemplo `MCP: connected 1 server (14 tools): local_fs`, para confirmar que seus servidores conectaram.
 
 ## Seeing the calls
 
-Each call the agent makes to one of your servers is shown with its own icon and
-labelled with the connection it went out to, in the terminal and in the run
-viewer (`strix view`), so a call that left Strix for a server you connected is
-easy to pick out of a transcript. The terminal shows the call and its arguments;
-results can be large and arbitrary, so read them in the viewer, which shows a
-preview you can expand.
+Cada chamada que o agent faz a um dos seus servidores é mostrada com seu próprio ícone e
+rotulada com a conexão para qual saiu, no terminal e no run
+viewer (`strix view`), então uma chamada que saiu do Strix para um servidor conectado é
+fácil de destacar de um transcript. O terminal mostra a chamada e seus argumentos;
+results podem ser grandes e arbitrários, então leia-os no viewer, que mostra um preview expansível.
 
 ## Behavior
 
-- The config file is optional. Without it, a run simply gets no MCP tools.
-- A server that fails to connect is skipped and logged, and the run continues without it.
-- A single malformed entry is skipped without blocking the valid ones.
+- O config file é opcional. Sem ele, uma execução simplesmente não tem MCP tools.
+- Um servidor que falha ao conectar é pulado e logged, e a execução continua sem ele.
+- Uma única entrada malformada é pulada sem bloquear as válidas.

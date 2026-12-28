@@ -1,6 +1,6 @@
-# Strix Documentation
+# Documentação do Strix
 
-Documentation source files for Strix, powered by [Mintlify](https://mintlify.com).
+Arquivos fonte de documentação para Strix, powered by [Mintlify](https://mintlify.com).
 
 ## Local Preview
 

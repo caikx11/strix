@@ -1,9 +1,9 @@
 ---
 title: "Custom Instructions"
-description: "Guide Strix with custom testing instructions"
+description: "Guie o Strix com instruções personalizadas de testes"
 ---
 
-Use instructions to provide context, credentials, or focus areas for your scan.
+Use instruções para fornecer contexto, credenciais ou áreas de foco para seu scan.
 
 ## Inline Instructions
 
@@ -13,7 +13,7 @@ strix --target https://app.com --instruction "Focus on authentication vulnerabil
 
 ## File-Based Instructions
 
-For complex instructions, use a file:
+Para instruções complexas, use um arquivo:
 
 ```bash
 strix --target https://app.com --instruction-file ./pentest-instructions.md
@@ -69,19 +69,19 @@ strix --target https://api.example.com \
 ```
 
 <Tip>
-Be specific. Good instructions help Strix prioritize the most valuable attack paths.
+Seja específico. Bonas instruções ajudam o Strix a priorizar os caminhos de ataque mais valiosos.
 </Tip>
 
 ## Reusable methodology
 
-Keep a methodology that you reuse across engagements in a version-controlled instruction file. Good content for the file:
+Mantenha uma metodologia que reutiliza entre engagements em um instruction file versionado. Conteúdo bom para o arquivo:
 
-- Coordination rules, for example which identities to test as HIGH and LOW privilege
-- Shared artifacts and the format of the evidence you expect
-- Completion criteria
-- The built-in skills to delegate to, by name, for example `idor`, `broken_function_level_authorization`, `mass_assignment`, and `business_logic`
+- Regras de coordenação, por exemplo quais identidades testar como HIGH e LOW privilege
+- Artifacts compartilhados e o formato da evidência esperada
+- Critérios de conclusão
+- As skills built-in para delegar, pelo nome, por exemplo `idor`, `broken_function_level_authorization`, `mass_assignment` e `business_logic`
 
-Every agent in the scan sees the instructions. Agents do not see the full text of a skill unless the skill matches their subtask, so a methodology written as a skill is often not loaded. Use `--skills` to load a skill into the root agent at start, and keep custom skills for specialist knowledge the built-in set does not have. See [Skills](/advanced/skills#skills-or-instructions).
+Todo agent do scan vê as instruções. Agents não veem o texto completo de uma skill Unless a skill combina com sua subtask, então uma metodologia escrita como skill muitas vezes não é carregada. Use `--skills` para carregar uma skill no root agent no início e mantenha custom skills para conhecimento especializado que o conjunto built-in não tem. Veja [Skills](/advanced/skills#skills-or-instructions).
 
 ```bash
 strix --target https://api.example.com \
@@ -91,16 +91,16 @@ strix --target https://api.example.com \
 
 ## Workspace files
 
-Instructions become part of the prompt. To give Strix a file to work with, such
-as a wordlist, an API specification, or notes, use `--workspace-file`. Strix
-places the file into the sandbox workspace before the scan starts.
+Instruções se tornam parte do prompt. Para dar ao Strix um arquivo para trabalhar, como
+um wordlist, uma API specification ou notes, use `--workspace-file`. O Strix
+coloca o arquivo no sandbox workspace antes do scan começar.
 
 ```bash
 strix --target https://app.com --workspace-file ./wordlist.txt
 ```
 
-The file lands at `/workspace/<file name>`. To choose the destination, write
-`PATH:DEST`. `DEST` is a path inside `/workspace`.
+O arquivo aterrissa em `/workspace/<file name>`. Para escolher o destino, escreva
+`PATH:DEST`. `DEST` é um path dentro de `/workspace`.
 
 ```bash
 strix --target https://app.com \
@@ -108,24 +108,24 @@ strix --target https://app.com \
   --workspace-file ./notes.md
 ```
 
-Repeat the option for every file you want to place. Strix lists the files in the
-agent task, so the agent knows where to read them.
+Repita a opção para cada arquivo que quiser colocar. O Strix lista os arquivos na
+agent task, então o agent sabe onde lê-los.
 
-Rules that apply to every workspace file:
+Regras que se aplicam a todo workspace file:
 
-- Strix copies the file into the sandbox. The agent can edit the copy, but the
-  file on your machine does not change.
-- The destination must stay inside `/workspace`.
-- The destination must not fall inside a target directory, because target files
-  come from the target itself. Strix skips such a file and logs a warning.
-- Two files cannot claim the same destination.
+- O Strix copia o arquivo para o sandbox. O agent pode editar a cópia, mas o
+  arquivo na sua máquina não muda.
+- O destino deve stayed dentro de `/workspace`.
+- O destino não deve cair dentro de um target directory, porque target files
+  vêm do target. O Strix pula tal arquivo e loga um warning.
+- Dois arquivos não podem reclamar o mesmo destino.
 
 <Note>
-A workspace file is data for the agent to use. It is not a scan target, and its
-contents do not change the instructions.
+Um workspace file é data para o agent usar. Não é um scan target, e seu
+conteúdo não muda as instruções.
 </Note>
 
 <Warning>
-Do not place secrets in a workspace file. The sandbox runs untrusted target
-code, so treat anything you place there as readable by the target.
+Não coloque secrets em um workspace file. O sandbox executa target
+code não confiável, então trate qualquer coisa que coloque lá como legível pelo target.
 </Warning>

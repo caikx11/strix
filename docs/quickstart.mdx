@@ -1,12 +1,12 @@
 ---
-title: "Quick Start"
-description: "Install Strix and run your first security scan"
+title: "Início rápido"
+description: "Instale o Strix e execute seu primeiro scan de segurança"
 ---
 
-## Prerequisites
+## Pré-requisitos
 
-- Docker (running)
-- An LLM API key from any [supported provider](/llm-providers/overview) (OpenAI, Anthropic, Google, etc.)
+- Docker (em execução)
+- Uma chave de API de LLM de qualquer [provedor compatível](/llm-providers/overview) (OpenAI, Anthropic, Google etc.)
 
 ## Installation
 
@@ -25,7 +25,7 @@ description: "Install Strix and run your first security scan"
 
 ## Configuration
 
-Set your LLM provider. We recommend GLM-5.3 through [Vercel AI Gateway](/llm-providers/vercel-ai-gateway) or [OpenRouter](/llm-providers/openrouter):
+Defina seu provedor de LLM. Recomendamos GLM-5.3 via [Vercel AI Gateway](/llm-providers/vercel-ai-gateway) ou [OpenRouter](/llm-providers/openrouter):
 
 <CodeGroup>
 ```bash Vercel AI Gateway
@@ -40,47 +40,47 @@ export LLM_API_KEY="your-api-key"
 </CodeGroup>
 
 <Tip>
-For best results, use `zai/glm-5.3`, `deepseek/deepseek-v4.1-flash-1017`, `anthropic/claude-opus-5-5` (needs [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) access), or `openai/gpt-6.1-sol` (needs [Daybreak](https://openai.com/daybreak/) access).
+Para melhores resultados, use `zai/glm-5.3`, `deepseek/deepseek-v4.1-flash-1017`, `anthropic/claude-opus-5-5` (precisa de [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) access), ou `openai/gpt-6.1-sol` (precisa de [Daybreak](https://openai.com/daybreak/) access).
 </Tip>
 
-## Run Your First Scan
+## Execute seu primeiro scan
 
 ```bash
 strix --target ./your-app
 ```
 
 <Note>
-First run pulls the Docker sandbox image automatically. Results are saved to `strix_runs/<run-name>`.
+O primeiro uso baixa automaticamente a imagem Docker do sandbox. Os resultados são salvos em `strix_runs/<run-name>`.
 </Note>
 
-## Target Types
+## Tipos de targets
 
-Strix accepts multiple target types:
+O Strix aceita vários tipos de targets:
 
 ```bash
-# Local codebase
+# Código local
 strix --target ./app-directory
 
-# GitHub repository
+# Repositório GitHub
 strix --target https://github.com/org/repo
 
-# Live web application
+# Aplicativo web em execução
 strix --target https://your-app.com
 
-# Multiple targets (white-box testing)
+# Múltiplos targets (white-box testing)
 strix -t https://github.com/org/repo -t https://your-app.com
 
-# Targets from a file, one target per non-empty, non-comment line
+# Targets de um arquivo, um por linha não vazia e não comentada
 strix --target-list ./targets.txt
 ```
 
-## Next Steps
+## Próximos passos
 
 <CardGroup cols={2}>
-  <Card title="CLI Options" icon="terminal" href="/usage/cli">
-    Explore all command-line options.
+  <Card title="Opções CLI" icon="terminal" href="/usage/cli">
+    Explore todas as opções de linha de comando.
   </Card>
   <Card title="Scan Modes" icon="gauge" href="/usage/scan-modes">
-    Choose the right scan depth.
+    Escolha a profundidade adequada do scan.
   </Card>
 </CardGroup>

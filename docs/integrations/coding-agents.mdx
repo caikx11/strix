@@ -1,13 +1,13 @@
 ---
 title: "Coding Agents"
-description: "Use Strix from Claude Code, Cursor, Codex, and other AI agents"
+description: "Use o Strix do Claude Code, Cursor, Codex e outros AI agents"
 ---
 
-Strix is built to be driven by AI coding agents. Install the official agent skills and your agent knows how to run pentests, remediate findings, and wire Strix into CI.
+O Strix foi feito para ser dirigido por AI coding agents. Instale as official agent skills e seu agent sabe executar pentests, corrigir findings e conectar o Strix ao CI.
 
 ## Install the Skills
 
-Works with any agent that supports the open [SKILL.md standard](https://agentskills.io) — Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and dozens more:
+Funciona com qualquer agent que suporte o open [SKILL.md standard](https://agentskills.io) — Claude Code, Cursor, Codex, Gemini CLI, OpenCode e dezenas mais:
 
 ```bash
 npx skills add usestrix/strix
@@ -15,17 +15,17 @@ npx skills add usestrix/strix
 
 | Skill | What your agent learns |
 |-------|------------------------|
-| `penetration-testing-with-strix` | Run headless scans against code, URLs, domains, or IPs — self-hosted CLI or managed cloud — with budget caps, and read the results |
-| `managed-pentesting-with-strix` | Drive the managed [app.strix.ai](https://app.strix.ai) platform over REST — no local Docker or LLM key needed |
-| `fix-security-vulnerabilities-with-strix` | Triage findings, fix root causes, and re-run Strix to verify each fix |
-| `ci-security-scanning-with-strix` | Add PR security scanning to GitHub Actions or any CI (self-hosted CLI or managed app) |
-| `application-security-testing` | Assess a whole product: choose the right test for each asset, then rank the findings into one remediation plan |
-| `web-app-penetration-testing` | Black-box pentest of a live web app or staging site — scope, credentials, and multi-account access-control testing |
-| `api-security-testing` | Test a REST/GraphQL API against the OWASP API Security Top 10 — schema-driven enumeration, BOLA/IDOR, authz |
-| `owasp-top-10-testing` | Systematic OWASP Top 10 assessment with honest per-category coverage |
-| `find-security-vulnerabilities-in-code` | White-box security review of a repo or working tree, with exploits to confirm findings |
+| `penetration-testing-with-strix` | Execute scans headless contra código, URLs, domains ou IPs — self-hosted CLI ou managed cloud — com budget caps, e leia os results |
+| `managed-pentesting-with-strix` | Dirija a plataforma gerenciada [app.strix.ai](https://app.strix.ai) via REST — sem Docker ou chave LLM local |
+| `fix-security-vulnerabilities-with-strix` | Triage findings, corrija causas raiz e reexecute o Strix para verificar cada correção |
+| `ci-security-scanning-with-strix` | Adicione PR security scanning ao GitHub Actions ou qualquer CI (self-hosted CLI ou managed app) |
+| `application-security-testing` | Avalie um produto inteiro: escolha o teste certo para cada asset e ranqueie findings em um remediation plan |
+| `web-app-penetration-testing` | Black-box pentest de app web ao vivo ou staging — scope, credenciais e multi-account access-control testing |
+| `api-security-testing` | Teste API REST/GraphQL contra OWASP API Security Top 10 — schema-driven enumeration, BOLA/IDOR, authz |
+| `owasp-top-10-testing` | Avaliação sistemática OWASP Top 10 com cobertura honesta por categoria |
+| `find-security-vulnerabilities-in-code` | White-box security review de repo ou working tree, com exploits para confirmar findings |
 
-Install a single skill with `npx skills add usestrix/strix --skill penetration-testing-with-strix`, or use one without installing:
+Instale uma skill com `npx skills add usestrix/strix --skill penetration-testing-with-strix`, ou use uma sem instalar:
 
 ```bash
 npx skills use usestrix/strix@penetration-testing-with-strix | claude
@@ -33,26 +33,26 @@ npx skills use usestrix/strix@penetration-testing-with-strix | claude
 
 ## Two ways to run — self-hosted or managed
 
-Both use the same engine and produce the same validated findings and SARIF, so agents can pick per situation or combine them:
+Ambas usam o mesmo motor e produzem os mesmos findings validados e SARIF, então agents podem escolher por situação ou combinar:
 
-- **Open-source CLI (self-hosted)** — runs locally in a Docker sandbox with your own LLM key. Free, fully local, air-gap capable. Best for local dev loops and full control.
-- **Managed cloud** — runs on Strix's infrastructure. Drive it with the `strix cloud` CLI (every REST operation has a `strix cloud <resource> <verb>` command) or the [app.strix.ai REST API](https://docs.app.strix.ai) directly. No Docker, no LLM key; adds team dashboards, scheduling, PR reviews, and downloadable PDF/DOCX reports (Enterprise plan). Best in sandboxed/CI environments and for teams. Sign in with `strix cloud login` (browser device sign-in, account created on first use) or create a token in the dashboard under **Settings → API Access**. The `managed-pentesting-with-strix` skill has the full flow.
+- **Open-source CLI (self-hosted)** — executa localmente em Docker sandbox com sua própria chave LLM. Gratuito, totalmente local, air-gap capable. Ideal para local dev loops e controle total.
+- **Managed cloud** — executa na infraestrutura do Strix. Dirija com `strix cloud` CLI (toda operação REST tem `strix cloud <resource> <verb>`) ou [app.strix.ai REST API](https://docs.app.strix.ai) diretamente. Sem Docker, sem chave LLM; adiciona team dashboards, scheduling, PR reviews e reports PDF/DOCX baixáveis (Enterprise plan). Ideal em ambientes sandboxed/CI e para equipes. Entre com `strix cloud login` (browser device sign-in, conta criada no primeiro uso) ou crie token no dashboard em **Settings → API Access**. A skill `managed-pentesting-with-strix` tem o flow completo.
 
 ## Agent-Friendly Interfaces
 
-Everything an agent needs is machine-readable:
+Tudo que um agent precisa é machine-readable:
 
-- **Headless CLI** — `strix -n` runs without the TUI and exits with `0` (clean), `1` (error), or `2` (vulnerabilities found).
-- **Cloud CLI** — `strix cloud` prints JSON when stdout is not a terminal (or with `--json`), never prompts without a TTY, and exits with `0` (success), `1` (error), `2` (usage), `4` (authentication required), or `5` (payment required). Credit top-ups pay the Stripe machine-payment challenge with an agent wallet (`strix cloud billing topup --credits N --yes`). Account setup also runs from the CLI: `strix cloud workspaces list|create|use`, `strix cloud org members invite`, `strix cloud billing subscribe`, `strix cloud billing portal`, and `strix cloud integrations install github`. The last three print a hosted link the user opens to finish the payment or approve the installation.
-- **REST API** — the managed platform exposes a documented [OpenAPI](https://docs.app.strix.ai/openapi.json) at `https://app.strix.ai/api/v1` (scans, vulnerabilities, assets, PR reviews, schedules, webhooks) with bearer tokens and scopes.
-- **Structured results** — every run writes `vulnerabilities.json`, `vulnerabilities.csv`, `findings.sarif` (SARIF 2.1.0), and per-finding Markdown under `strix_runs/<run-name>/`; the cloud exposes the same as JSON plus SARIF export.
-- **Budget controls** — `--max-budget` and `--max-turns` give agents hard cost/time caps.
-- **`AGENTS.md`** — the [repository's agent guide](https://github.com/usestrix/strix/blob/main/AGENTS.md) with a quick reference.
-- **`llms.txt`** — this documentation is indexed at [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) and fully exported at [docs.strix.ai/llms-full.txt](https://docs.strix.ai/llms-full.txt); every page is also available as Markdown by appending `.md` to its URL.
+- **Headless CLI** — `strix -n` executa sem TUI e sai com `0` (clean), `1` (error) ou `2` (vulnerabilities found).
+- **Cloud CLI** — `strix cloud` imprime JSON quando stdout não é terminal (ou com `--json`), nunca pede entrada sem TTY e sai com `0` (success), `1` (error), `2` (usage), `4` (authentication required) ou `5` (payment required). Credit top-ups pagam o Stripe machine-payment challenge com agent wallet (`strix cloud billing topup --credits N --yes`). Account setup também roda pelo CLI: `strix cloud workspaces list|create|use`, `strix cloud org members invite`, `strix cloud billing subscribe`, `strix cloud billing portal` e `strix cloud integrations install github`. Os três últimos imprimem link hosted que o usuário abre para finalizar pagamento ou aprovar instalação.
+- **REST API** — a plataforma gerenciada expõe [OpenAPI](https://docs.app.strix.ai/openapi.json) documentada em `https://app.strix.ai/api/v1` (scans, vulnerabilities, assets, PR reviews, schedules, webhooks) com bearer tokens e scopes.
+- **Structured results** — cada execução grava `vulnerabilities.json`, `vulnerabilities.csv`, `findings.sarif` (SARIF 2.1.0) e Markdown por finding em `strix_runs/<run-name>/`; a cloud expõe o mesmo como JSON mais export SARIF.
+- **Budget controls** — `--max-budget` e `--max-turns` dão caps rígidos de custo/tempo aos agents.
+- **`AGENTS.md`** — o [repository's agent guide](https://github.com/usestrix/strix/blob/main/AGENTS.md) com referência rápida.
+- **`llms.txt`** — esta documentação indexada em [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) e totalmente exportada em [docs.strix.ai/llms-full.txt](https://docs.strix.ai/llms-full.txt); toda página também está disponível como Markdown ao anexar `.md` à URL.
 
 ## Example Prompts
 
-Once the skills are installed, prompts like these just work:
+Uma vez que as skills estão instaladas, prompts como estes funcionam:
 
 ```text
 Pentest this repo with Strix (quick mode, $10 budget) and summarize the findings.

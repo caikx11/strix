@@ -3,17 +3,17 @@ title: "Skills"
 description: "Specialized knowledge packages that enhance agent capabilities"
 ---
 
-Skills are structured knowledge packages that give Strix agents deep expertise in specific vulnerability types, technologies, and testing methodologies.
+Skills são structured knowledge packages que dão aos agents do Strix deep expertise em tipos específicos de vulnerabilidades, technologies e testing methodologies.
 
 ## The Idea
 
-LLMs have broad but shallow security knowledge. They know _about_ SQL injection, but lack the nuanced techniques that experienced pentesters use—parser quirks, bypass methods, validation tricks, and chain attacks.
+LLMs têm broad but shallow security knowledge. Sabem _about_ SQL injection, mas lack nuanced techniques que pentesters experientes usam—parser quirks, bypass methods, validation tricks e chain attacks.
 
-Skills inject this deep, specialized knowledge directly into the agent's context, transforming it from a generalist into a specialist for the task at hand.
+Skills inject this deep, specialized knowledge directly no agent's context, transforming it from generalist into specialist para task at hand.
 
 ## How They Work
 
-When Strix spawns an agent for a specific task, it selects up to 5 relevant skills based on the context:
+Quando Strix spawns agent para task específica, selects up to 5 relevant skills based on context:
 
 ```python
 # Agent created for JWT testing automatically loads relevant skills
@@ -23,7 +23,7 @@ create_agent(
 )
 ```
 
-The skills are injected into the agent's system prompt, giving it access to:
+As skills são injected no system prompt do agent, dando acesso a:
 
 - **Advanced techniques** — Non-obvious methods beyond standard testing
 - **Working payloads** — Practical examples with variations
@@ -107,7 +107,7 @@ Sandbox CLI playbooks for core recon and scanning tools.
 
 ## Skill Structure
 
-Each skill is a Markdown file with YAML frontmatter for metadata:
+Cada skill é Markdown file com YAML frontmatter para metadata:
 
 ```markdown
 ---
@@ -137,18 +137,18 @@ How to confirm findings and avoid false positives.
 
 ## Load skills yourself
 
-Agents pick skills from a catalog of names and one-line descriptions. The pick depends on the subtask the agent was given. To make sure the root agent starts with a skill, name it on the command line:
+Agents pick skills from catalog of names e one-line descriptions. O pick depends on subtask que agent foi given. Para garantir que root agent starts com skill, name it na command line:
 
 ```bash
 strix --target https://api.example.com --skills idor,mass_assignment
 strix --target https://api.example.com --skills vulnerabilities/idor,custom/my_method
 ```
 
-Strix loads the named skills into the root agent's system prompt before the scan starts. The root agent can still pass them to child agents with `create_agent(skills=[...])`. An unknown name stops the run and prints the available skills. A resumed scan keeps the skills of the original run.
+Strix loads named skills no system prompt do root agent antes do scan starts. Root agent ainda can pass them a child agents com `create_agent(skills=[...])`. Unknown name stops run e prints available skills. Resumed scan keeps skills of original run.
 
 ## Add your own skills
 
-Point Strix at a directory that uses the same `<category>/<name>.md` layout as the built-in skills:
+Aponte Strix a directory que usa mesmo `<category>/<name>.md` layout que built-in skills:
 
 ```bash
 strix --target https://app.com --skills-dir ./my-skills --skills custom/my_method
@@ -162,27 +162,27 @@ my-skills/
     └── idor.md        # replaces the built-in idor skill
 ```
 
-Repeat `--skills-dir` for more directories, or set `STRIX_SKILLS_DIR` to a list of directories separated by the OS path separator. Strix searches these directories before the packaged skills. A file with the same path as a built-in skill replaces it. This works for installed builds too, so you do not have to rebuild the package to add a skill.
+Repeat `--skills-dir` para mais directories, ou set `STRIX_SKILLS_DIR` a list of directories separated by OS path separator. Strix searches these directories before packaged skills. File with same path as built-in skill replaces it. This works for installed builds too, então você não need rebuild package para add skill.
 
-Strix lists your skills first in the catalog, before the built-in skills, and marks them as operator skills. When one of your skills fits a task, agents load it or assign it before a built-in skill. Strix does not load your skills into an agent automatically. To do that for the root agent, use `--skills`.
+Strix lists your skills first no catalog, before built-in skills, e marks them as operator skills. Quando uma das suas skills fits task, agents load it ou assign it antes de built-in skill. Strix não loads your skills em agent automaticamente. Para fazer isso no root agent, use `--skills`.
 
-Each file needs the frontmatter `description` field. Agents only see the name and this description in the catalog, so write the description for the subtask that should trigger the skill.
+Cada arquivo needs frontmatter `description` field. Agents only see name e essa description no catalog, então write description for subtask que should trigger skill.
 
 ## Skills or instructions?
 
 <Note>
-A skill is specialist knowledge for one agent: a vulnerability class, a technology, a tool, or a target-specific quirk. An agent loads a skill when the skill matches its subtask.
+Uma skill é specialist knowledge para um agent: vulnerability class, technology, tool ou target-specific quirk. Agent loads skill quando skill matches sua subtask.
 
-An instruction file is the engagement rulebook: scope, credentials, coordination rules, shared artifacts, and completion criteria. Every agent sees the instructions. See [Custom Instructions](/usage/instructions#reusable-methodology).
+Um instruction file é engagement rulebook: scope, credentials, coordination rules, shared artifacts e completion criteria. Todo agent vê as instruções. Veja [Custom Instructions](/usage/instructions#reusable-methodology).
 </Note>
 
-A cross-cutting methodology that spans the whole engagement belongs in an instruction file. If the methodology also needs knowledge that the built-in skills do not have, put that part in a custom skill and name it from the instruction file.
+Uma cross-cutting methodology que spans whole engagement pertence a instruction file. Se methodology também needs knowledge que built-in skills não têm, put that part em custom skill e name it from instruction file.
 
 ## Contributing Skills
 
-Community contributions are welcome. Create a `.md` file in the appropriate category with YAML frontmatter (`name` and `description` fields). Good skills include:
+Community contributions are welcome. Create `.md` file in appropriate category com YAML frontmatter (`name` e `description` fields). Good skills include:
 
-1. **Real-world techniques** — Methods that work in practice
+1. **Real-world techniques** — Methods que work in practice
 2. **Practical payloads** — Working examples with variations
 3. **Validation steps** — How to confirm without false positives
 4. **Context awareness** — Version/environment-specific behavior

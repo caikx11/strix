@@ -1,9 +1,9 @@
 ---
 title: "GitHub Actions"
-description: "Run Strix security scans on every pull request"
+description: "Execute scans de segurança do Strix a cada pull request"
 ---
 
-Integrate Strix into your GitHub workflow to catch vulnerabilities before they reach production.
+Integre o Strix ao seu workflow GitHub para detectar vulnerabilidades antes da produção.
 
 ## Basic Workflow
 
@@ -33,23 +33,23 @@ jobs:
 
 ## Required Secrets
 
-Add these secrets to your repository:
+Adicione estes secrets ao seu repositório:
 
 | Secret | Description |
 |--------|-------------|
-| `STRIX_LLM` | Model name (e.g., `openrouter/z-ai/glm-5.3`) |
-| `LLM_API_KEY` | API key for your LLM provider |
+| `STRIX_LLM` | Nome do modelo (ex.: `openrouter/z-ai/glm-5.3`) |
+| `LLM_API_KEY` | Chave de API do seu provedor LLM |
 
 ## Exit Codes
 
-The workflow fails when vulnerabilities are found:
+O workflow falha quando vulnerabilidades são encontradas:
 
-| Code | Result |
+| Código | Resultado |
 |------|--------|
-| 0 | Pass — No vulnerabilities (with `--fail-on`, none at or above the threshold) |
-| 2 | Fail — Vulnerabilities found |
+| 0 | Pass — No vulnerabilities (com `--fail-on`, nenhuma no threshold ou acima) |
+| 2 | Fail — Vulnerabilidades encontradas |
 
-Add `--fail-on high` (or `critical`, `medium`, `low`) to fail only on findings at or above that severity. Lower findings still appear in the report, so a passing run is not necessarily finding-free.
+Adicione `--fail-on high` (ou `critical`, `medium`, `low`) para falhar somente findings na severidade indicada ou acima. Findings menores ainda aparecem no report, então um run que passa não é necessariamente finding-free.
 
 ## Scan Modes for CI
 
@@ -60,9 +60,9 @@ Add `--fail-on high` (or `critical`, `medium`, `low`) to fail only on findings a
 | `deep` | 1-4 hours | Release candidates |
 
 <Tip>
-Use `quick` mode for PRs to keep feedback fast. Schedule `deep` scans nightly.
+Use modo `quick` para PRs para manter feedback rápido. Agende scans `deep` nightly.
 </Tip>
 
 <Note>
-For pull_request workflows, Strix automatically uses changed-files diff-scope in CI/headless runs. If diff resolution fails, ensure full history is fetched (`fetch-depth: 0`) or set `--diff-base`.
+Para workflows pull_request, o Strix usa automaticamente changed-files diff-scope em runs CI/headless. Se diff resolution falhar, garanta histórico completo (`fetch-depth: 0`) ou defina `--diff-base`.
 </Note>

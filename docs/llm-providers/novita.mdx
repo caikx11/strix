@@ -1,9 +1,9 @@
 ---
 title: "Novita AI"
-description: "Configure Strix with Novita AI models"
+description: "Configure o Strix com modelos Novita AI"
 ---
 
-[Novita AI](https://novita.ai) provides fast, cost-efficient inference for open-source models via an OpenAI-compatible API.
+[Novita AI](https://novita.ai) oferece inferência rápida e econômica para modelos open-source via API compatível com OpenAI.
 
 ## Setup
 
@@ -13,11 +13,11 @@ export LLM_API_KEY="your-novita-api-key"
 export LLM_API_BASE="https://api.novita.ai/openai"
 ```
 
-## Example Models
+## Modelos de exemplo
 
-Use any model on Novita AI with the format `openai/<model>`:
+Use qualquer modelo na Novita AI no formato `openai/<model>`:
 
-| Model | Configuration |
+| Modelo | Configuração |
 |-------|---------------|
 | GLM-5.3 | `openai/zai-org/glm-5.3` |
 | Kimi K3.1 Pro | `openai/moonshotai/kimi-k3.1-pro` |
@@ -27,15 +27,15 @@ Use any model on Novita AI with the format `openai/<model>`:
 | MiniMax M3.1 Flash | `openai/minimax/minimax-m3.1-flash` |
 | GLM-5.3 Flash | `openai/zai-org/glm-5.3-flash` |
 
-## Get API Key
+## Obter chave de API
 
-1. Sign up at [novita.ai](https://novita.ai)
-2. Navigate to **API Keys** in your dashboard
-3. Create a new key and copy it
+1. Cadastre-se em [novita.ai](https://novita.ai)
+2. Navegue até **API Keys** no dashboard
+3. Crie uma nova chave e copie-a
 
-## Benefits
+## Beneficíos
 
-- **Cost-efficient** — Competitive pricing with per-token billing
-- **OpenAI-compatible** — Drop-in replacement using `LLM_API_BASE`
-- **Large context** — Models support up to 262k token context windows
-- **Function calling** — All listed models support tool/function calling
+- **Econômico** — Prices competitivos com cobrança por token
+- **Compatível com OpenAI** — Substituição direta usando `LLM_API_BASE`
+- **Contexto grande** — Modelos suportam até 262k tokens de contexto
+- **Function calling** — Todos os modelos listados suportam tool/function calling

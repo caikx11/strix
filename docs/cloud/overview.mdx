@@ -1,59 +1,59 @@
 ---
-title: "Introduction"
-description: "Managed security testing without local setup"
+title: "Introdução"
+description: "Testes de segurança gerenciados sem configuração local"
 ---
 
-Skip the setup. Run Strix in the cloud at [app.strix.ai](https://app.strix.ai).
+Pule a configuração. Execute o Strix na cloud em [app.strix.ai](https://app.strix.ai).
 
-## Features
+## Funcionalidades
 
 <CardGroup cols={2}>
-  <Card title="No Setup Required" icon="cloud">
-    No Docker, API keys, or local installation needed.
+  <Card title="Sem configuração" icon="cloud">
+    Não precisa de Docker, API keys ou instalação local.
   </Card>
-  <Card title="Full Reports" icon="file-lines">
-    Detailed findings with remediation guidance.
+  <Card title="Reports completos" icon="file-lines">
+    Findings detalhados com orientação de correção.
   </Card>
-  <Card title="Team Dashboards" icon="users">
-    Track vulnerabilities and fixes over time.
+  <Card title="Dashboards de equipe" icon="users">
+    Acompanhe vulnerabilidades e correções ao longo do tempo.
   </Card>
-  <Card title="GitHub Integration" icon="github">
-    Automatic scans on pull requests.
+  <Card title="Integração GitHub" icon="github">
+    Scans automáticos em pull requests.
   </Card>
 </CardGroup>
 
-## What You Get
+## O que você recebe
 
-- **Penetration test reports** — Validated findings with PoCs
-- **Shareable dashboards** — Collaborate with your team
-- **CI/CD integration** — Block risky changes automatically
-- **Continuous monitoring** — Catch new vulnerabilities quickly
+- **Reports de pentest** — Findings validados com PoCs
+- **Dashboards compartilháveis** — Colabore com sua equipe
+- **Integração CI/CD** — Bloqueie automaticamente mudanças arriscadas
+- **Monitoramento contínuo** — Detecte novas vulnerabilidades rapidamente
 
-## Getting Started
+## Primeiros passos
 
-1. Sign up at [app.strix.ai](https://app.strix.ai)
-2. Connect your repository or enter a target URL
-3. Launch your first scan
+1. Cadastre-se em [app.strix.ai](https://app.strix.ai)
+2. Conecte seu repositório ou informe uma URL de target
+3. Inicie seu primeiro scan
 
-## Scan Local Source
+## Scan de código local
 
-Send a local working tree to the managed white-box scanner without connecting a source-control provider:
+Envie um working tree local ao scanner white-box gerenciado sem conectar um provedor de source-control:
 
 ```bash
-# Review the exact file manifest and capture source.archive_sha256. Nothing is uploaded.
+# Revise o manifesto exato de arquivos e capture source.archive_sha256. Nada é enviado.
 strix cloud scans start --source . --dry-run --show-files --json
-SOURCE_SHA256="<reviewed source.archive_sha256>"
+SOURCE_SHA256="<source.archive_sha256 revisado>"
 
-# Repeat the same source-selection flags and approve that exact snapshot.
+# Repita os mesmos flags de seleção e aprove esse snapshot exato.
 strix cloud scans start --source . --approve-sha256 "$SOURCE_SHA256" --wait
 ```
 
-In a Git repository, Strix includes tracked files and untracked files that are not ignored. Hidden files, `.git`, symlinks, dependencies and build output, secret-like filenames, and nested archives are excluded by default. Use `.strixignore` or repeat `--exclude GLOB` for project-specific exclusions. `--include-hidden`, `--include-sensitive`, and `--include-archives` are explicit opt-ins.
+Em um repositório Git, o Strix inclui arquivos tracked e untracked que não são ignorados. Arquivos hidden, `.git`, symlinks, dependencies e build output, nomes parecidos com secrets e archives aninhados são excluídos por padrão. Use `.strixignore` ou repita `--exclude GLOB` para exclusões específicas do projeto. `--include-hidden`, `--include-sensitive` e `--include-archives` são opt-ins explícitos.
 
-The CLI limits individual files, total expanded bytes, archive bytes, and file count. For an agent or CI handoff, repeat the same `--source`, `--exclude`, and `--include-*` flags with `--approve-sha256`; Strix refuses the upload if the rebuilt archive differs from the reviewed digest. `--yes` is a one-invocation approval for the snapshot built at that moment, not a digest-bound two-step approval.
+O CLI limita arquivos individuais, total de bytes expandidos, bytes de archive e quantidade de arquivos. Para handoff de agent ou CI, repita os mesmos flags `--source`, `--exclude` e `--include-*` com `--approve-sha256`; o Strix recusa o upload se o archive reconstruído diferir do digest revisado. `--yes` é aprovação em uma invocação para o snapshot costruito naquele momento, não aprovação em dois passos vinculada a digest.
 
-The temporary local archive is always removed. After a definitive launch rejection, Strix also deletes the staged remote upload. If a network error, server error, or interruption makes the launch outcome ambiguous, it retains the upload and reports its ID; check `strix cloud scans list` before retrying, then delete an unlinked upload with `strix cloud uploads delete UPLOAD_ID`.
+O archive local temporário é sempre removido. Após uma rejeição definitiva de launch, o Strix também apaga o upload remoto staged. Se um erro de rede, erro de servidor ou interrupção tornar o resultado ambíguo, retém o upload e informe seu ID; consulte `strix cloud scans list` antes de repetir, então apague um upload desvinculado com `strix cloud uploads delete UPLOAD_ID`.
 
-<Card title="Try Strix Cloud" icon="rocket" href="https://app.strix.ai">
-  Run your first pentest in minutes.
+<Card title="Experimentar Strix Cloud" icon="rocket" href="https://app.strix.ai">
+  Execute seu primeiro pentest em minutos.
 </Card>

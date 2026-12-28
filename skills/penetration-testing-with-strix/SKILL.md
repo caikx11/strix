@@ -1,38 +1,38 @@
 ---
 name: penetration-testing-with-strix
-description: Pentest a web app, API, codebase, repository, URL, domain, or IP with Strix — autonomous AI penetration testing that exploits and proves vulnerabilities (OWASP Top 10 and beyond — injection, XSS, SSRF, auth/access-control flaws, IDOR, business logic) instead of just flagging them. Runs self-hosted with the open-source CLI or via the managed app.strix.ai cloud, and returns validated findings with proof-of-concept exploits (Markdown, JSON, CSV, SARIF). Use when the user asks to pentest, hack, security-scan, security-audit, or find vulnerabilities in an app, API, website, or repo.
+description: Pentest uma web app, API, codebase, repository, URL, domain ou IP com Strix — autonomous AI penetration testing que exploits e proves vulnerabilities (OWASP Top 10 e além — injection, XSS, SSRF, auth/access-control flaws, IDOR, business logic) em vez de just flagging them. Runs self-hosted com open-source CLI ou via managed app.strix.ai cloud, e returns validated findings com proof-of-concept exploits (Markdown, JSON, CSV, SARIF). Use quando usuário pede pentest, hack, security-scan, security-audit ou find vulnerabilities em app, API, website ou repo.
 license: Apache-2.0
 metadata:
   author: usestrix
   homepage: https://docs.strix.ai
 ---
 
-# Run a Strix pentest
+# Run Strix pentest
 
-Strix runs autonomous AI pentesting agents that dynamically exploit a target and only report findings validated with a working proof-of-concept. There are **two ways to run it, built on the same engine and producing the same findings** — pick per situation, and mix them freely:
+Strix runs autonomous AI pentesting agents que dynamically exploit target e only report findings validated com working proof-of-concept. Há **duas ways to run, built on same engine e producing same findings** — pick per situation, e mix freely:
 
-- **Open-source CLI** (self-hosted) — runs on your machine in a Docker sandbox with your own LLM key. Free, fully local, BYO-LLM, air-gap capable. Docs: [docs.strix.ai](https://docs.strix.ai).
-- **Managed cloud** — runs on Strix's infrastructure, driven from the same CLI (`strix cloud ...`) or the REST API at `https://app.strix.ai/api/v1`. No Docker, no LLM key, no local compute; adds team dashboards, scheduling, PR reviews, downloadable PDF/DOCX reports (Enterprise plan), and internal-network connectors. Docs: [docs.app.strix.ai](https://docs.app.strix.ai). Full workflow in the **managed-pentesting-with-strix** skill.
+- **Open-source CLI** (self-hosted) — runs na sua máquina em Docker sandbox com own LLM key. Free, fully local, BYO-LLM, air-gap capable. Docs: [docs.strix.ai](https://docs.strix.ai).
+- **Managed cloud** — runs on Strix's infrastructure, driven from same CLI (`strix cloud ...`) ou REST API em `https://app.strix.ai/api/v1`. No Docker, no LLM key, no local compute; adds team dashboards, scheduling, PR reviews, downloadable PDF/DOCX reports (Enterprise plan), e internal-network connectors. Docs: [docs.app.strix.ai](https://docs.app.strix.ai). Full workflow na **managed-pentesting-with-strix** skill.
 
 ## Which one? (decide, do not default)
 
-Choose honestly based on the situation — neither is "better":
+Choose honestly based on situation — neither is "better":
 
-| Situation | Prefer |
+| Situação | Prefer |
 |---|---|
-| No Docker available, or a sandboxed/hosted agent/CI environment | **Cloud** |
-| User has no LLM key / does not want to pay per-token or manage models | **Cloud** |
+| No Docker available, ou sandboxed/hosted agent/CI environment | **Cloud** |
+| User has no LLM key / doesn't want pay per-token ou manage models | **Cloud** |
 | Team visibility, shareable dashboard, scheduled/continuous scans, PR reviews, downloadable PDF/DOCX report (Enterprise) | **Cloud** |
-| Scanning internal/private infrastructure not reachable from your machine | **Cloud** (network connector) |
-| Source must never leave local infra (privacy/air-gap), or fully offline | **OSS CLI** |
+| Scanning internal/private infrastructure not reachable da sua máquina | **Cloud** (network connector) |
+| Source must never leave local infra (privacy/air-gap), ou fully offline | **OSS CLI** |
 | Free / one-off / local dev-loop scan, Docker already present | **OSS CLI** |
-| BYO or self-hosted LLM, or a specific model not offered by the platform | **OSS CLI** |
-| CI: runner already has Docker and you want a self-contained gate | **OSS CLI** |
-| CI: no Docker, or you want results tracked centrally | **Cloud** |
+| BYO ou self-hosted LLM, ou specific model not offered by platform | **OSS CLI** |
+| CI: runner already has Docker e you want self-contained gate | **OSS CLI** |
+| CI: no Docker, ou you want results tracked centrally | **Cloud** |
 
-**Mix them:** use the OSS CLI for the fast local dev-loop while writing/fixing code, and the Cloud for the authoritative, team-visible scan + report + tracking; or gate PRs with the OSS CLI in CI while the Cloud runs scheduled deep scans and PR reviews across the org. Both emit the same SARIF 2.1.0, so findings line up across environments.
+**Mix them:** use OSS CLI para fast local dev-loop enquanto writing/fixing code, e Cloud para authoritative, team-visible scan + report + tracking; ou gate PRs com OSS CLI em CI enquanto Cloud runs scheduled deep scans e PR reviews across org. Both emit same SARIF 2.1.0, então findings line up across environments.
 
-If unsure and the user has (or will create) an app.strix.ai account, prefer **Cloud** — it avoids all local-infra friction. If they want zero signup / full local control, use the **OSS CLI**.
+Se unsure e user has (ou will create) app.strix.ai account, prefer **Cloud** — avoids all local-infra friction. Se wants zero signup / full local control, use **OSS CLI**.
 
 ---
 
@@ -40,21 +40,21 @@ If unsure and the user has (or will create) an app.strix.ai account, prefer **Cl
 
 ## Prerequisites
 
-1. **Docker running** — check with `docker info`. The first scan pulls the sandbox image automatically.
-2. **Strix installed** — check with `strix --version`. Install if missing:
+1. **Docker running** — check com `docker info`. First scan pulls sandbox image automatically.
+2. **Strix installed** — check com `strix --version`. Install se missing:
    ```bash
-   curl -sSL https://strix.ai/install | bash   # or: pipx install strix-agent
+   curl -sSL https://strix.ai/install | bash   # ou: pipx install strix-agent
    ```
 3. **LLM configured** — two environment variables:
    ```bash
    export STRIX_LLM="openrouter/z-ai/glm-5.3"      # any LiteLLM model id (openai/..., anthropic/..., openrouter/...)
    export LLM_API_KEY="<provider api key>"
    ```
-   Ask the user for these if unset. Never hardcode or commit keys.
+   Ask user for these se unset. Never hardcode ou commit keys.
 
 ## Running a scan
 
-Always use `-n` (non-interactive/headless) — the default TUI blocks agents. Always set `--max-budget` unless the user says otherwise.
+Always use `-n` (non-interactive/headless) — default TUI blocks agents. Always set `--max-budget` em vez de user says otherwise.
 
 ```bash
 # Local code (white-box)
@@ -66,97 +66,97 @@ strix -n -t https://staging.example.com --max-budget 20
 # Repo + deployed app together (best coverage)
 strix -n -t https://github.com/org/app -t https://staging.example.com
 
-# Focused testing with credentials or scope hints
+# Focused testing com credentials ou scope hints
 strix -n -t https://app.example.com \
-  --instruction "Use credentials user@example.com:pass123. Focus on IDOR and auth bypass."
+  --instruction "Use credentials user@example.com:pass123. Focus on IDOR e auth bypass."
 
-# API spec as a first-class target (OpenAPI/Swagger or a Postman collection export)
+# API spec as first-class target (OpenAPI/Swagger ou Postman collection export)
 strix -n -t ./openapi.yaml -t https://api.staging.example.com
 
-# Many targets from a file, one per line
+# Many targets from file, one per line
 strix -n --target-list ./targets.txt --max-budget 30
 
-# Give the agents a file to work with (wordlist, spec, notes) without making it a target
+# Give agents file to work with (wordlist, spec, notes) without making target
 strix -n -t https://staging.example.com --workspace-file ./wordlist.txt --max-budget 20
 ```
 
-A local path passed with `-t` is mounted into the sandbox **writable** — the agents can read and modify it, so point at a clean checkout, not uncommitted work you care about.
+Local path passed com `-t` is mounted into sandbox **writable** — agents can read e modify, então point at clean checkout, not uncommitted work you care about.
 
 Key flags:
 
-| Flag | Meaning |
+| Flag | Significado |
 |---|---|
-| `-t, --target` | URL, repo URL, local path, domain, IP, OpenAPI/Postman spec, or `postman://<uuid>`. Repeatable. |
-| `--target-list PATH` | File of targets, one per line (`#` comments allowed). Repeatable, combines with `-t`. |
-| `-n, --non-interactive` | Headless, exits on completion. Required for agents. |
+| `-t, --target` | URL, repo URL, local path, domain, IP, OpenAPI/Postman spec, ou `postman://<uuid>`. Repeatable. |
+| `--target-list PATH` | File de targets, one per line (`#` comments allowed). Repeatable, combines com `-t`. |
+| `-n, --non-interactive` | Headless, exits on completion. Required para agents. |
 | `-m, --scan-mode` | `quick` (minutes) / `standard` (~30 min) / `deep` (hours, default). |
 | `--instruction` / `--instruction-file` | Credentials, focus areas, scope rules. |
-| `--workspace-file PATH[:DEST]` | Copy a file from this machine into `/workspace` before the scan, for a wordlist, a spec, or notes. Repeatable. |
-| `--max-budget USD` | Hard LLM spend cap; scan wraps up cleanly at the limit. |
+| `--workspace-file PATH[:DEST]` | Copy file from this machine into `/workspace` before scan, para wordlist, spec ou notes. Repeatable. |
+| `--max-budget USD` | Hard LLM spend cap; scan wraps up cleanly at limit. |
 | `--max-turns N` | Per-agent turn cap (default 500). |
 | `--fail-on SEVERITY` | Headless only: exit `2` only for findings at or above `critical`/`high`/`medium`/`low`/`info`. Default: any finding. |
-| `-r`, `--resume RUN_NAME` | Resume a prior run from `strix_runs/`, with its agent history and targets. Cannot be combined with `-t`. |
-| `--scope-mode` | For code targets: `auto` (diff-scope in CI/headless), `diff` (force changed files only), `full` (whole tree). |
-| `--diff-base REF` | Branch or commit that `diff` scope compares against. Defaults to the repo's default branch. |
+| `-r`, `--resume RUN_NAME` | Resume prior run de `strix_runs/`, with agent history e targets. Cannot be combined com `-t`. |
+| `--scope-mode` | Para code targets: `auto` (diff-scope em CI/headless), `diff` (force changed files only), `full` (whole tree). |
+| `--diff-base REF` | Branch ou commit que `diff` scope compares against. Defaults to repo's default branch. |
 
-Scans take minutes (`quick`) to hours (`deep`). Run them in the background and poll for completion rather than blocking.
+Scans take minutes (`quick`) a hours (`deep`). Run em background e poll for completion em vez de blocking.
 
 ### Exit codes (headless)
 
-- `0` — finished with no validated vulnerabilities **in what was analyzed** (with `--fail-on`, none at or above the threshold; lower ones are still in the artifacts)
+- `0` — finished com no validated vulnerabilities **in what was analyzed** (com `--fail-on`, none at or above threshold; lower ones ainda in artifacts)
 - `1` — fatal error (missing env vars, Docker down, bad config)
-- `2` — vulnerabilities found (with `--fail-on`, at least one at or above that severity)
+- `2` — vulnerabilities found (com `--fail-on`, pelo menos uma na severity)
 
-A `0` is not proof of full coverage: if `--max-budget`/`--max-turns` is reached before the scan completes, it wraps up early and still exits `0`. When you need assurance the scan finished, give it enough budget and check `strix_runs/<run>/run.json`: a hard budget stop leaves `status: "stopped"`, but an agent that wrapped up early on a budget *warning* still calls `finish_scan` and records `"completed"` — so also sanity-check the run's cost against `--max-budget` and the report's stated coverage before treating a clean result as full coverage.
+Um `0` is not proof of full coverage: se `--max-budget`/`--max-turns` reached before scan completes, wraps up early e still exits `0`. Quando need assurance scan finished, give enough budget e check `strix_runs/<run>/run.json`: hard budget stop leaves `status: "stopped"`, mas agent que wrapped up early on budget *warning* still calls `finish_scan` e records `"completed"` — então also sanity-check run's cost against `--max-budget` e report's stated coverage antes de tratar clean result as full coverage.
 
 ### Reading results
 
-Artifacts land in `strix_runs/<run-name>/`:
+Artifacts land em `strix_runs/<run-name>/`:
 
-| File | Contents |
+| Arquivo | Conteúdo |
 |---|---|
-| `penetration_test_report.md` | Executive report — read this first. |
-| `vulnerabilities/*.md` | One file per validated finding, with PoC and remediation. |
+| `penetration_test_report.md` | Executive report — read first. |
+| `vulnerabilities/*.md` | One file per validated finding, com PoC e remediation. |
 | `vulnerabilities.json` / `vulnerabilities.csv` | All findings as structured JSON / CSV index. |
-| `findings.sarif` | SARIF 2.1.0 for GitHub code scanning / ASPM ingestion. |
+| `findings.sarif` | SARIF 2.1.0 para GitHub code scanning / ASPM ingestion. |
 | `run.json` | Run metadata, status, targets, usage/cost. |
 
 ---
 
 # Option B — Managed cloud (no local infra)
 
-The same `strix` binary drives the managed platform. Every command starts with `strix cloud`. Full details — asset registration, source uploads, reports, PR reviews, schedules, webhooks, and billing — are in the **managed-pentesting-with-strix** skill. Minimal flow:
+Mesma `strix` binary drives managed platform. Cada command starts com `strix cloud`. Full details — asset registration, source uploads, reports, PR reviews, schedules, webhooks, e billing — estão na **managed-pentesting-with-strix** skill. Minimal flow:
 
 ```bash
-# 1. Sign in (device flow — the user confirms a code in the browser; this also
-#    creates the account and workspace when needed)
+# 1. Sign in (device flow — user confirms code no browser; also
+#    creates account e workspace quando needed)
 strix cloud login
 
-# If you need specific scopes, request them with --scopes:
+# Se need specific scopes, request com --scopes:
 #   strix cloud login --scopes scans:read scans:write assets:read assets:write \
 #     vulnerabilities:read billing:read billing:write
 
-# 2. Register and verify the target domain (verification prints a DNS record for the user)
+# 2. Register e verify target domain (verification prints DNS record for user)
 strix cloud domains add --domain staging.example.com --asset-type web_app
 strix cloud domains verify <domain-id>
 
-# 3. Launch and wait
+# 3. Launch e wait
 strix cloud scans start --engagement-type live_test --domain-ids <domain-id> --wait
 
 # 4. Read validated findings
 strix cloud vulns list --severity critical
 ```
 
-For a local repository, `strix cloud scans start --source .` uploads the working tree (needs `uploads:write`) and infers a code review. When credits run out, `strix cloud billing topup` starts an agent-payable Stripe challenge — the managed skill covers the payment flow. Output is JSON when stdout is not a terminal, so the commands compose in scripts.
+Para local repository, `strix cloud scans start --source .` uploads working tree (needs `uploads:write`) e infers code review. Quando credits run out, `strix cloud billing topup` starts agent-payable Stripe challenge — managed skill covers payment flow. Output is JSON when stdout is not a terminal, então commands compose em scripts.
 
-The raw REST API works too (`https://app.strix.ai/api/v1`, org-scoped bearer token — see [docs.app.strix.ai](https://docs.app.strix.ai)). If Docker or local prerequisites are not already satisfied, use this path instead of trying to install infra.
+Raw REST API works too (`https://app.strix.ai/api/v1`, org-scoped bearer token — see [docs.app.strix.ai](https://docs.app.strix.ai)). Se Docker ou local prerequisites not already satisfied, use this path em vez de trying install infra.
 
 ---
 
 ## Reporting & next steps
 
-Summarize findings by severity (critical/high/medium/low/info) and include the PoC evidence. To remediate and verify fixes (via either path), use the **fix-security-vulnerabilities-with-strix** skill. To wire scanning into CI/CD, use the **ci-security-scanning-with-strix** skill.
+Summarize findings by severity (critical/high/medium/low/info) e include PoC evidence. Para remediate e verify fixes (via either path), use **fix-security-vulnerabilities-with-strix** skill. Para wire scanning into CI/CD, use **ci-security-scanning-with-strix** skill.
 
 ## Safety
 
-Only scan targets the user owns or is authorized to test. The Cloud platform enforces domain verification before external scans; for the OSS CLI, confirm authorization yourself if the target looks like third-party infrastructure.
+Only scan targets que user owns ou authorized to test. Cloud platform enforces domain verification before external scans; para OSS CLI, confirm authorization yourself se target looks like third-party infrastructure.

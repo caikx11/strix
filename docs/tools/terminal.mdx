@@ -1,22 +1,22 @@
 ---
 title: "Terminal"
-description: "Bash shell for running commands and security tools"
+description: "Shell Bash para executar comandos e tools de segurança"
 ---
 
-Strix has access to a persistent bash terminal running inside the Docker sandbox. This gives the agent access to all [pre-installed security tools](/tools/sandbox).
+O Strix tem acesso a um terminal bash persistente dentro do Docker sandbox. Isso dá ao agent acesso a todas as [tools de segurança pré-instaladas](/tools/sandbox).
 
-## Capabilities
+## Capacidades
 
-| Feature           | Description                                                |
+| Funcionalidade           | Descrição                                                |
 | ----------------- | ---------------------------------------------------------- |
-| Persistent state  | Working directory and environment persist between commands |
-| Multiple sessions | Run parallel terminals for concurrent operations           |
-| Background jobs   | Start long-running processes without blocking              |
-| Interactive       | Respond to prompts and control running processes           |
+| Persistent state  | Working directory e environment persistem entre comandos |
+| Multiple sessions | Execute terminais paralelos para operações concorrentes           |
+| Background jobs   | Inicie processos longos sem bloquear              |
+| Interactive       | Responda prompts e controle processos em execução           |
 
-## Common Uses
+## Usos comuns
 
-### Running Security Tools
+### Executando tools de segurança
 
 ```bash
 # Subdomain enumeration
@@ -46,7 +46,7 @@ trufflehog filesystem ./
 trivy fs ./
 ```
 
-### Custom Scripts
+### Scripts personalizados
 
 ```bash
 # Run Python exploits
@@ -58,8 +58,8 @@ python3 exploit.py
 
 ## Session Management
 
-The agent can run multiple terminal sessions concurrently, for example:
+O agent pode executar múltiplas sessões de terminal simultaneamente, por exemplo:
 
-- Main session for primary testing
-- Secondary session for monitoring
-- Background processes for servers or watchers
+- Sessão principal para testes primários
+- Sessão secundária para monitoramento
+- Processes em background para servidores ou watchers

@@ -1,6 +1,6 @@
 ---
 title: "Google Vertex AI"
-description: "Configure Strix with Gemini models via Google Cloud"
+description: "Configure o Strix com modelos Gemini via Google Cloud"
 ---
 
 ## Setup
@@ -9,33 +9,33 @@ description: "Configure Strix with Gemini models via Google Cloud"
 export STRIX_LLM="vertex_ai/gemini-4-argon"
 ```
 
-No API key required—uses Google Cloud Application Default Credentials.
+Nenhuma chave de API necessária—usa Google Cloud Application Default Credentials.
 
 ## Authentication
 
-### Option 1: gcloud CLI
+### Opção 1: gcloud CLI
 
 ```bash
 gcloud auth application-default login
 ```
 
-### Option 2: Service Account
+### Opção 2: Service Account
 
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 ```
 
-## Example Models
+## Modelos de exemplo
 
-Use any model on Vertex AI with the format `vertex_ai/<model>`:
+Use qualquer modelo no Vertex AI no formato `vertex_ai/<model>`:
 
-| Model | Description |
+| Modelo | Descrição |
 |-------|-------------|
-| `vertex_ai/gemini-4-argon` | Best overall performance for security testing |
-| `vertex_ai/gemini-3.8-flash` | Faster and cheaper |
+| `vertex_ai/gemini-4-argon` | Melhor performance geral para testes de segurança |
+| `vertex_ai/gemini-3.8-flash` | Mais rápido e barato |
 
 <Note>
-Security testing with Gemini needs the [Fairwind Program](https://deepmind.google/fairwind-program/). Without it the cyber guardrails block most offensive tasks.
+Testes de segurança com Gemini precisam do [Fairwind Program](https://deepmind.google/fairwind-program/). Sem ele, as guardrails cyber bloqueiam a maioria das tasks ofensivas.
 </Note>
 
 ## Project Configuration
@@ -45,7 +45,7 @@ export VERTEXAI_PROJECT="your-project-id"
 export VERTEXAI_LOCATION="global"
 ```
 
-## Prerequisites
+## Pré-requisitos
 
-1. Enable the Vertex AI API in your Google Cloud project
-2. Ensure your account has the `Vertex AI User` role
+1. Habilite a Vertex AI API no seu projeto Google Cloud
+2. Garantir que sua conta tenha o role `Vertex AI User`

@@ -1,49 +1,49 @@
 ---
 title: "Local Web Viewer"
-description: "Browse a run in a local dashboard with strix view"
+description: "Navegue uma execução em um dashboard local com strix view"
 ---
 
-Every scan writes its results to disk as it runs. `strix view` serves those files in a local dashboard, for a live run or a finished one.
+Cada scan grava resultados em disco enquanto executa. `strix view` serve esses arquivos em um dashboard local, para uma execução ao vivo ou finalizada.
 
 ```bash
-strix view                                    # the most recent run
-strix view my-run-name                        # a specific run under ./strix_runs
+strix view                                    # a execução mais recente
+strix view my-run-name                        # uma execução específica em ./strix_runs
 strix view --host 0.0.0.0 --port 8080 --no-open
 ```
 
-The UI ships prebuilt with Strix, so there is no extra install and no JavaScript build step. The dashboard reads the run files straight off disk. Nothing leaves your machine, and you do not need a cloud account.
+A UI já vem compilada com o Strix, então não há instalação extra nem build de JavaScript. O dashboard lê os arquivos da execução diretamente do disco. Nada sai da sua máquina e você não precisa de conta cloud.
 
-## Options
+## Opções
 
 <ParamField path="run" type="string">
-  Run name under `./strix_runs`. Defaults to the most recent run.
+  Nome da execução em `./strix_runs`. Por padrão, a execução mais recente.
 </ParamField>
 
 <ParamField path="--host" type="string" default="127.0.0.1">
-  Host to bind to. Use `0.0.0.0` to reach the viewer from other machines.
+  Host para bind. Use `0.0.0.0` para acessar o viewer de outras máquinas.
 </ParamField>
 
 <ParamField path="--port" type="number" default="0">
-  Port to serve on. The default selects an available ephemeral port.
+  Porta para servir. O padrão seleciona uma porta efêmera disponível.
 </ParamField>
 
 <ParamField path="--no-open" type="boolean">
-  Do not open the browser automatically.
+  Não abrir o browser automaticamente.
 </ParamField>
 
-## What Is In The Dashboard
+## O que está no dashboard
 
-- **Overview** — run status, target, and a severity breakdown of everything found so far.
-- **Vulnerabilities** — each validated finding with its severity, details, and reproduction steps.
-- **Agent graph** — a live map of the multi-agent team, and what each agent is doing.
-- **Steering** — send instructions to a live scan to redirect the agents during the run. Steering works only in the dashboard the running scan opens. A standalone `strix view` has no live scan to steer.
-- **History** — browse past runs on this machine and move between them. Verify your email address in the dashboard to unlock the other runs.
-- **Reports** — generate a shareable report and send it by email. Verify your email address first.
+- **Overview** — status da execução, target e breakdown de severidade de tudo encontrado até agora.
+- **Vulnerabilities** — cada finding validado com severidade, detalhes e passos de reprodução.
+- **Agent graph** — mapa ao vivo do time multi-agente e o que cada agent faz.
+- **Steering** — envie instruções a um scan ao vivo para redirecionar agents durante a execução. Steering funciona apenas no dashboard que o scan em execução abre. Um `strix view` standalone não tem scan ao vivo para steering.
+- **History** — navegue execuções passadas nesta máquina e alterne entre elas. Verifique seu e-mail no dashboard para desbloquear as outras execuções.
+- **Reports** — gere um report compartilhável e envie por e-mail. Verifique seu e-mail primeiro.
 
-## Sharing The Link
+## Compartilhando o link
 
 <Warning>
-  The token in the printed URL grants access to the run data, and to the steering of a live scan. Share it only with trusted users.
+  O token na URL impressa concede acesso aos dados da execução e ao steering de um scan ao vivo. Compartilhe somente com usuários confiáveis.
 </Warning>
 
-To reach the viewer from another machine, start it with `--host 0.0.0.0` and replace `0.0.0.0` in the printed URL with a reachable IP address or hostname. Restrict the port with your firewall. A request without the token-derived session cannot read run data.
+Para acessar o viewer de outra máquina, inicie com `--host 0.0.0.0` e substitua `0.0.0.0` na URL impressa por um IP ou hostname acessível. Restrinja a porta com sua firewall. Um request sem a sessão derivada do token não pode ler dados da execução.

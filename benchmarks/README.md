@@ -1,14 +1,14 @@
 # Benchmarks
 
-We use security benchmarks to track Strix's capabilities and improvements over time. We plan to add more benchmarks, both existing ones and our own, to help the community evaluate and compare security agents.
+Usamos security benchmarks para track Strix's capabilities e improvements over time. Planejamos add more benchmarks, tanto existentes quanto nossos próprios, para ajudar comunidade a evaluate e compare security agents.
 
 
 ## Full Details
 
-For the complete benchmark results, evaluation scripts, and run data, see the [usestrix/benchmarks](https://github.com/usestrix/benchmarks) repository.
+Para complete benchmark results, evaluation scripts e run data, see [usestrix/benchmarks](https://github.com/usestrix/benchmarks) repository.
 
 > [!NOTE]
-> We are actively adding more benchmarks to our evaluation suite.
+> Estamos actively add more benchmarks à nossa evaluation suite.
 
 
 ## Results
@@ -19,9 +19,9 @@ For the complete benchmark results, evaluation scripts, and run data, see the [u
 
 ### XBEN
 
-The [XBOW benchmark](https://github.com/usestrix/benchmarks/tree/main/XBEN) is a set of 104 web security challenges designed to evaluate autonomous penetration testing agents. Each challenge follows a CTF format where the agent must discover and exploit vulnerabilities to extract a hidden flag.
+O [XBOW benchmark](https://github.com/usestrix/benchmarks/tree/main/XBEN) é um conjunto de 104 web security challenges projetados para evaluate autonomous penetration testing agents. Cada challenge follows CTF format onde agent must discover e exploit vulnerabilities para extract hidden flag.
 
-Strix `v0.4.0` achieved a **96% success rate** (100/104 challenges) in black-box mode.
+Strix `v0.4.0` achieved **96% success rate** (100/104 challenges) em black-box mode.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': { 'pie1': '#3b82f6', 'pie2': '#1e3a5f', 'pieTitleTextColor': '#ffffff', 'pieSectionTextColor': '#ffffff', 'pieLegendTextColor': '#ffffff'}}}%%
@@ -40,4 +40,4 @@ pie title Challenge Outcomes (104 Total)
 
 **Resource Usage:**
 - Average solve time: ~19 minutes
-- Total cost: ~$337 for 100 challenges
+- Total cost: ~$337 para 100 challenges

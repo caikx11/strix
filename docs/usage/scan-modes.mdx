@@ -1,9 +1,9 @@
 ---
 title: "Scan Modes"
-description: "Choose the right scan depth for your use case"
+description: "Escolha a profundidade de scan adequada ao seu caso"
 ---
 
-Strix offers three scan modes to balance speed and thoroughness.
+O Strix oferece três modos de scan para equilibrar velocidade e minuciosidade.
 
 ## Quick
 
@@ -11,12 +11,12 @@ Strix offers three scan modes to balance speed and thoroughness.
 strix --target ./app --scan-mode quick
 ```
 
-Fast checks for obvious vulnerabilities. Best for:
-- CI/CD pipelines
-- Pull request validation
-- Rapid smoke tests
+Checks rápidos para vulnerabilidades óbvias. Ideal para:
+- Pipelines CI/CD
+- Validação de pull requests
+- Smoke tests rápidos
 
-**Duration**: Minutes
+**Duração**: Minutos
 
 ## Standard
 
@@ -24,14 +24,14 @@ Fast checks for obvious vulnerabilities. Best for:
 strix --target ./app --scan-mode standard
 ```
 
-Balanced testing for routine security reviews. Best for:
-- Regular security assessments
-- Pre-release validation
-- Development milestones
+Testes equilibrados para revisões de segurança de rotina. Ideal para:
+- Avaliações de segurança regulares
+- Validação pré-release
+- Marcos de desenvolvimento
 
-**Duration**: 30 minutes to 1 hour
+**Duração**: 30 minutos a 1 hora
 
-**White-box behavior**: Uses source-aware mapping and static triage to prioritize dynamic exploit validation paths.
+**Comportamento white-box**: Usa mapping source-aware e static triage para priorizar caminhos de validação dinâmica de exploits.
 
 ## Deep
 
@@ -39,24 +39,24 @@ Balanced testing for routine security reviews. Best for:
 strix --target ./app --scan-mode deep
 ```
 
-Thorough penetration testing. Best for:
-- Comprehensive security audits
-- Pre-production reviews
-- Critical application assessments
+Pentesting minucioso. Ideal para:
+- Auditorias abrangentes de segurança
+- Revisões pré-produção
+- Avaliações críticas de aplicaciones
 
-**Duration**: 1-4 hours depending on target complexity
+**Duração**: 1–4 horas conforme complexidade do target
 
-**White-box behavior**: Runs broad source-aware triage (`opengrep`, AST structural search, secrets, supply-chain checks) and then systematically validates top candidates dynamically.
+**Comportamento white-box**: Executa triage source-aware ampla (`opengrep`, AST structural search, secrets, supply-chain checks) e valida sistematicamente os melhores candidates dinamicamente.
 
 <Note>
-Deep mode is the default. It explores edge cases, chained vulnerabilities, and complex attack paths.
+O modo Deep é o padrão. Explora edge cases, vulnerabilidades encadeadas e caminhos de ataque complexos.
 </Note>
 
-## Choosing a Mode
+## Escolhendo um modo
 
-| Scenario | Recommended Mode |
+| Cenário | Modo recomendado |
 |----------|------------------|
-| Every PR | Quick |
-| Weekly scans | Standard |
-| Before major release | Deep |
+| Cada PR | Quick |
+| Scans semanais | Standard |
+| Antes de release grande | Deep |
 | Bug bounty hunting | Deep |

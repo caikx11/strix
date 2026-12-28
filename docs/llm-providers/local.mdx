@@ -1,65 +1,65 @@
 ---
 title: "Local Models"
-description: "Run Strix with self-hosted LLMs for privacy and air-gapped testing"
+description: "Execute o Strix com LLMs self-hosted para privacidade e testes air-gapped"
 ---
 
-Running Strix with local models allows for completely offline, privacy-first security assessments. Data never leaves your machine, making this ideal for sensitive internal networks or air-gapped environments.
+Executar o Strix com modelos locais permite avaliações de segurança completamente offline e privacy-first. Dados nunca saem da sua máquina, ideal para redes internas sensíveis ou ambientes air-gapped.
 
 ## Privacy vs Performance
 
-| Feature | Local Models | Cloud Models (GPT-5/Claude 4.5) |
+| Funcionalidade | Local Models | Cloud Models (GPT-5/Claude 4.5) |
 |---------|--------------|--------------------------------|
-| **Privacy** | 🔒 Data stays local | Data sent to provider |
-| **Cost** | Free (hardware only) | Pay-per-token |
-| **Reasoning** | Lower (struggles with agents) | State-of-the-art |
-| **Setup** | Complex (GPU required) | Instant |
+| **Privacidade** | 🔒 Dados ficam locais | Dados enviados ao provider |
+| **Custo** | Gratuito (somente hardware) | Pay-per-token |
+| **Reasoning** | Menor (dificuldade com agents) | State-of-the-art |
+| **Setup** | Complexo (GPU necessária) | Instantâneo |
 
 <Warning>
-**Compatibility Note**: Strix relies on advanced agentic capabilities (tool use, multi-step planning, self-correction). Most local models, especially those under 70B parameters, struggle with these complex tasks.
+**Compatibility Note**: O Strix depende de capacidades agentic avançadas (tool use, multi-step planning, self-correction). A maioria dos modelos locais, especialmente abaixo de 70B parameters, luta com essas tasks complexas.
 
-For critical assessments, we strongly recommend using state-of-the-art cloud models like **Claude 4.5 Sonnet** or **GPT-5**. Use local models only when privacy is the absolute priority.
+Para avaliações críticas, recommendamos fortemente modelos cloud state-of-the-art como **Claude 4.5 Sonnet** ou **GPT-5**. Use modelos locais somente quando privacidade é prioridade absoluta.
 </Warning>
 
 ## Ollama
 
-[Ollama](https://ollama.ai) is the easiest way to run local models on macOS, Linux, and Windows.
+[Ollama](https://ollama.ai) é a maneira mais fácil de executar modelos locais no macOS, Linux e Windows.
 
 ### Setup
 
-1. Install Ollama from [ollama.ai](https://ollama.ai)
-2. Pull a high-performance model:
+1. Instale Ollama de [ollama.ai](https://ollama.ai)
+2. Baixe um modelo high-performance:
    ```bash
    ollama pull qwen3-vl
    ```
-3. Configure Strix:
+3. Configure o Strix:
    ```bash
    export STRIX_LLM="ollama/qwen3-vl"
    export LLM_API_BASE="http://localhost:11434"
    ```
 
-### Recommended Models
+### Modelos recomendados
 
-We recommend these models for the best balance of reasoning and tool use:
+Recomendamos estes modelos para o melhor equilíbrio de reasoning e tool use:
 
-**Recommended models:**
+**Modelos recomendados:**
 - **Qwen3 VL** (`ollama pull qwen3-vl`)
 - **DeepSeek V3.1** (`ollama pull deepseek-v3.1`)
 - **Devstral 2** (`ollama pull devstral-2`)
 
 ## LM Studio / OpenAI Compatible
 
-If you use LM Studio, vLLM, or other runners:
+Se você usa LM Studio, vLLM ou outros runners:
 
 ```bash
 export STRIX_LLM="openai/local-model"
 export LLM_API_BASE="http://localhost:1234/v1"  # Adjust port as needed
 ```
 
-### Gateways that require custom headers
+### Gateways que reikal custom headers
 
-Some OpenAI-compatible gateways require extra HTTP headers (for attribution or
-tenant routing) alongside the bearer token. Set them with `LLM_EXTRA_HEADERS` as
-a JSON object — they are sent on every request:
+Alguns gateways compatíveis com OpenAI reikal extra HTTP headers (para attribution ou
+tenant routing) junto com bearer token. Defina-os com `LLM_EXTRA_HEADERS` como
+objeto JSON — são enviados em cada request:
 
 ```bash
 export STRIX_LLM="openai/your-model"
@@ -70,28 +70,28 @@ export LLM_EXTRA_HEADERS='{"X-Feature-Key":"value","X-Tenant":"acme"}'
 
 ### Extra request-body fields
 
-Some provider parameters go in the request body rather than a header, and
-Strix has no dedicated setting for them. Set them with `LLM_EXTRA_BODY` as a
-JSON object — they are merged into the body of every request to the model. For example, to
-use OpenAI's cheaper flex processing and attribute requests to a user with a
-safety identifier (a hash, never a raw email):
+Alguns provider parameters vão no request body em vez de header, e
+Strix não tem setting dedicado para eles. Defina-os com `LLM_EXTRA_BODY` como
+objeto JSON — são merged no body de cada request ao modelo. Por exemplo, para
+usar o flex processing mais barato da OpenAI e attribute requests a um usuário com um
+safety identifier (hash, nunca e-mail raw):
 
 ```bash
 export LLM_EXTRA_BODY='{"service_tier":"flex","safety_identifier":"9f86d081884c7d65"}'
 ```
 
-Fields aren't validated, so use only fields your provider accepts, and don't
-set fields Strix already sends, such as `model`, `messages` or `stream`.
+Fields não são validados, então use somente fields que seu provider aceita, e não
+defina fields que o Strix já envia, como `model`, `messages` ou `stream`.
 
-For endpoints behind a private CA, point Strix at your certificate bundle with
-the standard `SSL_CERT_FILE=/path/to/ca-bundle.pem` — never disable TLS
-verification against a real endpoint.
+Para endpoints atrás de private CA, aponte o Strix ao seu certificate bundle com
+`SSL_CERT_FILE=/path/to/ca-bundle.pem` padrão — nunca desative TLS
+verification contra endpoint real.
 
 ## Tool calling must return structured `tool_calls`
 
-Strix is entirely tool-driven: every working turn must be a **native** function/tool call. If your inference server returns the tool call as plain assistant text instead of a structured `tool_calls` field, Strix never sees a call it can execute, so the agent makes no real progress — it re-prompts the model for a tool call and gives up once its recovery attempts are exhausted.
+O Strix é inteiramente tool-driven: todo working turn deve ser uma **nativa** function/tool call. Se seu inference server retorna tool call como plain assistant text em vez de structured `tool_calls` field, o Strix nunca vê uma chamada executável, então agent não avança de verdade — reprompt model for tool call e desiste após recovery attempts esgotados.
 
-This is almost always an **inference-server configuration** problem, not a model or Strix problem. Common symptoms are the model printing a call as text such as:
+Isso é quase sempre um **inference-server configuration** problem, não model ou Strix problem. Sintomas comuns são o modelo imprimir uma chamada como texto como:
 
 ```text
 <tool_call>{"name": "exec_command", "arguments": {"cmd": "nmap ..."}}</tool_call>
@@ -99,25 +99,25 @@ exec_command(cmd="nmap ...", timeout=180)
 {"action": "exec_command", "params": {"cmd": "nmap ..."}}
 ```
 
-The fix belongs on the inference server: it must be configured to parse the model's tool tokens into structured `tool_calls`. A correctly configured endpoint either returns a structured call or rejects the request outright — it never leaks the call as text.
+A correção pertence ao inference server: deve estar configurado para parse tool tokens do modelo em structured `tool_calls`. Um endpoint corretamente configurado returns structured call ou rejeita request outright — nunca vaza a chamada como texto.
 
 ### Fixes by server
 
 **llama.cpp (`llama-server`)**
-- Run with `--jinja` and a correct tool-use chat template (`--chat-template` / `--chat-template-file` matching the model). Recent builds enable `--jinja` by default — **upgrade** if yours doesn't.
-- For thinking models, align or disable reasoning (`--reasoning-format`, `-rea off`) so it doesn't break tool-call parsing.
-- A low temperature (e.g. `--temp 0.2`) improves tool-call reliability.
+- Execute com `--jinja` e correct tool-use chat template (`--chat-template` / `--chat-template-file` matching o model). Builds recentes enable `--jinja` por padrão — **upgrade** se o seu não.
+- Para thinking models, alinhe ou desative reasoning (`--reasoning-format`, `-rea off`) para não quebrar tool-call parsing.
+- Low temperature (ex.: `--temp 0.2`) melhora reliability de tool-call.
 
 **Ollama**
-- Use a recent Ollama and a model whose template wires tools. Modern Ollama refuses tools (`tools param requires --jinja flag`) if the template lacks tool support.
-- For reasoning models (e.g. qwen3), disable the model's **thinking** mode — thinking left on frequently pushes the tool call into the text `content` instead of the structured `tool_calls` field. Turn it off on the Ollama side (a non-thinking model variant, or `think: false` in the model's parameters / `Modelfile`).
-- Raise **`num_ctx`** to at least 16k–32k. Strix sends a large system prompt plus many tool schemas; at Ollama's small default context the tool definitions are truncated out of the prompt and the model stops emitting valid calls. A short test prompt can look fine while a real scan fails, so set this explicitly rather than inferring it from a quick check.
+- Use Ollama recente e model whose template wires tools. Ollama moderno refuses tools (`tools param requires --jinja flag`) se template lacks tool support.
+- Para reasoning models (ex.: qwen3), desative o **thinking** mode do modelo — thinking left on frequentemente empurra tool call para text `content` em vez de structured `tool_calls` field. Desative do lado Ollama (non-thinking model variant, ou `think: false` nos parameters / `Modelfile`).
+- Raise **`num_ctx`** para pelo menos 16k–32k. Strix envia system prompt grande plus muitos tool schemas; no small default context Ollama, tool definitions são truncated out of prompt e modelo para emitting valid calls. Short test prompt can look fine enquanto real scan falha, então set explicit rather than inferring from quick check.
 
 **vLLM**
-- Start with `--enable-auto-tool-choice`, a matching `--tool-call-parser` (`hermes`, `qwen3_xml`, or `llama3_json`), and a matching `--reasoning-parser` for reasoning models.
+- Start com `--enable-auto-tool-choice`, matching `--tool-call-parser` (`hermes`, `qwen3_xml` ou `llama3_json`), e matching `--reasoning-parser` para reasoning models.
 
-A low sampling temperature (roughly 0.2–0.6, depending on the family) also measurably reduces malformed tool calls on open-weight models. Set it on the server or in your model's parameters.
+Low sampling temperature (aprox. 0.2–0.6, dependendo family) também reduz measurable malformed tool calls em open-weight models. Defina no servidor ou nos parameters do modelo.
 
 <Warning>
-Even correctly configured, small models (< ~30B) emit malformed or text-form tool calls far more often than frontier models. Prefer a capable model for reliable agentic behavior.
+Mesmo corretamente configurados, small models (< ~30B) emitem malformed ou text-form tool calls muito mais often que frontier models. Prefira model capaz para reliable agentic behavior.
 </Warning>

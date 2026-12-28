@@ -1,13 +1,13 @@
 ---
 title: "HTTP Proxy"
-description: "Caido-powered proxy for request interception and replay"
+description: "Proxy com Caido para interceptação e replay de requests"
 ---
 
-Strix includes [Caido](https://caido.io), a modern HTTP proxy built for security testing. All browser traffic flows through Caido, giving the agent full control over requests and responses.
+O Strix inclui [Caido](https://caido.io), modern HTTP proxy construído para security testing. Todo tráfego do browser flui pelo Caido, dando ao agent controle completo sobre requests e responses.
 
-## Capabilities
+## Capacidades
 
-| Feature          | Description                                  |
+| Funcionalidade          | Descrição                                  |
 | ---------------- | -------------------------------------------- |
 | Request Capture  | Log all HTTP/HTTPS traffic automatically     |
 | Request Replay   | Repeat any request with modifications        |
@@ -21,7 +21,7 @@ Query captured requests using Caido's HTTPQL syntax
 
 ## Request Replay
 
-The agent can take any captured request and replay it with modifications:
+O agent pode tomar qualquer captured request e replay com modifications:
 
 - Change path parameters (test for IDOR)
 - Modify request body (test for injection)
@@ -30,7 +30,7 @@ The agent can take any captured request and replay it with modifications:
 
 ## Python Integration
 
-Proxy helpers are available to sandbox Python scripts through the image-baked `caido_api` module. This enables powerful scripted security testing:
+Proxy helpers são disponíveis para sandbox Python scripts through image-baked `caido_api` module. Isso enables powerful scripted security testing:
 
 ```python
 import asyncio
@@ -61,7 +61,7 @@ asyncio.run(main())
 
 ### Available Functions
 
-| Function               | Description                                |
+| Function               | Descrição                                |
 | ---------------------- | ------------------------------------------ |
 | `list_requests()`      | Query captured traffic with HTTPQL filters |
 | `view_request()`       | Get full request/response details          |
@@ -70,12 +70,12 @@ asyncio.run(main())
 | `view_sitemap_entry()` | Inspect one sitemap entry + its related requests |
 | `scope_rules()`        | Manage proxy scope (allowlist/denylist)    |
 
-For one-off arbitrary requests, use shell tooling like `curl` — the
-sandbox's `HTTP_PROXY` env routes the traffic through Caido
-automatically, so it lands in `list_requests` and can be replayed via
+Para one-off arbitrary requests, use shell tooling like `curl` — o
+sandbox `HTTP_PROXY` env routes traffic through Caido
+automaticamente, então lands in `list_requests` e pode ser replayed via
 `repeat_request`.
 
-### Example: Automated IDOR Testing
+### Exemplo: Automated IDOR Testing
 
 ```python
 import asyncio
@@ -106,16 +106,16 @@ asyncio.run(main())
 
 ## Human-in-the-Loop
 
-Strix exposes the Caido proxy to your host machine, so you can interact with it alongside the automated scan. When the sandbox starts, the Caido URL is displayed in the TUI sidebar — click it to copy, then open it in Caido Desktop.
+O Strix expõe Caido proxy para sua host machine, então você pode interagir com ele alongside automated scan. Quando sandbox starts, Caido URL é displayed no TUI sidebar — click to copy, então open in Caido Desktop.
 
-### Accessing Caido
+### Accessando Caido
 
 1. Start a scan as usual
 2. Look for the **Caido** URL in the sidebar stats panel (e.g. `localhost:52341`)
 3. Open the URL in Caido Desktop
 4. Click **Continue as guest** to access the instance
 
-### What You Can Do
+### O que você pode fazer
 
 - **Inspect traffic** — Browse all HTTP/HTTPS requests the agent is making in real time
 - **Replay requests** — Take any captured request and resend it with your own modifications
@@ -123,11 +123,11 @@ Strix exposes the Caido proxy to your host machine, so you can interact with it 
 - **Explore the sitemap** — See the full attack surface the agent has discovered
 - **Manual testing** — Use Caido's tools to test findings the agent reports, or explore areas it hasn't reached
 
-This turns Strix from a fully automated scanner into a collaborative tool — the agent handles the heavy lifting while you focus on the interesting parts.
+Isso turns Strix from a fully automated scanner into a collaborative tool — o agent handles the heavy lifting enquanto você focus on interesting parts.
 
 ## Scope
 
-Create scopes to filter traffic to relevant domains:
+Crie scopes para filter traffic a domains relevantes:
 
 ```
 Allowlist: ["api.example.com", "*.example.com"]

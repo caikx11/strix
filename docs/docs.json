@@ -11,17 +11,17 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
+        "tab": "Documentação",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Primeiros passos",
             "pages": [
               "index",
               "quickstart"
             ]
           },
           {
-            "group": "Usage",
+            "group": "Uso",
             "pages": [
               "usage/cli",
               "usage/scan-modes",
@@ -30,7 +30,7 @@
             ]
           },
           {
-            "group": "LLM Providers",
+            "group": "Provedores LLM",
             "pages": [
               "llm-providers/overview",
               "llm-providers/openai",
@@ -45,7 +45,7 @@
             ]
           },
           {
-            "group": "Integrations",
+            "group": "Integrações",
             "pages": [
               "integrations/github-actions",
               "integrations/ci-cd",
@@ -64,7 +64,7 @@
             ]
           },
           {
-            "group": "Advanced",
+            "group": "Avançado",
             "pages": [
               "advanced/configuration",
               "advanced/skills",
@@ -105,7 +105,7 @@
     "links": [],
     "primary": {
       "type": "button",
-      "label": "Try Strix Cloud",
+      "label": "Experimentar Strix Cloud",
       "href": "https://app.strix.ai"
     }
   },
@@ -128,7 +128,7 @@
   "appearance": {
     "default": "dark"
   },
-  "description": "Open-source AI Hackers to secure your Apps",
+  "description": "Hackers de IA open-source para proteger seus aplicativos",
   "background": {
     "decoration": "grid"
   }

@@ -1,6 +1,6 @@
 ---
 title: "AWS Bedrock"
-description: "Configure Strix with models via AWS Bedrock"
+description: "Configure o Strix com modelos via AWS Bedrock"
 ---
 
 ## Setup
@@ -9,18 +9,18 @@ description: "Configure Strix with models via AWS Bedrock"
 export STRIX_LLM="bedrock/us.anthropic.claude-sonnet-5-5"
 ```
 
-No API key required—uses AWS credentials from environment.
+Nenhuma chave de API necessária—usa credenciais AWS do ambiente.
 
 ## Authentication
 
-### Option 1: AWS CLI Profile
+### Opção 1: AWS CLI Profile
 
 ```bash
 export AWS_PROFILE="your-profile"
 export AWS_REGION="us-east-1"
 ```
 
-### Option 2: Access Keys
+### Opção 2: Access Keys
 
 ```bash
 export AWS_ACCESS_KEY_ID="AKIA..."
@@ -28,25 +28,25 @@ export AWS_SECRET_ACCESS_KEY="..."
 export AWS_REGION="us-east-1"
 ```
 
-### Option 3: IAM Role (EC2/ECS)
+### Opção 3: IAM Role (EC2/ECS)
 
-Automatically uses instance role credentials.
+Usa automaticamente as credenciais do role da instância.
 
-## Example Models
+## Modelos de exemplo
 
-Use any model on AWS Bedrock with the format `bedrock/<model-id>`:
+Use qualquer modelo no AWS Bedrock no formato `bedrock/<model-id>`:
 
-| Model | Description |
+| Modelo | Descrição |
 |-------|-------------|
 | `bedrock/us.anthropic.claude-sonnet-5-5` | Claude Sonnet 5.5 |
 | `bedrock/us.anthropic.claude-opus-5-5` | Claude Opus 5.5 |
 | `bedrock/us.anthropic.claude-haiku-5-5` | Claude Haiku 5.5 |
 
 <Note>
-Security testing with Claude needs the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) (CVP), also on Bedrock.
+Testes de segurança com Claude precisam do [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) (CVP), também no Bedrock.
 </Note>
 
-## Prerequisites
+## Pré-requisitos
 
-1. Enable model access in the AWS Bedrock console
-2. Ensure your IAM role/user has `bedrock:InvokeModel` permission
+1. Habilite o acesso ao modelo no console AWS Bedrock
+2. Garantir que seu IAM role/user tenha permissão `bedrock:InvokeModel`

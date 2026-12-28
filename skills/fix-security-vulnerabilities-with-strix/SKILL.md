@@ -1,77 +1,77 @@
 ---
 name: fix-security-vulnerabilities-with-strix
-description: Fix security vulnerabilities found by a Strix pentest (open-source CLI or app.strix.ai cloud) — triage by severity, patch the root cause rather than the symptom, and re-run Strix to prove each fix actually closes the exploit. Handles injection, XSS, SSRF, broken access control, IDOR, and other validated findings. Use after a Strix scan reports findings, or when the user asks to remediate, patch, or fix security issues from a strix_runs report, vulnerabilities.json, findings.sarif, or a cloud scan.
+description: Fix security vulnerabilities found by Strix pentest (open-source CLI ou app.strix.ai cloud) — triage by severity, patch root cause em vez de symptom, e re-run Strix para prove cada fix actually closes exploit. Handles injection, XSS, SSRF, broken access control, IDOR e other validated findings. Use after Strix scan reports findings, ou quando usuário pede remediate, patch ou fix security issues de strix_runs report, vulnerabilities.json, findings.sarif, ou cloud scan.
 license: Apache-2.0
 metadata:
   author: usestrix
   homepage: https://docs.strix.ai
 ---
 
-# Fix Strix findings and verify
+# Fix Strix findings e verify
 
-Turn validated Strix findings into minimal, correct fixes — and prove they work by re-scanning.
+Turn validated Strix findings into minimal, correct fixes — e prove they work by re-scanning.
 
 ## 1. Triage
 
-Get the findings from wherever the scan ran:
+Get findings de wherever scan ran:
 
-- **OSS CLI** — artifacts in `strix_runs/<run-name>/`:
-  - `vulnerabilities/*.md` — one finding per file: description, severity, PoC steps or script, affected code locations, remediation guidance.
-  - `vulnerabilities.json` — the same findings as JSON (ids, severity, CWE/CVE, `code_locations` with `fix_before`/`fix_after` suggestions when available).
-- **Cloud (app.strix.ai)** — pull findings with the CLI: `strix cloud vulns list --scan-id <scan-id> --json` (or `strix cloud scans get <scan-id> --json | jq '.vulnerabilities'`, or `strix cloud vulns list --severity critical` org-wide). Each finding carries `severity, cwe, endpoint, method, impact, technical_analysis, poc_description, poc_script_code` and, for code findings, `code_file`/`code_diff`/`code_before`/`code_after`. After a fix is verified, mark it with `strix cloud vulns update <id> --status fixed`. See the **managed-pentesting-with-strix** skill for `strix cloud login` and scopes.
+- **OSS CLI** — artifacts em `strix_runs/<run-name>/`:
+  - `vulnerabilities/*.md` — one finding per file: description, severity, PoC steps ou script, affected code locations, remediation guidance.
+  - `vulnerabilities.json` — same findings as JSON (ids, severity, CWE/CVE, `code_locations` com `fix_before`/`fix_after` suggestions quando available).
+- **Cloud (app.strix.ai)** — pull findings com CLI: `strix cloud vulns list --scan-id <scan-id> --json` (ou `strix cloud scans get <scan-id> --json | jq '.vulnerabilities'`, ou `strix cloud vulns list --severity critical` org-wide). Cada finding carries `severity, cwe, endpoint, method, impact, technical_analysis, poc_description, poc_script_code` e, para code findings, `code_file`/`code_diff`/`code_before`/`code_after`. After fix verified, mark com `strix cloud vulns update <id> --status fixed`. See **managed-pentesting-with-strix** skill para `strix cloud login` e scopes.
 
-Order work by severity: critical → high → medium → low. Every Strix finding was validated with a working proof-of-concept, so do not dismiss findings as false positives without re-testing the PoC yourself.
+Order work by severity: critical → high → medium → low. Todo Strix finding foi validated com working proof-of-concept, então do not dismiss findings as false positives without re-testing PoC yourself.
 
 ## 2. Fix
 
-For each finding:
+Para cada finding:
 
-1. Reproduce it with the PoC from the finding file when feasible.
-2. Fix the root cause, not the specific payload (parameterize every query instead of blocking one string, and enforce authorization in the handler instead of hiding the endpoint).
-3. Prefer the framework's built-in defense (ORM parameterization, template auto-escaping, CSRF middleware, centralized authz) over ad-hoc sanitization.
-4. Keep the diff minimal and apply the repo's existing patterns. Finding files often include `fix_before`/`fix_after` snippets — use them as a starting point, not verbatim.
+1. Reproduce com PoC from finding file quando feasible.
+2. Fix root cause, not specific payload (parameterize every query em vez de blocking one string, e enforce authorization in handler em vez de hiding endpoint).
+3. Prefer framework's built-in defense (ORM parameterization, template auto-escaping, CSRF middleware, centralized authz) over ad-hoc sanitization.
+4. Keep diff minimal e apply repo's existing patterns. Finding files often include `fix_before`/`fix_after` snippets — use as starting point, not verbatim.
 
-Common finding classes and expected fixes: injection → parameterization/escaping at the sink; IDOR/broken access control → object-level authorization checks; SSRF → allowlist + block internal ranges; XSS → context-aware output encoding + CSP; secrets exposure → rotate the secret AND remove it from code/history; auth issues → fix the server-side check (never client-side).
+Common finding classes e expected fixes: injection → parameterization/escaping at sink; IDOR/broken access control → object-level authorization checks; SSRF → allowlist + block internal ranges; XSS → context-aware output encoding + CSP; secrets exposure → rotate secret AND remove it from code/history; auth issues → fix server-side check (never client-side).
 
 ## 3. Verify by re-running Strix
 
-After fixing, re-scan scoped to the fixed area and confirm the finding is gone. Verify in whichever environment you scanned (or both):
+After fixing, re-scan scoped to fixed area e confirm finding is gone. Verify em whichever environment você scanned (ou both):
 
 **OSS CLI:**
 ```bash
-# Re-test just the changed files (fast). Resolve the repo's real default
-# branch instead of assuming origin/main (many repos use master/develop).
-# Avoid the current branch's own upstream as the base — its merge base with
-# HEAD would be HEAD, giving an empty diff and a falsely clean result.
+# Re-test just changed files (fast). Resolve repo's real default
+# branch em vez de assuming origin/main (many repos use master/develop).
+# Avoid current branch's own upstream as base — its merge base with
+# HEAD would be HEAD, giving empty diff e falsely clean result.
 DIFF_BASE=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
-# origin/HEAD can be a dangling symbolic ref — keep it only if its target exists.
+# origin/HEAD can be dangling symbolic ref — keep only if target exists.
 git rev-parse --verify --quiet "$DIFF_BASE" >/dev/null 2>&1 || DIFF_BASE=""
 if [ -z "$DIFF_BASE" ]; then
   for b in origin/main origin/master origin/develop; do
     git rev-parse --verify --quiet "$b" >/dev/null && DIFF_BASE="$b" && break
   done
 fi
-# No silent fallback: a guess like HEAD~1 would cover only the last commit of a
-# multi-commit fix branch. If no base resolves, ask the user for the base branch
-# (or use the focused --instruction verification below, which needs no diff base).
-[ -n "$DIFF_BASE" ] || { echo "Set DIFF_BASE to the branch your fix will merge into." >&2; exit 1; }
+# No silent fallback: guess like HEAD~1 would cover only last commit de
+# multi-commit fix branch. Se no base resolves, ask user for base branch
+# (ou use focused --instruction verification abaixo, que needs no diff base).
+[ -n "$DIFF_BASE" ] || { echo "Set DIFF_BASE to branch your fix will merge into." >&2; exit 1; }
 strix -n -t ./ --scan-mode quick --scope-mode diff --diff-base "$DIFF_BASE" --max-budget 5
 
-# Or re-test with the original finding as focus (no diff base needed)
+# Or re-test with original finding as focus (no diff base needed)
 strix -n -t ./ --instruction "Verify the SQL injection in app/api/search.py is fixed. Original PoC: <poc>" --max-budget 5
 ```
-Exit codes: `2` = findings remain (read the new `strix_runs/<run>/vulnerabilities/` and iterate); `0` = clean **for what was analyzed**. Before trusting a `0`, confirm the run wasn't cut short — check `run.json` for a completed status and compare its `llm_usage.cost` with `--max-budget`: a hard budget stop leaves `status: "stopped"`, but a run that wrapped up on a budget warning records `"completed"` with partial coverage. Give verification enough budget to finish, and prefer re-running the specific PoC as the ground-truth signal.
+Exit codes: `2` = findings remain (read new `strix_runs/<run>/vulnerabilities/` e iterate); `0` = clean **for what was analyzed**. Before trusting `0`, confirm run wasn't cut short — check `run.json` for completed status e compare `llm_usage.cost` com `--max-budget`: hard budget stop leaves `status: "stopped"`, but run que wrapped up on budget warning records `"completed"` com partial coverage. Give verification enough budget to finish, e prefer re-running specific PoC as ground-truth signal.
 
-**Cloud:** rerun with the same config and re-poll, then confirm the finding no longer appears:
+**Cloud:** rerun com same config e re-poll, então confirm finding no longer appears:
 ```bash
 new_id=$(curl -sS "$BASE/scans/$scan_id/rerun" "${auth[@]}" -X POST | jq -r .scan_id)
-# poll GET /scans/$new_id until completed, then check its vulnerabilities[]
+# poll GET /scans/$new_id until completed, então check its vulnerabilities[]
 ```
-Or, if the cloud scan came from a repo/PR, trigger a fresh PR review on the fix branch (`POST /pr-reviews/start`). The platform also retests a single finding directly: `POST /api/v1/vulnerabilities/{vulnerabilityId}/retest`.
+Ou, se cloud scan came from repo/PR, trigger fresh PR review on fix branch (`POST /pr-reviews/start`). Platform also retests single finding directly: `POST /api/v1/vulnerabilities/{vulnerabilityId}/retest`.
 
-- Also re-run the PoC manually when it is a simple request/script — fastest signal.
-- Run the project's own test suite to make sure the fix does not break behavior.
+- Also re-run PoC manually quando simple request/script — fastest signal.
+- Run project's own test suite para make sure fix does not break behavior.
 
 ## 4. Report
 
-Summarize per finding: severity, root cause, fix applied (file:line), verification result (re-scan clean / PoC no longer reproduces). Never include live secrets in the report; if a secret leaked, state that rotation is required.
+Summarize per finding: severity, root cause, fix applied (file:line), verification result (re-scan clean / PoC no longer reproduces). Never include live secrets no report; se secret leaked, state rotation is required.

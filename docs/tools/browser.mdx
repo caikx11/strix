@@ -1,34 +1,34 @@
 ---
 title: "Browser"
-description: "Playwright-powered Chrome for web application testing"
+description: "Chrome com Playwright para testes de aplicaciones web"
 ---
 
-Strix uses a headless Chrome browser via Playwright to interact with web applications exactly like a real user would.
+O Strix usa um browser Chrome headless via Playwright para interagir com aplicaciones web como um usuário real.
 
-## How It Works
+## Como funciona
 
-All browser traffic is automatically routed through the Caido proxy, giving Strix full visibility into every request and response. This enables:
+Todo tráfego do browser é roteado automaticamente pelo proxy Caido, dando ao Strix visibilidade completa de cada request e response. Isso permite:
 
-- Testing client-side vulnerabilities (XSS, DOM manipulation)
-- Navigating authenticated flows (login, OAuth, MFA)
-- Triggering JavaScript-heavy functionality
-- Capturing dynamically generated requests
+- Testar vulnerabilidades client-side (XSS, manipulación DOM)
+- Navegar flows autenticados (login, OAuth, MFA)
+- Acionar funcionalidades com muito JavaScript
+- Capturar requests gerados dinamicamente
 
-## Capabilities
+## Capacidades
 
-| Action     | Description                                 |
+| Ação     | Descrição                                 |
 | ---------- | ------------------------------------------- |
-| Navigate   | Go to URLs, follow links, handle redirects  |
-| Click      | Interact with buttons, links, form elements |
-| Type       | Fill in forms, search boxes, input fields   |
-| Execute JS | Run custom JavaScript in the page context   |
-| Screenshot | Capture visual state for reports            |
-| Multi-tab  | Test across multiple browser tabs           |
+| Navigate   | Abrir URLs, seguir links, tratar redirects  |
+| Click      | Interagir com botões, links, elementos de formulário |
+| Type       | Preencher formulários, searches e campos    |
+| Execute JS | Executar JavaScript personalizado no contexto da página   |
+| Screenshot | Capturar estado visual para reports            |
+| Multi-tab  | Testar em várias abas do browser           |
 
-## Example Flow
+## Exemplo de flow
 
-1. Agent launches browser and navigates to login page
-2. Fills in credentials and submits form
-3. Proxy captures the authentication request
-4. Agent navigates to protected areas
-5. Tests for IDOR by replaying requests with modified IDs
+1. Agent inicia browser e navega à página de login
+2. Preenche credenciais e envia formulário
+3. Proxy captura o request de autenticação
+4. Agent navega a áreas protegidas
+5. Testa IDOR reproduzindo requests com IDs modificados

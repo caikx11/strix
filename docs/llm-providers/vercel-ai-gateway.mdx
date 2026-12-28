@@ -1,28 +1,28 @@
 ---
 title: "Vercel AI Gateway"
-description: "Configure Strix with models through Vercel AI Gateway"
+description: "Configure o Strix com modelos via Vercel AI Gateway"
 ---
 
-[Vercel AI Gateway](https://vercel.com/docs/ai-gateway) provides access to 100+ models from multiple providers through one OpenAI-compatible API.
+[Vercel AI Gateway](https://vercel.com/docs/ai-gateway) oferece acesso a 100+ modelos de vários provedores por uma única API compatível com OpenAI.
 
 ## Setup
 
-Create an [AI Gateway API key](https://vercel.com/docs/ai-gateway/authentication-and-byok), then configure Strix:
+Crie uma [AI Gateway API key](https://vercel.com/docs/ai-gateway/authentication-and-byok) e configure o Strix:
 
 ```bash
 export STRIX_LLM="vercel_ai_gateway/zai/glm-5.3"
 export LLM_API_KEY="your-ai-gateway-api-key"
 ```
 
-The `vercel_ai_gateway/` prefix selects the Gateway. The remaining value is the [AI Gateway model ID](https://vercel.com/docs/ai-gateway/models-and-providers).
+O prefix `vercel_ai_gateway/` seleciona o Gateway. O valor restante é o [AI Gateway model ID](https://vercel.com/docs/ai-gateway/models-and-providers).
 
-## Example Models
+## Modelos de exemplo
 
-Access any model on the Gateway using the format `vercel_ai_gateway/<provider>/<model>`:
+Acesse qualquer modelo no Gateway no formato `vercel_ai_gateway/<provider>/<model>`:
 
-| Model | Configuration |
+| Modelo | Configuração |
 |-------|---------------|
-| GLM-5.3 (recommended) | `vercel_ai_gateway/zai/glm-5.3` |
+| GLM-5.3 (recomendado) | `vercel_ai_gateway/zai/glm-5.3` |
 | GPT-6.1 Sol | `vercel_ai_gateway/openai/gpt-6.1-sol` |
 | GPT-6 Astra | `vercel_ai_gateway/openai/gpt-6-astra` |
 | Claude Opus 5.5 | `vercel_ai_gateway/anthropic/claude-opus-5.5` |
@@ -34,22 +34,22 @@ Access any model on the Gateway using the format `vercel_ai_gateway/<provider>/<
 | Kimi K3.1 Pro | `vercel_ai_gateway/moonshotai/kimi-k3.1-pro` |
 | GLM-5.3 Flash | `vercel_ai_gateway/zai/glm-5.3-flash` |
 
-OpenAI, Anthropic and Gemini models keep their provider safeguards on the Gateway. Security testing with them needs [Daybreak](https://openai.com/daybreak/), [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) or [Fairwind](https://deepmind.google/fairwind-program/) access.
+Modelos OpenAI, Anthropic e Gemini mantêm as proteções do provedor no Gateway. Testes de segurança com eles precisam de acesso [Daybreak](https://openai.com/daybreak/), [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) ou [Fairwind](https://deepmind.google/fairwind-program/).
 
-The full list is at the [AI Gateway models page](https://vercel.com/ai-gateway/models) or the models endpoint:
+A lista completa está na [página de modelos AI Gateway](https://vercel.com/ai-gateway/models) ou no models endpoint:
 
 ```text
 https://ai-gateway.vercel.sh/v1/models
 ```
 
-## Get API Key
+## Obter chave de API
 
-1. Open the [AI Gateway API key settings](https://vercel.com/docs/ai-gateway/authentication-and-byok)
-2. Create an API key
-3. Set the key as `LLM_API_KEY`
+1. Abra as [configurações da AI Gateway API key](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+2. Crie uma API key
+3. Defina a chave como `LLM_API_KEY`
 
-## Benefits
+## Beneficíos
 
-- **Single API** — Access models from OpenAI, Anthropic, Google, Z.ai, and more
-- **Bring your own keys** — Route through your own provider accounts when you want
-- **Cost tracking** — Monitor Gateway usage and cost in Vercel
+- **API única** — Acesse modelos OpenAI, Anthropic, Google, Z.ai e mais
+- **Traga suas chaves** — Roteie por suas próprias contas de provedor quando quiser
+- **Cost tracking** — Monitore uso e custo do Gateway na Vercel
